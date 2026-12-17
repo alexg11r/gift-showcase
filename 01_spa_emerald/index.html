@@ -6,9 +6,20 @@
   <title>КЕДР &amp; ПАР — Новогодние подарочные сертификаты SPA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Forum&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Forum&family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/nimbus-fx.css">
   <style>
     :root {
+      --nf-accent-cool: #7EB7D8;
+      --nf-accent-warm: #E6C789;
+      --nf-story-bg: rgba(5, 20, 15, 0.82);
+      --nf-story-fg: #F7F2E9;
+      --nf-story-border: rgba(230, 199, 137, 0.22);
+      --nf-monitor-bg: rgba(10, 34, 26, 0.84);
+      --nf-log-bg: rgba(4, 15, 11, 0.6);
+      --nf-chip-border: rgba(230, 199, 137, 0.3);
+      --nf-chip-bg: rgba(10, 34, 26, 0.55);
+      --nf-chip-color: #F4E2B8;
       --emerald-950: #05140F;
       --emerald-900: #0A221A;
       --emerald-800: #113529;
@@ -725,9 +736,16 @@
       .ritual-photo-card { grid-template-columns: minmax(0, 1fr); }
       .rpc-img { aspect-ratio: 16 / 10; min-height: 0; }
     }
+    /* Nimbus WebGL integration: let 3D sculptural particle aura breathe through dark acts */
+    .nf-webgl-host { z-index: 1; }
+    .hero { background: linear-gradient(90deg, rgba(5, 20, 15, 0.88) 0%, rgba(5, 20, 15, 0.62) 55%, rgba(5, 20, 15, 0.35) 100%) !important; }
+    .workshop-section { background: linear-gradient(160deg, rgba(10, 34, 26, 0.84) 0%, rgba(5, 20, 15, 0.88) 100%) !important; }
+    #sparkle-canvas { display: none !important; }
   </style>
 </head>
 <body>
+  <div class="nf-scroll-progress" aria-hidden="true"><div class="nf-scroll-progress-bar"></div></div>
+  <div class="nf-webgl-host" aria-hidden="true"><div class="nf-webgl-fallback"></div></div>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -747,31 +765,40 @@
 
       <div class="container hero-grid">
         <div>
+          <div class="nf-telemetry-bar nf-mono" style="color:var(--gold-200);">
+            <span><i class="nf-status-dot"></i>31 ДЕКАБРЯ · 23:55 АВТОВЫДАЧА</span>
+            <span>РЕЖИМ: PDF ЗА 90 СЕК</span>
+          </div>
           <h1 class="hero-title">Подарите тишину и тепло, пока город стоит в пробках</h1>
           <p class="hero-lead">Именной электронный сертификат в SPA-резиденцию «КЕДР &amp; ПАР». Выберите зимний ритуал — карта сразу сменит оформление, а праздничный PDF придёт на почту через 2 минуты даже вечером 31 декабря.</p>
 
           <div class="hero-quick-bar" role="group" aria-label="Быстрый выбор новогоднего подарка">
-            <button type="button" class="quick-pill" data-pick-idx="0" aria-pressed="true">
+            <button type="button" class="quick-pill" data-pick-idx="0" data-spotlight aria-pressed="true">
               <span class="qp-swatch" style="background:linear-gradient(135deg,#F4DFAD,#C49547);"></span>
               <span class="qp-text"><strong>Зимняя сказка для двоих</strong><span class="tabular">14 500 ₽ · Золотое издание</span></span>
             </button>
-            <button type="button" class="quick-pill" data-pick-idx="1" aria-pressed="false">
+            <button type="button" class="quick-pill" data-pick-idx="1" data-spotlight aria-pressed="false">
               <span class="qp-swatch" style="background:linear-gradient(135deg,#184B39,#061711);"></span>
               <span class="qp-text"><strong>Кедр и тёплые камни</strong><span class="tabular">7 500 ₽ · Хвойный бархат</span></span>
             </button>
-            <button type="button" class="quick-pill" data-pick-idx="2" aria-pressed="false">
+            <button type="button" class="quick-pill" data-pick-idx="2" data-spotlight aria-pressed="false">
               <span class="qp-swatch" style="background:linear-gradient(135deg,#8E2038,#3B0813);"></span>
               <span class="qp-text"><strong>День тишины All-Inclusive</strong><span class="tabular">17 900 ₽ · Рубиновый шёлк</span></span>
             </button>
-            <button type="button" class="quick-pill" data-pick-idx="3" aria-pressed="false">
+            <button type="button" class="quick-pill" data-pick-idx="3" data-spotlight aria-pressed="false">
               <span class="qp-swatch" style="background:linear-gradient(135deg,#FCF8F0,#E3D2B5);"></span>
               <span class="qp-text"><strong>Свободный номинал</strong><span class="tabular">от 5 000 ₽ · Зимний фарфор</span></span>
             </button>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#workshop" class="btn btn-gold">Подписать и оформить сертификат</a>
+            <a href="#workshop" class="btn btn-gold" data-spotlight>Подписать и оформить сертификат</a>
             <span class="hero-meta-note">Срок действия 6 месяцев · свободный обмен ритуала</span>
+          </div>
+
+          <div class="nf-signals-row" aria-hidden="true">
+            <span class="nf-signal-chip"><span>+14 500 ₽ · Золотой сертификат оформлен</span><span class="nf-signal-line"></span></span>
+            <span class="nf-signal-chip"><span>PDF A5 доставлен за 48 сек</span><span class="nf-signal-line"></span></span>
           </div>
         </div>
 
@@ -902,6 +929,56 @@
               </div>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nf-story-section" aria-labelledby="spa-flow-h">
+      <div class="container">
+        <div class="section-head-split" data-nf-reveal>
+          <h2 id="spa-flow-h" class="sec-title" style="color:var(--ink-light);">От выбора до подарка в руках — 2 минуты</h2>
+          <p class="sec-lead" style="color:var(--ink-light-muted);">Весь путь автоматизирован: не нужно звонить администратору или ждать подтверждения вечером 31 декабря.</p>
+        </div>
+        <div class="nf-story-grid">
+          <div class="nf-steps-list">
+            <button type="button" class="nf-step-item is-active" data-status="ШАГ 01 · ВЫБОР РИТУАЛА" data-title="Выбираете зимний ритуал или свой номинал" data-desc="На самой открытке печатается только название программы без суммы. Если гостю захочется другой массаж — обменяем без доплат.">
+              <span class="nf-step-num">01</span>
+              <div><strong>Выбор ритуала и фактуры</strong><span>Золотой слиток, хвойный бархат, рубиновый шёлк или фарфор.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ШАГ 02 · ЖИВАЯ ПОДПИСЬ" data-title="Подписываете открытку от руки и выбираете время" data-desc="Имя получателя сразу ложится каллиграфическим почерком на золотую карту. Можно отправить сразу себе или сюрпризом 31 декабря в 23:55.">
+              <span class="nf-step-num">02</span>
+              <div><strong>Личное поздравление</strong><span>Мгновенное превью + опция курьера в бархатном конверте.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ШАГ 03 · ОПЛАТА СБП" data-title="Оплата по СБП или карте за 20 секунд" data-desc="Чек по 54-ФЗ формируется автоматически и приходит на почту вместе с номером бронирования сертификата.">
+              <span class="nf-step-num">03</span>
+              <div><strong>Безопасная оплата 24/7</strong><span>СБП по QR, Мир / Visa / MC, Т-Pay и SberPay.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ГОТОВО · PDF A5 ОТПРАВЛЕН" data-title="Именной PDF A5 и PNG уже у вас" data-desc="Открытку с QR-кодом и сургучной печатью можно переслать в WhatsApp/Telegram или распечатать на плотной бумаге.">
+              <span class="nf-step-num">04</span>
+              <div><strong>Мгновенная выдача открытки</strong><span>Срок действия 6 месяцев · запись в резиденцию по QR.</span></div>
+            </button>
+          </div>
+          <aside class="nf-live-monitor" aria-live="polite">
+            <div class="nf-mon-head">
+              <span class="nf-mono" style="font-size:0.72rem;color:var(--gold-200);">ВЫДАЧА СЕРТИФИКАТА · LIVE</span>
+              <span class="nf-mon-badge" id="nf-mon-badge">ШАГ 01 · ВЫБОР РИТУАЛА</span>
+            </div>
+            <div>
+              <h3 class="nf-mon-title" id="nf-mon-title" style="font-family:var(--font-display);font-weight:400;font-size:1.55rem;">Выбираете зимний ритуал или свой номинал</h3>
+              <p class="nf-mon-desc" id="nf-mon-desc">На самой открытке печатается только название программы без суммы. Если гостю захочется другой массаж — обменяем без доплат.</p>
+            </div>
+            <div class="nf-mon-log">
+              <div class="nf-log-line is-lit"><span>01 / ЗИМНЯЯ СКАЗКА ДЛЯ ДВОИХ</span><span>GOLD RESERVE</span></div>
+              <div class="nf-log-line"><span>02 / ПОДПИСЬ + КОНВЕРТ</span><span>ГОТОВО</span></div>
+              <div class="nf-log-line"><span>03 / СБП · ЧЕК 54-ФЗ</span><span>ПОДТВЕРЖДЕНО</span></div>
+              <div class="nf-log-line"><span>04 / PDF A5 + QR ЗАПИСИ</span><span>ОТПРАВЛЕНО</span></div>
+            </div>
+            <div class="nf-mon-counters">
+              <div class="nf-cnt"><strong class="tabular">90 сек</strong><span>выдача PDF</span></div>
+              <div class="nf-cnt"><strong class="tabular">6 мес</strong><span>срок действия</span></div>
+              <div class="nf-cnt"><strong class="tabular">5.0 ★</strong><span>Яндекс Карты</span></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1501,6 +1578,29 @@
     });
 
     syncAll();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script defer src="../shared/nimbus-engine.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.initNimbusEngine) {
+        window.initNimbusEngine({
+          seed: 202611,
+          palette: ['#F4E2B8', '#E6C789', '#D6E0DA', '#7EB7D8', '#C49547'],
+          baseOpacity: 0.23,
+          offsetX: 1.5,
+          states: [
+            { x: 1.5, scale: 1.0, rot: 0.07, wave: 0.05, opacity: 0.24, rings: 0.0 },
+            { x: 1.9, scale: 0.94, rot: 0.1, wave: 0.075, opacity: 0.16, rings: 0.25 },
+            { x: 1.1, scale: 1.08, rot: 0.055, wave: 0.04, opacity: 0.25, rings: 0.6 },
+            { x: 0.0, scale: 1.12, rot: 0.035, wave: 0.025, opacity: 0.22, rings: 0.9 }
+          ]
+        });
+      }
+    });
   </script>
 </body>
 </html>

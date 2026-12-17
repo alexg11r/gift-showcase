@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Nimbus-Grade Luxury Motion, Telemetry, Cursor Spotlight & Scroll Story CSS
+   Works alongside each brand's bespoke palette via CSS custom properties.
+   ========================================================================== */
+
+:root {
+  --nf-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Top Thin Scroll Progress Indicator */
+.nf-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 90;
+  pointer-events: none;
+  background: transparent;
+}
+.nf-scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--nf-accent-cool, #7EB7D8), var(--nf-accent-warm, #E6C789));
+  will-change: transform;
+}
+
+/* Fixed Ambient WebGL Canvas + CSS Fallback */
+.nf-webgl-host {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.nf-webgl-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nf-webgl-host.is-ready canvas {
+  opacity: 1;
+}
+/* Graceful CSS-only fallback when WebGL is unavailable or reduced-motion */
+.nf-webgl-fallback {
+  position: absolute;
+  right: -12vw;
+  top: 50%;
+  width: min(72vw, 820px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, var(--nf-fallback-glow, rgba(230, 199, 137, 0.22)), transparent 58%),
+    radial-gradient(circle, var(--nf-fallback-dot, rgba(244, 246, 248, 0.22)) 1px, transparent 1.5px);
+  background-size: 100% 100%, 16px 16px;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0.28) 54%, transparent 72%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0.28) 54%, transparent 72%);
+  opacity: 0.45;
+}
+.nf-webgl-host.is-ready .nf-webgl-fallback {
+  display: none;
+}
+
+/* Ensure main sections sit cleanly above fixed ambient canvas */
+header, main, footer, .holiday-ribbon {
+  position: relative;
+  z-index: 2;
+}
+
+/* Compacting Sticky Header State on Scroll */
+.nf-header-scrolled {
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* Mono Edge Telemetry & Live Signal Chips */
+.nf-mono {
+  font-family: var(--nf-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nf-telemetry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.85rem);
+  font-size: 0.72rem;
+  opacity: 0.82;
+}
+.nf-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  background: var(--nf-accent-warm, #E6C789);
+  box-shadow: 0 0 10px var(--nf-accent-warm, #E6C789);
+  animation: nfPulseDot 2.8s ease-in-out infinite;
+}
+@keyframes nfPulseDot {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.nf-signals-row {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nf-signal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-family: var(--nf-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--nf-chip-border, rgba(230, 199, 137, 0.28));
+  background: var(--nf-chip-bg, rgba(255, 255, 255, 0.04));
+  color: var(--nf-chip-color, #E6C789);
+  transition: border-color 320ms ease, box-shadow 320ms ease, transform 320ms ease;
+}
+.nf-signal-chip.is-absorbing {
+  border-color: var(--nf-accent-warm, #F2B56B);
+  box-shadow: 0 0 18px -4px var(--nf-accent-warm, rgba(242, 181, 107, 0.6));
+  transform: translateX(4px);
+}
+.nf-signal-line {
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: 0.65;
+}
+
+/* Cursor-Spotlight Button & Card Micro-Interactions */
+[data-spotlight] {
+  position: relative;
+  overflow: hidden;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(220px circle at var(--sx, 50%) var(--sy, 50%), var(--nf-spot-color, rgba(255, 245, 215, 0.2)), transparent 65%);
+}
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+/* Scroll-Driven 4-Step Story Section ("Как подарок доходит за 2 минуты") */
+.nf-story-section {
+  padding-block: clamp(3.5rem, 6.8vw, 6rem);
+  background: var(--nf-story-bg, rgba(7, 10, 15, 0.92));
+  color: var(--nf-story-fg, #E9EFF5);
+  border-top: 1px solid var(--nf-story-border, rgba(255, 255, 255, 0.09));
+  border-bottom: 1px solid var(--nf-story-border, rgba(255, 255, 255, 0.09));
+}
+.nf-story-grid {
+  margin-top: clamp(1.85rem, 3.6vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  align-items: start;
+}
+.nf-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.nf-step-item {
+  width: 100%;
+  text-align: left;
+  padding: 1.05rem 1.2rem;
+  border-radius: 14px;
+  border: 1px solid var(--nf-story-border, rgba(255, 255, 255, 0.1));
+  background: var(--nf-step-bg, rgba(255, 255, 255, 0.025));
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  transition: border-color 240ms ease, background 240ms ease, transform 240ms ease;
+}
+.nf-step-item:hover {
+  border-color: var(--nf-accent-warm, #E6C789);
+}
+.nf-step-item.is-active {
+  border-color: var(--nf-accent-warm, #E6C789);
+  background: var(--nf-step-active-bg, rgba(230, 199, 137, 0.11));
+  transform: translateX(4px);
+}
+.nf-step-num {
+  font-family: var(--nf-font-mono);
+  font-size: 0.74rem;
+  color: var(--nf-accent-warm, #E6C789);
+  padding-top: 0.2rem;
+}
+.nf-step-item strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.nf-step-item span {
+  display: block;
+  font-size: 0.86rem;
+  opacity: 0.78;
+  line-height: 1.48;
+}
+
+/* Live Glass Process Monitor Card */
+.nf-live-monitor {
+  position: sticky;
+  top: 6rem;
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  border-radius: 20px;
+  border: 1px solid var(--nf-story-border, rgba(230, 199, 137, 0.28));
+  background: var(--nf-monitor-bg, rgba(16, 24, 34, 0.76));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+.nf-mon-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--nf-story-border, rgba(255, 255, 255, 0.1));
+}
+.nf-mon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  font-family: var(--nf-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  background: rgba(126, 183, 216, 0.16);
+  color: var(--nf-accent-cool, #7EB7D8);
+  border: 1px solid rgba(126, 183, 216, 0.35);
+  transition: all 260ms ease;
+}
+.nf-mon-head .nf-mon-badge.is-done {
+  background: rgba(242, 181, 107, 0.22);
+  color: var(--nf-accent-warm, #F2B56B);
+  border-color: var(--nf-accent-warm, #F2B56B);
+}
+.nf-mon-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.nf-mon-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.82;
+  line-height: 1.55;
+}
+.nf-mon-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--nf-log-bg, rgba(0, 0, 0, 0.28));
+  border: 1px solid var(--nf-story-border, rgba(255, 255, 255, 0.08));
+  font-family: var(--nf-font-mono);
+  font-size: 0.74rem;
+}
+.nf-log-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  opacity: 0.5;
+  transition: opacity 240ms ease, color 240ms ease;
+}
+.nf-log-line.is-lit {
+  opacity: 1;
+  color: var(--nf-accent-warm, #F2B56B);
+}
+.nf-mon-counters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--nf-story-border, rgba(255, 255, 255, 0.1));
+}
+.nf-cnt strong {
+  display: block;
+  font-family: var(--nf-font-mono);
+  font-size: 1.15rem;
+  color: var(--nf-accent-warm, #E6C789);
+}
+.nf-cnt span {
+  display: block;
+  font-size: 0.74rem;
+  opacity: 0.74;
+  margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+  .nf-story-grid { grid-template-columns: minmax(0, 1fr); }
+  .nf-live-monitor { position: static; }
+}
+@media (max-width: 640px) {
+  .nf-mon-counters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  .nf-cnt strong { font-size: 0.96rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-status-dot { animation: none; }
+  .nf-step-item.is-active { transform: none; }
+}

@@ -6,9 +6,20 @@
   <title>КОДЕКС. — Мужские подарочные карты · Новогоднее издание</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/nimbus-fx.css">
   <style>
     :root {
+      --nf-accent-cool: #7EB7D8;
+      --nf-accent-warm: #E3BC74;
+      --nf-story-bg: rgba(10, 11, 13, 0.84);
+      --nf-story-fg: #F5F0E7;
+      --nf-story-border: rgba(204, 157, 78, 0.24);
+      --nf-monitor-bg: rgba(20, 22, 26, 0.85);
+      --nf-log-bg: rgba(7, 8, 10, 0.65);
+      --nf-chip-border: rgba(227, 188, 116, 0.3);
+      --nf-chip-bg: rgba(20, 22, 26, 0.7);
+      --nf-chip-color: #F2D8A2;
       --obsidian: #0A0B0D;
       --walnut: #16120F;
       --slate: #14161A;
@@ -533,9 +544,14 @@
       .top-phone { display: none; }
       .hero-guarantees, .hero-card-switcher, .set-radio-grid, .f-row2, .fact-row, .seg-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
     }
+    .nf-webgl-host { z-index: 1; }
+    .studio-section { background: radial-gradient(ellipse 55% 45% at 22% 45%, rgba(204, 157, 78, 0.14) 0%, transparent 65%), rgba(13, 15, 18, 0.8) !important; }
+    .craft-spread { background: linear-gradient(180deg, rgba(10, 11, 13, 0.82) 0%, rgba(21, 17, 14, 0.88) 100%) !important; }
   </style>
 </head>
 <body>
+  <div class="nf-scroll-progress" aria-hidden="true"><div class="nf-scroll-progress-bar"></div></div>
+  <div class="nf-webgl-host" aria-hidden="true"><div class="nf-webgl-fallback"></div></div>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="logo">КОДЕКС<span>.</span></a>
@@ -551,12 +567,21 @@
     <section class="poster-hero">
       <div class="container poster-grid">
         <div>
+          <div class="nf-telemetry-bar nf-mono" style="color:var(--brass-200);">
+            <span><i class="nf-status-dot"></i>КЛУБНАЯ СЕРИЯ · 2026</span>
+            <span>ВЫДАЧА PDF + QR: 90 СЕК</span>
+          </div>
           <h1 class="poster-title">Подарок, который он точно использует. За 2 минуты.</h1>
           <p class="poster-lead">Именная клубная карта «КОДЕКС.» на стрижку, королевское бритьё, уход или мужскую косметику. Не нужно гадать с размером или ехать по декабрьским пробкам — PDF приходит на почту сразу после оплаты.</p>
 
           <div class="hero-cta-stack">
-            <a href="#studio" id="hero-cta-btn" class="btn btn-brass tabular">Подписать и оформить · 4 900 ₽</a>
-            <a href="#studio" class="btn btn-outline">Посмотреть оборот с QR</a>
+            <a href="#studio" id="hero-cta-btn" class="btn btn-brass tabular" data-spotlight>Подписать и оформить · 4 900 ₽</a>
+            <a href="#studio" class="btn btn-outline" data-spotlight>Посмотреть оборот с QR</a>
+          </div>
+
+          <div class="nf-signals-row" aria-hidden="true">
+            <span class="nf-signal-chip"><span>+13 500 ₽ · VIP-слиток оформлен</span><span class="nf-signal-line"></span></span>
+            <span class="nf-signal-chip"><span>QR-карта доставлена за 37 сек</span><span class="nf-signal-line"></span></span>
           </div>
 
           <ul class="hero-guarantees">
@@ -633,6 +658,56 @@
               <span>Обладатель карты может потратить сумму на любые услуги клуба или мужской парфюм и стайлинг с витрины.</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nf-story-section" aria-labelledby="kdx-flow-h">
+      <div class="container">
+        <div data-nf-reveal>
+          <h2 id="kdx-flow-h" class="sec-h2">Четыре шага до готовой мужской карты</h2>
+          <p style="margin:0.75rem 0 0;color:var(--muted);max-width:56ch;">Никаких звонков и ожидания ответа администратора — оплата по СБП и выдача именной карты с QR-кодом записи работают 24/7.</p>
+        </div>
+        <div class="nf-story-grid">
+          <div class="nf-steps-list">
+            <button type="button" class="nf-step-item is-active" data-status="ШАГ 01 · МЕТАЛЛ И СЕТ" data-title="Выбираете сет или свободный номинал" data-desc="Латунь, чёрный титан, тёмный орех или VIP-слиток — на лицевой стороне карты нет цены, только статус подарка.">
+              <span class="nf-step-num">01</span>
+              <div><strong>Выбор сета и металла</strong><span>Стрижка + борода, королевское бритьё, косметика или свой номинал.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ШАГ 02 · ОБОРОТ С QR" data-title="Вписываете имя и личное поздравление на оборот" data-desc="Карта переворачивается на 180° — вы сразу видите, как текст поздравления и QR-код записи встанут на оборотной стороне.">
+              <span class="nf-step-num">02</span>
+              <div><strong>Гравировка и поздравление</strong><span>Сюрприз к 31.12 23:55 или мгновенно на вашу почту.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ШАГ 03 · ОПЛАТА СБП" data-title="Оплата по СБП или карте за 20 секунд" data-desc="Фискальный чек по 54-ФЗ и уникальный код карты генерируются автоматически сразу после подтверждения.">
+              <span class="nf-step-num">03</span>
+              <div><strong>Быстрая оплата 24/7</strong><span>СБП по QR, Мир / Visa / MC, Т-Pay и SberPay.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ГОТОВО · КАРТА ОТПРАВЛЕНА" data-title="Именной PDF A5 и PNG уже готовы к вручению" data-desc="Можно переслать в мессенджер, распечатать A5 или бесплатно забрать чёрный конверт с сургучной печатью в клубе.">
+              <span class="nf-step-num">04</span>
+              <div><strong>Вручение или печать</strong><span>Срок действия 12 месяцев · 5.0 на Яндекс Картах.</span></div>
+            </button>
+          </div>
+          <aside class="nf-live-monitor" aria-live="polite">
+            <div class="nf-mon-head">
+              <span class="nf-mono" style="font-size:0.72rem;color:var(--brass-200);">ВЫПУСК КАРТЫ · LIVE</span>
+              <span class="nf-mon-badge" id="nf-mon-badge">ШАГ 01 · МЕТАЛЛ И СЕТ</span>
+            </div>
+            <div>
+              <h3 class="nf-mon-title" id="nf-mon-title" style="font-family:var(--font-display);font-size:1.15rem;">Выбираете сет или свободный номинал</h3>
+              <p class="nf-mon-desc" id="nf-mon-desc">Латунь, чёрный титан, тёмный орех или VIP-слиток — на лицевой стороне карты нет цены, только статус подарка.</p>
+            </div>
+            <div class="nf-mon-log">
+              <div class="nf-log-line is-lit"><span>01 / BRASS EDITION</span><span>4 900 ₽</span></div>
+              <div class="nf-log-line"><span>02 / ОБОРОТ + КОНВЕРТ</span><span>+900 ₽ КУРЬЕР</span></div>
+              <div class="nf-log-line"><span>03 / СБП · ЧЕК 54-ФЗ</span><span>ПОДТВЕРЖДЕНО</span></div>
+              <div class="nf-log-line"><span>04 / PDF A5 + QR-КОД</span><span>ОТПРАВЛЕНО</span></div>
+            </div>
+            <div class="nf-mon-counters">
+              <div class="nf-cnt"><strong class="tabular">90 сек</strong><span>до готового PDF</span></div>
+              <div class="nf-cnt"><strong class="tabular">12 мес</strong><span>срок действия</span></div>
+              <div class="nf-cnt"><strong class="tabular">612</strong><span>отзывов 5.0</span></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1192,6 +1267,29 @@
     });
 
     render();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script defer src="../shared/nimbus-engine.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.initNimbusEngine) {
+        window.initNimbusEngine({
+          seed: 202622,
+          palette: ['#F4F6F8', '#C7CDD4', '#8B949E', '#E3BC74', '#A8BCC9'],
+          baseOpacity: 0.22,
+          offsetX: 1.55,
+          states: [
+            { x: 1.55, scale: 1.0, rot: 0.08, wave: 0.055, opacity: 0.22, rings: 0.0 },
+            { x: 1.9, scale: 0.94, rot: 0.11, wave: 0.075, opacity: 0.18, rings: 0.25 },
+            { x: 1.15, scale: 1.08, rot: 0.06, wave: 0.04, opacity: 0.25, rings: 0.6 },
+            { x: 0.0, scale: 1.12, rot: 0.04, wave: 0.025, opacity: 0.2, rings: 0.9 }
+          ]
+        });
+      }
+    });
   </script>
 </body>
 </html>

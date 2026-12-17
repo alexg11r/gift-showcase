@@ -6,9 +6,20 @@
   <title>MAISON ÉCLAT — Новогодние подарочные сертификаты и боксы</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Marck+Script&family=Prata&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Marck+Script&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/nimbus-fx.css">
   <style>
     :root {
+      --nf-accent-cool: #D6A5B1;
+      --nf-accent-warm: #E5C380;
+      --nf-story-bg: rgba(58, 7, 18, 0.9);
+      --nf-story-fg: #FBF5EC;
+      --nf-story-border: rgba(229, 195, 128, 0.28);
+      --nf-monitor-bg: rgba(76, 11, 25, 0.78);
+      --nf-log-bg: rgba(34, 4, 11, 0.52);
+      --nf-chip-border: rgba(108, 19, 38, 0.24);
+      --nf-chip-bg: rgba(255, 253, 249, 0.84);
+      --nf-chip-color: #6C1326;
       --champagne: #FBF5EC;
       --champagne-2: #F0E3D1;
       --ruby-950: #3A0712;
@@ -645,9 +656,15 @@
       .header-actions .btn-sm { white-space: nowrap; padding: 0.48rem 0.95rem; font-size: 0.8rem; }
       .f-2, .budget-pills, .pkg-radio-grid, .del-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); }
     }
+    .nf-webgl-host { z-index: 1; }
+    .editorial-hero { background: radial-gradient(ellipse 65% 55% at 85% 15%, rgba(229, 195, 128, 0.22) 0%, transparent 65%), rgba(251, 245, 236, 0.78) !important; }
+    .ruby-showcase { background: radial-gradient(ellipse 60% 55% at 85% 18%, rgba(200, 155, 77, 0.24) 0%, transparent 62%), linear-gradient(155deg, rgba(110, 19, 38, 0.86) 0%, rgba(68, 8, 21, 0.9) 100%) !important; }
+    .envelope-section { background: radial-gradient(ellipse 55% 45% at 18% 32%, rgba(200, 155, 77, 0.16) 0%, transparent 65%), rgba(251, 245, 236, 0.82) !important; }
   </style>
 </head>
 <body>
+  <div class="nf-scroll-progress" aria-hidden="true"><div class="nf-scroll-progress-bar"></div></div>
+  <div class="nf-webgl-host" aria-hidden="true"><div class="nf-webgl-fallback"></div></div>
   <div class="holiday-ribbon">Новогодняя коллекция 2026 · <strong>Электронный сертификат приходит на почту за 2 минуты, включая вечер 31 декабря</strong></div>
 
   <header class="site-header">
@@ -663,7 +680,16 @@
   <main id="top">
     <section class="editorial-hero">
       <div class="container">
+        <div class="nf-telemetry-bar nf-mono" style="color:var(--ruby-800);">
+          <span><i class="nf-status-dot" style="background:var(--ruby-800);box-shadow:0 0 8px rgba(108,19,38,0.5);"></i>ПАТРИАРШИЕ · МАЛАЯ БРОННАЯ, 16</span>
+          <span>PDF A5 + БАРХАТНЫЙ КОНВЕРТ · 24/7</span>
+        </div>
         <h1 class="cover-headline">Подарите сияние и время для себя — даже вечером 31 декабря</h1>
+
+        <div class="nf-signals-row" style="margin-top:0.85rem;margin-bottom:1.1rem;" aria-hidden="true">
+          <span class="nf-signal-chip"><span>+15 000 ₽ · Рубиновый бокс оформлен</span><span class="nf-signal-line"></span></span>
+          <span class="nf-signal-chip"><span>Открытка в конверте отправлена за 44 сек</span><span class="nf-signal-line"></span></span>
+        </div>
 
         <div class="hero-lower">
           <div class="hero-cert-stage">
@@ -796,6 +822,56 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="nf-story-section" aria-labelledby="me-flow-h">
+      <div class="container">
+        <div data-nf-reveal>
+          <h2 id="me-flow-h" class="sec-h2" style="color:var(--champagne);">Как рождается ваша подарочная открытка</h2>
+          <p style="margin:0.75rem 0 0;color:#EEDEE3;max-width:56ch;">Четыре быстрых шага с телефона — чтобы подарить ощущение парижского бутика даже за 5 минут до боя курантов.</p>
+        </div>
+        <div class="nf-story-grid">
+          <div class="nf-steps-list">
+            <button type="button" class="nf-step-item is-active" data-status="ШАГ 01 · КОЛЛЕКЦИЯ" data-title="Выбираете издание карты и цвет бархатного конверта" data-desc="Жемчуг, шампанское золото, королевский рубин или императорский оникс — комбинируйте карту и конверт с сургучной печатью MÉ.">
+              <span class="nf-step-num">01</span>
+              <div><strong>Подбор коллекции</strong><span>Программа, подарочный бокс или свободный номинал.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ШАГ 02 · ПОДПИСЬ ПЕРОМ" data-title="Подписываете открытку и настраиваете час сюрприза" data-desc="Поздравление красиво ложится каллиграфией внутрь открытки. Можно отправить сразу себе или ровно 31 декабря в 23:55.">
+              <span class="nf-step-num">02</span>
+              <div><strong>Каллиграфия и доставка</strong><span>Отправка на почту или курьер со свечой по Москве за 3 часа.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ШАГ 03 · ОПЛАТА СБП" data-title="Мгновенная оплата СБП, Т-Pay или картой" data-desc="Фискальный чек по 54-ФЗ и номер сертификата фиксируются автоматически — без звонков в бутик.">
+              <span class="nf-step-num">03</span>
+              <div><strong>Оплата в один клик</strong><span>Работает круглосуточно, включая 31 декабря.</span></div>
+            </button>
+            <button type="button" class="nf-step-item" data-status="ГОТОВО · PDF A5 ОТПРАВЛЕН" data-title="Именная открытка с QR-кодом и печатью уже у вас" data-desc="Красиво смотрится в WhatsApp/Telegram и идеально печатается на формате A5.">
+              <span class="nf-step-num">04</span>
+              <div><strong>Готово к вручению</strong><span>Срок действия 6 месяцев · свободный обмен процедур.</span></div>
+            </button>
+          </div>
+          <aside class="nf-live-monitor" aria-live="polite">
+            <div class="nf-mon-head">
+              <span class="nf-mono" style="font-size:0.72rem;color:var(--gold-200);">АТЕЛЬЕ MAISON ÉCLAT · LIVE</span>
+              <span class="nf-mon-badge" id="nf-mon-badge">ШАГ 01 · КОЛЛЕКЦИЯ</span>
+            </div>
+            <div>
+              <h3 class="nf-mon-title" id="nf-mon-title" style="font-family:var(--font-display);font-weight:400;font-size:1.45rem;">Выбираете издание карты и цвет бархатного конверта</h3>
+              <p class="nf-mon-desc" id="nf-mon-desc">Жемчуг, шампанское золото, королевский рубин или императорский оникс — комбинируйте карту и конверт с сургучной печатью MÉ.</p>
+            </div>
+            <div class="nf-mon-log">
+              <div class="nf-log-line is-lit"><span>01 / CHAMPAGNE GOLD</span><span>9 500 ₽</span></div>
+              <div class="nf-log-line"><span>02 / РУБИНОВЫЙ КОНВЕРТ + СВЕЧА</span><span>+1 900 ₽</span></div>
+              <div class="nf-log-line"><span>03 / СБП · ЧЕК 54-ФЗ</span><span>ПОДТВЕРЖДЕНО</span></div>
+              <div class="nf-log-line"><span>04 / PDF A5 + СЮРПРИЗ 31.12</span><span>ОТПРАВЛЕНО</span></div>
+            </div>
+            <div class="nf-mon-counters">
+              <div class="nf-cnt"><strong class="tabular">90 сек</strong><span>выдача PDF</span></div>
+              <div class="nf-cnt"><strong class="tabular">16</strong><span>комбинаций карт</span></div>
+              <div class="nf-cnt"><strong class="tabular">5.0 ★</strong><span>524 отзыва</span></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1373,6 +1449,30 @@
     });
 
     sync();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script defer src="../shared/nimbus-engine.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.initNimbusEngine) {
+        window.initNimbusEngine({
+          seed: 202633,
+          lightMode: true,
+          palette: ['#C89B4D', '#B68335', '#7C182D', '#D9B166', '#9E4D5F'],
+          baseOpacity: 0.22,
+          offsetX: 1.45,
+          states: [
+            { x: 1.45, scale: 1.0, rot: 0.065, wave: 0.048, opacity: 0.2, rings: 0.0 },
+            { x: 1.85, scale: 0.95, rot: 0.095, wave: 0.07, opacity: 0.28, rings: 0.25 },
+            { x: 1.1, scale: 1.07, rot: 0.055, wave: 0.04, opacity: 0.24, rings: 0.6 },
+            { x: 0.0, scale: 1.1, rot: 0.035, wave: 0.025, opacity: 0.18, rings: 0.85 }
+          ]
+        });
+      }
+    });
   </script>
 </body>
 </html>
