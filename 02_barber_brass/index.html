@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КОДЕКС. — Мужские подарочные карты · Новогоднее издание</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0A0B0D;
+      --walnut: #16120F;
+      --slate: #14161A;
+      --brass-200: #F2D8A2;
+      --brass-300: #E3BC74;
+      --brass-400: #CC9D4E;
+      --brass-600: #936826;
+      --ivory: #F5F0E7;
+      --muted: #A4AAB5;
+      --line: rgba(204, 157, 78, 0.25);
+      --danger: #F97066;
+      --font-display: "Unbounded", system-ui, sans-serif;
+      --font-body: "Golos Text", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      accent-color: var(--brass-400);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body { margin: 0; overflow-x: clip; }
+    [hidden] { display: none !important; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: 0.24em; }
+    ::selection { background: var(--brass-400); color: var(--obsidian); }
+    :focus-visible { outline: 2.5px solid var(--brass-200); outline-offset: 3px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important;
+      overflow: hidden !important; width: 1px !important; height: 1px !important;
+      margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+    }
+
+    .container { width: min(100% - 2.25rem, 1280px); margin-inline: auto; }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(10, 11, 13, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(204, 157, 78, 0.18);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+    .logo { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.15em; text-decoration: none; color: var(--ivory); }
+    .logo span { color: var(--brass-300); }
+    .topbar-mid { font-size: 0.82rem; color: var(--brass-200); }
+    .topbar-right { display: flex; align-items: center; gap: 1.25rem; }
+    .top-phone { font-size: 0.9rem; font-weight: 500; color: var(--muted); text-decoration: none; }
+    .top-phone:hover { color: var(--brass-200); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      min-height: 50px; padding: 0.8rem 1.65rem; border-radius: 6px;
+      border: 1px solid transparent; font-family: inherit; font-size: 0.94rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease, box-shadow 200ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-brass {
+      background: linear-gradient(135deg, #F0D49B 0%, #CC9D4E 55%, #B08032 100%);
+      color: #0D0E10;
+      box-shadow: 0 14px 36px -10px rgba(204, 157, 78, 0.45);
+    }
+    .btn-brass:hover { background: linear-gradient(135deg, #F7E1B4 0%, #DAB063 55%, #BF8E3D 100%); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04); color: var(--brass-200);
+      border-color: rgba(204, 157, 78, 0.45);
+    }
+    .btn-outline:hover { background: rgba(204, 157, 78, 0.14); }
+    .btn-sm { min-height: 40px; padding: 0.5rem 1.05rem; font-size: 0.84rem; }
+
+    /* High-Converting Cinematic Hero with Interactive 3D Metal Card */
+    .poster-hero {
+      position: relative;
+      min-height: min(96dvh, 960px);
+      padding-top: 6.25rem; padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
+      display: flex; align-items: center;
+      background:
+        radial-gradient(ellipse 52% 52% at 74% 48%, rgba(204, 157, 78, 0.22) 0%, transparent 62%),
+        linear-gradient(180deg, rgba(10, 11, 13, 0.72) 0%, rgba(10, 11, 13, 0.52) 42%, rgba(10, 11, 13, 0.96) 92%, #0A0B0D 100%),
+        linear-gradient(90deg, rgba(10, 11, 13, 0.9) 0%, rgba(10, 11, 13, 0.56) 54%, rgba(10, 11, 13, 0.76) 100%),
+        url("../assets/barber_hero.jpg") center 42% / cover no-repeat;
+    }
+
+    .poster-grid {
+      display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: clamp(2.2rem, 4.8vw, 4.5rem); align-items: center; width: 100%;
+    }
+
+    .poster-title {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.85rem);
+      font-weight: 600; line-height: 1.06; letter-spacing: -0.025em;
+      color: var(--ivory); text-wrap: balance;
+    }
+
+    .poster-lead {
+      margin: 1.35rem 0 0; max-width: 48ch;
+      font-size: 1.05rem; color: #D8D2C8; line-height: 1.62;
+    }
+
+    .hero-cta-stack {
+      margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem;
+    }
+
+    .hero-guarantees {
+      margin: 2.25rem 0 0; padding: 1.35rem 0 0;
+      border-top: 1px solid rgba(204, 157, 78, 0.28);
+      list-style: none;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+    }
+    .hero-guarantees li strong { display: block; font-size: 0.92rem; color: var(--brass-200); }
+    .hero-guarantees li span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.18rem; line-height: 1.38; }
+
+    /* Hero 3D Interactive Metallic Card + Tactile Selector */
+    .hero-card-stage {
+      display: flex; flex-direction: column; gap: 1rem;
+      perspective: 1200px;
+    }
+
+    .metal-card-3d {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      padding: clamp(1.55rem, 5cqi, 2.35rem) clamp(1.7rem, 5.6cqi, 2.6rem);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), background 380ms ease, border-color 280ms ease;
+      container-type: inline-size;
+      cursor: pointer;
+    }
+
+    .metal-card-3d.switching { transform: scale(0.975) rotateY(7deg); }
+
+    /* 4 Luxury Card Editions for KODEX */
+    .metal-card-3d[data-finish="titanium"] {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(235, 198, 128, 0.28) 0%, transparent 48%),
+        repeating-linear-gradient(125deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px),
+        linear-gradient(142deg, #252831 0%, #121419 54%, #090A0D 100%);
+      color: var(--ivory);
+      border: 1.5px solid rgba(227, 188, 116, 0.65);
+      box-shadow: 0 36px 75px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(242, 216, 162, 0.48);
+    }
+
+    .metal-card-3d[data-finish="brass"] {
+      background:
+        radial-gradient(circle at 18% 14%, rgba(255, 248, 224, 0.65) 0%, transparent 44%),
+        repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px),
+        linear-gradient(138deg, #EED296 0%, #CC9D4E 48%, #9B6E28 100%);
+      color: #13110D;
+      border: 1.5px solid rgba(255, 246, 216, 0.85);
+      box-shadow: 0 36px 75px -20px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .metal-card-3d[data-finish="walnut"] {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(227, 188, 116, 0.26) 0%, transparent 48%),
+        repeating-linear-gradient(96deg, rgba(255,220,170,0.03) 0 2px, transparent 2px 7px),
+        linear-gradient(142deg, #352418 0%, #1C120B 56%, #110A06 100%);
+      color: #F6EFE4;
+      border: 1.5px solid rgba(227, 188, 116, 0.58);
+      box-shadow: 0 36px 75px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(242, 216, 162, 0.35);
+    }
+
+    .metal-card-3d[data-finish="vip"] {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(242, 216, 162, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 14% 86%, rgba(168, 120, 42, 0.25) 0%, transparent 50%),
+        linear-gradient(145deg, #171410 0%, #09090B 60%, #16110B 100%);
+      color: #FBF4E5;
+      border: 1.5px solid #E8C57B;
+      box-shadow: 0 38px 80px -18px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(232, 197, 123, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.55);
+    }
+
+    .metal-sheen {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(circle at var(--mx, 74%) var(--my, 22%), rgba(255, 244, 214, 0.35) 0%, transparent 50%);
+      mix-blend-mode: soft-light;
+    }
+    .metal-card-3d[data-finish="brass"] .metal-sheen {
+      background: radial-gradient(circle at var(--mx, 74%) var(--my, 22%), rgba(255, 255, 255, 0.72) 0%, transparent 48%);
+      mix-blend-mode: overlay;
+    }
+
+    .metal-frame-svg {
+      position: absolute; inset: 11px; width: calc(100% - 22px); height: calc(100% - 22px);
+      pointer-events: none; z-index: 1;
+    }
+
+    .club-crest {
+      position: absolute; right: clamp(18px, 4.5cqi, 34px); bottom: clamp(24px, 6cqi, 44px);
+      width: clamp(46px, 11cqi, 64px); height: clamp(46px, 11cqi, 64px);
+      border-radius: 50%; z-index: 3; pointer-events: none;
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: clamp(0.85rem, 2.5cqi, 1.15rem); font-weight: 600;
+      background: radial-gradient(circle at 32% 28%, #F6DFAB 0%, #C69542 66%, #81591B 100%);
+      color: #141008;
+      border: 2px solid rgba(255, 248, 224, 0.65);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    }
+    .metal-card-3d[data-finish="brass"] .club-crest {
+      background: radial-gradient(circle at 32% 28%, #282B33 0%, #101216 70%, #07080A 100%);
+      color: #F0D49B; border-color: rgba(240, 212, 155, 0.6);
+    }
+
+    .mc-top, .mc-mid, .mc-bot { position: relative; z-index: 3; }
+    .mc-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .mc-logo { font-family: var(--font-display); font-size: clamp(0.95rem, 3.2cqi, 1.32rem); letter-spacing: 0.16em; }
+    .metal-card-3d:not([data-finish="brass"]) .mc-logo { color: var(--brass-200); }
+    .mc-edition { font-size: clamp(0.58rem, 1.65cqi, 0.7rem); font-weight: 600; letter-spacing: 0.08em; opacity: 0.78; padding: 0.22rem 0.58rem; border: 1px solid currentColor; border-radius: 4px; }
+
+    .mc-title {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(1.18rem, 4.4cqi, 2rem); font-weight: 500; line-height: 1.1;
+      max-width: 82%;
+    }
+    .mc-sub { margin: 0.35rem 0 0; font-size: clamp(0.73rem, 2.1cqi, 0.9rem); opacity: 0.85; max-width: 80%; }
+    .metal-card-3d:not([data-finish="brass"]) .mc-sub { color: var(--brass-200); opacity: 1; }
+    .mc-owner {
+      margin: 0.85rem 0 0; padding-top: 0.65rem; max-width: 78%;
+      border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+      font-size: clamp(0.84rem, 2.4cqi, 1.02rem); font-weight: 600;
+    }
+
+    .mc-bot {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+      padding-right: 4.5rem;
+      font-size: clamp(0.64rem, 1.75cqi, 0.75rem); opacity: 0.78;
+    }
+
+    /* Compact 4-Option Selector directly beneath 3D Card in Hero */
+    .hero-card-switcher {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem;
+    }
+    .hcs-btn {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.65rem;
+      padding: 0.72rem 0.9rem; border-radius: 8px; text-align: left;
+      background: rgba(16, 17, 21, 0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14); color: var(--ivory);
+      font-family: inherit; cursor: pointer; transition: all 170ms ease;
+    }
+    .hcs-btn:hover { border-color: rgba(227, 188, 116, 0.6); }
+    .hcs-btn[aria-pressed="true"] {
+      border-color: var(--brass-300);
+      background: rgba(204, 157, 78, 0.18);
+      box-shadow: 0 10px 24px -12px rgba(204, 157, 78, 0.45);
+    }
+    .hcs-btn b { display: block; font-size: 0.82rem; font-weight: 600; line-height: 1.2; }
+    .hcs-btn small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .hcs-price { font-family: var(--font-display); font-size: 0.78rem; color: var(--brass-200); white-space: nowrap; }
+
+    /* Act 2: Craft Spread */
+    .craft-spread {
+      padding-block: clamp(3.5rem, 7vw, 6.25rem);
+      background: linear-gradient(180deg, #0A0B0D 0%, #15110E 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .spread-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: clamp(2rem, 5vw, 4.75rem); align-items: center; }
+    .spread-photo { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.85); }
+    .spread-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .sec-h2 {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.75rem);
+      font-weight: 500; line-height: 1.12; letter-spacing: -0.02em;
+    }
+
+    .fact-rows { margin-top: 2rem; border-top: 1px solid var(--line); }
+    .fact-row {
+      padding-block: 1.15rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 1rem; align-items: baseline;
+    }
+    .fact-row strong { font-size: 0.9rem; color: var(--brass-200); font-weight: 600; }
+    .fact-row span { font-size: 0.94rem; color: #CFC9BF; line-height: 1.55; }
+
+    /* Act 3: 3D Flip Metallic Card Studio */
+    .studio-section {
+      padding-block: clamp(3.5rem, 7vw, 6.5rem);
+      background:
+        radial-gradient(ellipse 55% 45% at 22% 45%, rgba(204, 157, 78, 0.14) 0%, transparent 65%),
+        #0D0F12;
+      border-top: 1px solid var(--line);
+    }
+    .studio-grid {
+      margin-top: clamp(2rem, 4vw, 3.25rem);
+      display: grid; grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start;
+    }
+    .flip-column { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .flip-scene { perspective: 1200px; cursor: pointer; }
+    .flip-card {
+      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      transform-style: preserve-3d;
+      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+
+    .card-face { position: absolute; inset: 0; backface-visibility: hidden; }
+    .card-face-back {
+      transform: rotateY(180deg);
+      border-radius: 16px; padding: clamp(1.55rem, 5cqi, 2.35rem) clamp(1.7rem, 5.6cqi, 2.6rem);
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        radial-gradient(circle at 15% 85%, rgba(204, 157, 78, 0.2) 0%, transparent 50%),
+        linear-gradient(145deg, #171920 0%, #0B0C0F 100%);
+      border: 1.5px solid rgba(227, 188, 116, 0.58);
+      box-shadow: 0 34px 68px -20px rgba(0, 0, 0, 0.88);
+      container-type: inline-size;
+    }
+
+    .back-body { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 1.25rem; align-items: center; position: relative; z-index: 2; }
+    .back-wish { margin: 0; font-size: clamp(0.84rem, 2.5cqi, 1.02rem); color: var(--ivory); line-height: 1.52; }
+    .back-from { margin: 0.65rem 0 0; font-size: clamp(0.75rem, 2cqi, 0.86rem); color: var(--brass-200); }
+    .qr-box { width: 88px; height: 88px; padding: 8px; border-radius: 6px; background: #F5F0E7; color: #0A0B0D; }
+
+    .flip-controls {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding: 0.85rem 1rem; border-radius: 10px;
+      background: var(--slate); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Club Checkout Form */
+    .club-form {
+      background: var(--slate); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px; padding: clamp(1.4rem, 3vw, 2.25rem);
+      display: flex; flex-direction: column; gap: 1.55rem;
+    }
+    .cf-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .cf-set + .cf-set { padding-top: 1.35rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .cf-set > legend {
+      font-family: var(--font-display); font-size: 0.98rem; font-weight: 500;
+      color: var(--brass-200); padding: 0; margin-bottom: 1rem; width: 100%;
+    }
+
+    .set-radio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .sr-item { position: relative; }
+    .sr-lbl {
+      display: flex; flex-direction: column; gap: 0.2rem;
+      padding: 0.8rem 0.9rem; border-radius: 8px; min-height: 68px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: var(--obsidian); cursor: pointer;
+    }
+    .sr-lbl strong { font-size: 0.85rem; color: var(--ivory); }
+    .sr-lbl span { font-size: 0.8rem; color: var(--brass-200); }
+    .sr-item input:checked + .sr-lbl { border-color: var(--brass-300); background: rgba(204, 157, 78, 0.16); }
+    .sr-item input:focus-visible + .sr-lbl { outline: 2.5px solid var(--brass-200); outline-offset: 2px; }
+
+    .f-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .f-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.84rem; font-weight: 500; color: var(--ivory); }
+    .field input, .field textarea {
+      width: 100%; font: inherit; font-size: max(1rem, 1em); min-height: 48px;
+      padding: 0.7rem 0.9rem; border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: var(--obsidian); color: var(--ivory);
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) { border-color: var(--danger); background: rgba(180, 35, 24, 0.15); }
+    .error-msg { display: none; font-size: 0.8rem; color: var(--danger); }
+    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+
+    .confirm-panel { padding: 1.2rem; border-radius: 8px; background: rgba(204, 157, 78, 0.12); border: 1px solid var(--brass-400); }
+    .confirm-panel h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1rem; color: var(--brass-200); }
+    .confirm-panel p { margin: 0.3rem 0; font-size: 0.9rem; color: #D7D1C6; }
+
+    .faq-band { padding-block: clamp(3rem, 6vw, 5rem); background: var(--walnut); border-top: 1px solid var(--line); }
+    .faq-grid { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 2.5rem; align-items: start; }
+    .faq-items { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .faq-items details { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .faq-items summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; font-weight: 600; cursor: pointer; }
+    .faq-items summary::-webkit-details-marker { display: none; }
+    .faq-items p { margin: 0 0 1.1rem; font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
+
+    .club-footer { padding-block: 2.25rem; background: var(--obsidian); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: 0.88rem; color: var(--muted); }
+
+    .sr-item-wide { grid-column: 1 / -1; }
+    .wish-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.25rem; }
+    .wish-chip {
+      min-height: 36px; padding: 0.3rem 0.72rem; border-radius: 6px;
+      border: 1px solid rgba(227, 188, 116, 0.28); background: rgba(255, 255, 255, 0.04);
+      color: var(--brass-200); font-family: inherit; font-size: 0.78rem; cursor: pointer;
+    }
+    .wish-chip:hover { background: rgba(204, 157, 78, 0.16); }
+
+    .seg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .seg-opt { position: relative; }
+    .seg-lbl {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 46px; padding: 0.55rem 0.75rem; border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: var(--obsidian);
+      font-size: 0.84rem; font-weight: 500; color: var(--ivory); cursor: pointer;
+    }
+    .seg-opt input:checked + .seg-lbl { border-color: var(--brass-300); background: rgba(204, 157, 78, 0.18); color: var(--brass-200); }
+    .seg-opt input:focus-visible + .seg-lbl { outline: 2px solid var(--brass-200); outline-offset: 2px; }
+
+    .order-bump {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.9rem 1rem; border-radius: 8px; cursor: pointer;
+      border: 1px dashed rgba(227, 188, 116, 0.45);
+      background: rgba(204, 157, 78, 0.07);
+    }
+    .order-bump:has(input:checked) { border-style: solid; border-color: var(--brass-300); background: rgba(204, 157, 78, 0.16); }
+    .order-bump input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brass-300); flex-shrink: 0; }
+    .ob-text strong { display: block; font-size: 0.86rem; color: var(--ivory); font-weight: 600; }
+    .ob-text span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+    .pay-trust { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; margin-top: -0.35rem; text-align: center; }
+    .pay-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+    .pay-badge {
+      padding: 0.22rem 0.6rem; border-radius: 4px;
+      border: 1px solid rgba(227, 188, 116, 0.28); background: rgba(255, 255, 255, 0.04);
+      font-size: 0.72rem; font-weight: 600; color: var(--brass-200); letter-spacing: 0.04em;
+    }
+    .pay-note { font-size: 0.76rem; color: var(--muted); }
+
+    /* Trust & Reviews in FAQ Band */
+    .club-trust-wrap { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .club-metrics {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.9rem 1.8rem;
+      padding: 0.95rem 1.25rem; border-radius: 10px;
+      background: rgba(10, 11, 13, 0.65); border: 1px solid rgba(227, 188, 116, 0.25);
+      font-size: 0.86rem; color: #D7D1C6;
+    }
+    .club-metrics strong { color: var(--brass-200); }
+    .club-reviews { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .club-rev {
+      padding: 1.2rem 1.25rem; border-radius: 10px;
+      background: rgba(10, 11, 13, 0.55); border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem;
+    }
+    .club-rev p { margin: 0; font-size: 0.88rem; color: var(--ivory); line-height: 1.55; }
+    .club-rev-meta { font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; gap: 0.5rem; }
+
+    /* Native Modal Checkout Dialog */
+    dialog.pay-dialog {
+      padding: 0; border: 1px solid rgba(227, 188, 116, 0.45);
+      border-radius: 14px; max-width: 520px; width: calc(100% - 2rem);
+      background: linear-gradient(160deg, #171920 0%, #0A0B0D 100%);
+      color: var(--ivory); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.82);
+    }
+    dialog.pay-dialog:modal { overscroll-behavior: contain; }
+    dialog.pay-dialog::backdrop { background: rgba(4, 5, 7, 0.8); backdrop-filter: blur(6px); overflow: hidden; overscroll-behavior: contain; }
+    .dlg-inner { padding: 1.5rem 1.65rem 1.65rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .dlg-title { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--brass-200); line-height: 1.2; }
+    .dlg-close {
+      width: 36px; height: 36px; border-radius: 6px; flex-shrink: 0;
+      border: 1px solid rgba(227, 188, 116, 0.3); background: transparent;
+      color: var(--ivory); font-size: 1.25rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .dlg-close:hover { background: rgba(204, 157, 78, 0.16); }
+    .dlg-summary {
+      padding: 0.9rem 1rem; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.86rem;
+    }
+    .dlg-sum-row { display: flex; justify-content: space-between; gap: 0.75rem; color: var(--muted); }
+    .dlg-sum-row strong { color: var(--ivory); font-weight: 600; }
+    .dlg-sum-total { padding-top: 0.55rem; margin-top: 0.25rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.98rem; color: var(--brass-200); }
+    .dlg-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .dlg-mbtn {
+      min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: var(--obsidian);
+      color: var(--ivory); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .dlg-mbtn[aria-pressed="true"] { border-color: var(--brass-300); background: rgba(204, 157, 78, 0.2); color: var(--brass-200); }
+    .dlg-qr-panel {
+      display: flex; align-items: center; gap: 1rem; padding: 0.9rem; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .dlg-qr-box { width: 88px; height: 88px; padding: 7px; border-radius: 6px; background: #F5F0E7; color: #0A0B0D; flex-shrink: 0; }
+    .dlg-qr-text { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .dlg-qr-text strong { display: block; color: var(--ivory); margin-bottom: 0.2rem; }
+    .dlg-preview-img { width: 100%; border-radius: 10px; border: 1px solid rgba(227, 188, 116, 0.45); display: block; }
+    .dlg-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+
+    /* Mobile Sticky CTA */
+    .mobile-sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: rgba(10, 11, 13, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(227, 188, 116, 0.35);
+      display: none; align-items: center; justify-content: space-between; gap: 0.75rem;
+      transform: translateY(110%); transition: transform 240ms ease;
+    }
+    .mobile-sticky.is-visible { transform: translateY(0); }
+    .ms-info strong { display: block; font-size: 0.82rem; color: var(--ivory); line-height: 1.2; }
+    .ms-info span { display: block; font-size: 0.76rem; color: var(--brass-200); }
+
+    .print-sheet { display: none; }
+    @media print {
+      body > *:not(.print-sheet) { display: none !important; }
+      .print-sheet { display: flex !important; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 12mm; background: #FFF; color: #111; }
+      .print-sheet img { width: 100%; max-width: 190mm; border-radius: 6mm; }
+      .print-sheet p { margin-top: 8mm; font-size: 11pt; color: #333; text-align: center; }
+    }
+
+    @media (max-width: 960px) {
+      .poster-grid, .spread-grid, .studio-grid, .faq-grid, .club-reviews { grid-template-columns: minmax(0, 1fr); }
+      .flip-column { position: static; }
+      .topbar-mid { display: none; }
+    }
+    @media (max-width: 768px) {
+      .mobile-sticky { display: flex; }
+      body { padding-bottom: 72px; }
+    }
+    @media (max-width: 640px) {
+      .top-phone { display: none; }
+      .hero-guarantees, .hero-card-switcher, .set-radio-grid, .f-row2, .fact-row, .seg-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="logo">КОДЕКС<span>.</span></a>
+      <div class="topbar-mid">Новогодняя серия карт · выдача PDF за 2 минуты до 31 декабря</div>
+      <div class="topbar-right">
+        <a href="tel:+78126047715" class="top-phone tabular">+7 (812) 604-77-15</a>
+        <a href="#studio" class="btn btn-brass btn-sm">Оформить карту</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="poster-hero">
+      <div class="container poster-grid">
+        <div>
+          <h1 class="poster-title">Подарок, который он точно использует. За 2 минуты.</h1>
+          <p class="poster-lead">Именная клубная карта «КОДЕКС.» на стрижку, королевское бритьё, уход или мужскую косметику. Не нужно гадать с размером или ехать по декабрьским пробкам — PDF приходит на почту сразу после оплаты.</p>
+
+          <div class="hero-cta-stack">
+            <a href="#studio" id="hero-cta-btn" class="btn btn-brass tabular">Подписать и оформить · 4 900 ₽</a>
+            <a href="#studio" class="btn btn-outline">Посмотреть оборот с QR</a>
+          </div>
+
+          <ul class="hero-guarantees">
+            <li><strong>12 месяцев срока</strong><span>Спокойно запишется в любой день года</span></li>
+            <li><strong>Без цены на карте</strong><span>На подарке только статус и сет</span></li>
+            <li><strong>Чёрный конверт</strong><span>С сургучной печатью в клубе бесплатно</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-card-stage">
+          <article class="metal-card-3d" id="hero-metal-card" data-finish="brass" aria-label="Интерактивная 3D-карта КОДЕКС">
+            <div class="metal-sheen" aria-hidden="true"></div>
+            <svg class="metal-frame-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
+              <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.45" stroke-opacity="0.24"/>
+              <path d="M11 22V11h11M378 11h11v11M11 228v11h11M378 239h11v-11" stroke-width="1.4" stroke-opacity="0.72"/>
+            </svg>
+            <div class="club-crest" aria-hidden="true">К.</div>
+            <div class="mc-top">
+              <div class="mc-logo">КОДЕКС.</div>
+              <div class="mc-edition tabular" id="hc-edition">BRASS EDITION · 2026</div>
+            </div>
+            <div class="mc-mid">
+              <p class="mc-title" id="hc-title">Стрижка + оформление бороды</p>
+              <p class="mc-sub" id="hc-sub">90 мин · старший мастер · напиток в баре</p>
+              <p class="mc-owner" id="hc-owner">Владелец карты: Дмитрий</p>
+            </div>
+            <div class="mc-bot">
+              <span class="tabular" id="hc-code">KDX-2026-7314</span>
+              <span>Санкт-Петербург · Рубинштейна, 18</span>
+            </div>
+          </article>
+
+          <div class="hero-card-switcher" role="group" aria-label="Выберите мужскую карту">
+            <button type="button" class="hcs-btn" data-set="0" aria-pressed="true">
+              <span><b>Стрижка + борода</b><small>Латунь · 90 мин</small></span>
+              <span class="hcs-price tabular">4 900 ₽</span>
+            </button>
+            <button type="button" class="hcs-btn" data-set="1" aria-pressed="false">
+              <span><b>Королевское бритьё</b><small>Чёрный титан · 75 мин</small></span>
+              <span class="hcs-price tabular">4 200 ₽</span>
+            </button>
+            <button type="button" class="hcs-btn" data-set="2" aria-pressed="false">
+              <span><b>Сет + косметика</b><small>Тёмный орех · набор с собой</small></span>
+              <span class="hcs-price tabular">8 900 ₽</span>
+            </button>
+            <button type="button" class="hcs-btn" data-set="3" aria-pressed="false">
+              <span><b>VIP · 3 визита</b><small>Клубный слиток · 12 мес</small></span>
+              <span class="hcs-price tabular">13 500 ₽</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-spread">
+      <div class="container spread-grid">
+        <div class="spread-photo">
+          <img src="../assets/barber_card.jpg" alt="Чёрная хлопковая подарочная карта КОДЕКС рядом с латунными ножницами" width="1200" height="900">
+        </div>
+        <div>
+          <h2 class="sec-h2">Подарок, который не убирают в дальний ящик</h2>
+          <div class="fact-rows">
+            <div class="fact-row">
+              <strong>В последний момент</strong>
+              <span>Оплата картой или СБП занимает минуту — именной PDF с номером и QR-кодом записи сразу приходит на почту, даже 31 декабря в 23:55.</span>
+            </div>
+            <div class="fact-row">
+              <strong>Чёрный конверт</strong>
+              <span>В любое время до 31 декабря 19:00 можно забрать напечатанную карту на чёрном хлопке в конверте с золотой сургучной печатью.</span>
+            </div>
+            <div class="fact-row">
+              <strong>Свобода выбора</strong>
+              <span>Обладатель карты может потратить сумму на любые услуги клуба или мужской парфюм и стайлинг с витрины.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="studio-section" aria-labelledby="studio-h">
+      <div class="container">
+        <h2 id="studio-h" class="sec-h2">Подпишите карту и проверьте обе стороны</h2>
+        <p style="margin:0.8rem 0 0;color:var(--muted);max-width:54ch;">Нажмите на карту или кнопку переворота — с обратной стороны сразу появится ваше личное поздравление и QR-код быстрой записи.</p>
+
+        <div class="studio-grid">
+          <div class="flip-column">
+            <div class="flip-scene" id="flip-scene" title="Нажмите, чтобы перевернуть карту">
+              <div class="flip-card" id="flip-card">
+                <article class="card-face metal-card-3d" id="studio-front-card" data-finish="brass" aria-label="Лицевая сторона карты">
+                  <div class="metal-sheen" aria-hidden="true"></div>
+                  <svg class="metal-frame-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                    <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
+                    <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.45" stroke-opacity="0.24"/>
+                    <path d="M11 22V11h11M378 11h11v11M11 228v11h11M378 239h11v-11" stroke-width="1.4" stroke-opacity="0.72"/>
+                  </svg>
+                  <div class="club-crest" aria-hidden="true">К.</div>
+                  <div class="mc-top">
+                    <div class="mc-logo">КОДЕКС.</div>
+                    <div class="mc-edition tabular" id="f-edition">BRASS EDITION · 2026</div>
+                  </div>
+                  <div class="mc-mid">
+                    <p class="mc-title" id="f-title">Стрижка + оформление бороды</p>
+                    <p class="mc-sub" id="f-sub">90 мин · старший мастер · напиток в баре</p>
+                    <p class="mc-owner" id="f-owner">Владелец карты: Дмитрий</p>
+                  </div>
+                  <div class="mc-bot">
+                    <span class="tabular" id="f-code">KDX-2026-7314</span>
+                    <span>Санкт-Петербург · Рубинштейна, 18</span>
+                  </div>
+                </article>
+
+                <article class="card-face card-face-back" aria-label="Оборотная сторона карты">
+                  <svg class="metal-frame-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="#CC9D4E" aria-hidden="true">
+                    <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.4"/>
+                  </svg>
+                  <div class="mc-top">
+                    <div class="mc-logo" style="color:var(--brass-200);">КОДЕКС.</div>
+                    <div class="mc-edition" style="color:var(--muted);">ЛИЧНОЕ ПОЗДРАВЛЕНИЕ</div>
+                  </div>
+                  <div class="back-body">
+                    <div>
+                      <p class="back-wish" id="b-wish">С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.</p>
+                      <p class="back-from" id="b-from">От Екатерины</p>
+                    </div>
+                    <div class="qr-box" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" width="100%" height="100%" fill="currentColor">
+                        <path d="M2 2h10v10H2zM4 4v6h6V4zM6 6h2v2H6zM24 2h10v10H24zM26 4v6h6V4zM28 6h2v2h-2zM2 24h10v10H2zM4 26v6h6v-6zM6 28h2v2H6zM15 3h3v3h-3zM19 7h3v3h-3zM15 11h3v4h-3zM21 14h4v3h-4zM14 18h5v3h-5zM26 16h3v5h-3zM31 15h3v4h-3zM16 23h4v4h-4zM22 22h5v3h-5zM29 24h5v3h-5zM15 30h6v4h-6zM24 28h4v6h-4zM30 30h4v4h-4z"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="mc-bot" style="padding-right:0;">
+                    <span>Запись по QR или +7 (812) 604-77-15</span>
+                    <span>Действует 12 месяцев</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="flip-controls">
+              <button type="button" id="flip-btn" class="btn btn-outline btn-sm">Перевернуть карту (оборот)</button>
+              <button type="button" id="barber-png-btn" class="btn btn-outline btn-sm">Скачать карту (PNG)</button>
+            </div>
+          </div>
+
+          <form id="barber-form" class="club-form" method="post" action="#studio" novalidate aria-labelledby="studio-h">
+            <fieldset class="cf-set">
+              <legend>Подарок и металл карты</legend>
+              <div class="f-stack">
+                <div class="set-radio-grid">
+                  <div class="sr-item">
+                    <input class="visually-hidden" type="radio" name="b_set" id="bs-0" value="0" checked>
+                    <label class="sr-lbl" for="bs-0"><strong>Стрижка + борода</strong><span class="tabular">4 900 ₽ · Латунь</span></label>
+                  </div>
+                  <div class="sr-item">
+                    <input class="visually-hidden" type="radio" name="b_set" id="bs-1" value="1">
+                    <label class="sr-lbl" for="bs-1"><strong>Королевское бритьё</strong><span class="tabular">4 200 ₽ · Титан</span></label>
+                  </div>
+                  <div class="sr-item">
+                    <input class="visually-hidden" type="radio" name="b_set" id="bs-2" value="2">
+                    <label class="sr-lbl" for="bs-2"><strong>Сет + косметика</strong><span class="tabular">8 900 ₽ · Тёмный орех</span></label>
+                  </div>
+                  <div class="sr-item">
+                    <input class="visually-hidden" type="radio" name="b_set" id="bs-3" value="3">
+                    <label class="sr-lbl" for="bs-3"><strong>VIP · 3 визита</strong><span class="tabular">13 500 ₽ · VIP-слиток</span></label>
+                  </div>
+                  <div class="sr-item sr-item-wide">
+                    <input class="visually-hidden" type="radio" name="b_set" id="bs-4" value="4">
+                    <label class="sr-lbl" for="bs-4"><strong>Свободный номинал (на любые услуги и парфюм)</strong><span>Указать свою сумму от 3 000 до 50 000 ₽</span></label>
+                  </div>
+                </div>
+                <div class="field" id="b-custom-wrap" hidden>
+                  <label for="b-custom-sum">Сумма сертификата (₽)</label>
+                  <input type="text" id="b-custom-sum" name="custom_sum" inputmode="numeric" value="10000" pattern="[0-9\s]{4,6}">
+                  <div class="error-msg">Укажите сумму цифрами от 3 000 до 50 000 ₽.</div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="cf-set">
+              <legend>Гравировка и поздравление</legend>
+              <div class="f-stack">
+                <div class="f-row2">
+                  <div class="field">
+                    <label for="b-rec">Имя получателя</label>
+                    <input type="text" id="b-rec" name="rec" placeholder="Дмитрий" maxlength="36" required enterkeyhint="next">
+                    <div class="error-msg">Укажите имя получателя для карты.</div>
+                  </div>
+                  <div class="field">
+                    <label for="b-snd">От кого</label>
+                    <input type="text" id="b-snd" name="snd" placeholder="От Екатерины" maxlength="36" enterkeyhint="next">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="b-wish-in">Текст на обороте карты</label>
+                  <textarea id="b-wish-in" name="wish" maxlength="130" placeholder="С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя."></textarea>
+                  <div class="wish-chips">
+                    <button type="button" class="wish-chip" data-bw="С Новым годом! Сильного года, крутых проектов и времени на перезагрузку.">Сильный год</button>
+                    <button type="button" class="wish-chip" data-bw="Отличный повод зайти в КОДЕКС за безупречной стрижкой и стаканом виски.">Повод зайти</button>
+                    <button type="button" class="wish-chip" data-bw="С праздником! Пусть 2027-й будет на твоих условиях.">На твоих условиях</button>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="cf-set">
+              <legend>Куда прислать PDF</legend>
+              <div class="f-stack">
+                <div class="seg-grid">
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="b_del" id="bd-me" value="me" checked>
+                    <label class="seg-lbl" for="bd-me">Прислать мне сразу</label>
+                  </div>
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="b_del" id="bd-him" value="him">
+                    <label class="seg-lbl" for="bd-him">Сюрприз 31.12 в 23:55</label>
+                  </div>
+                </div>
+                <div id="b-sched-row" class="f-row2" hidden>
+                  <div class="field">
+                    <label for="b-rec-email">Email получателя</label>
+                    <input type="email" id="b-rec-email" name="rec_email" autocorrect="off" autocapitalize="none" spellcheck="false">
+                    <div class="error-msg">Укажите email получателя.</div>
+                  </div>
+                  <div class="field">
+                    <label for="b-send-at">Дата и время (МСК)</label>
+                    <input type="datetime-local" id="b-send-at" name="send_at" value="2026-12-31T23:55">
+                  </div>
+                </div>
+                <div class="f-row2">
+                  <div class="field">
+                    <label for="b-email">Email для сертификата и чека</label>
+                    <input type="email" id="b-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next">
+                    <div class="error-msg">Введите корректный email.</div>
+                  </div>
+                  <div class="field">
+                    <label for="b-phone">Телефон / WhatsApp</label>
+                    <input type="tel" id="b-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+7 999 000-00-00" pattern="[\+\d\s\-\(\)]{10,20}" enterkeyhint="done">
+                    <div class="error-msg">Введите номер телефона.</div>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <label class="order-bump" for="b-bump">
+              <input type="checkbox" id="b-bump" name="bump">
+              <span class="ob-text">
+                <strong>+ Доставка чёрного конверта с золотой печатью сегодня (+900 ₽)</strong>
+                <span>Курьер доставит напечатанную карту на чёрном хлопке по СПб за 3 часа (плюс PDF сразу на почту).</span>
+              </span>
+            </label>
+
+            <button type="submit" id="b-submit" class="btn btn-brass tabular" style="width:100%;min-height:56px;font-size:1rem;">Оплатить и получить карту · 4 900 ₽</button>
+            <div class="pay-trust">
+              <div class="pay-badges">
+                <span class="pay-badge">СБП · QR</span>
+                <span class="pay-badge">Мир / Visa / MC</span>
+                <span class="pay-badge">Т-Pay · SberPay</span>
+              </div>
+              <span class="pay-note">Фискальный чек 54-ФЗ и именной PDF с QR-кодом приходят через 1–2 минуты</span>
+            </div>
+            <div id="b-confirm" class="confirm-panel" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-band">
+      <div class="container faq-grid">
+        <div>
+          <h2 class="sec-h2">Коротко по делу</h2>
+          <p style="color:var(--muted);margin-top:0.75rem;">Всё, что важно знать перед оплатой в канун Нового года.</p>
+        </div>
+        <div class="faq-items">
+          <details open>
+            <summary>Сколько времени идёт электронный сертификат? <span>+</span></summary>
+            <p>1–2 минуты в любое время суток. Оплата и выдача PDF автоматизированы и работают 31 декабря без перерыва.</p>
+          </details>
+          <details>
+            <summary>Можно ли оплатить сертификатом косметику или поменять услугу? <span>+</span></summary>
+            <p>Да, всю сумму можно распределить на любые стрижки, бритьё, уход за лицом или мужскую косметику в клубе.</p>
+          </details>
+          <details>
+            <summary>Нужно ли распечатывать файл? <span>+</span></summary>
+            <p>Не обязательно — достаточно показать PDF с телефона или продиктовать код при записи. Бумажный вариант в чёрном конверте выдадим бесплатно в клубе.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="container club-trust-wrap">
+        <div class="club-metrics">
+          <span><strong>5.0 на Яндекс Картах</strong> · 612 отзывов</span>
+          <span>ул. Рубинштейна, 18 · 4 мин от м. Владимирская</span>
+          <span>Выдача PDF 24/7 + чек по 54-ФЗ</span>
+        </div>
+        <div class="club-reviews">
+          <article class="club-rev">
+            <p>«Брала мужу VIP на 3 визита вечером 30-го. Прислали карту в PDF за минуту, а потом ещё заехала за чёрным конвертом — смотрится как банковский металл».</p>
+            <div class="club-rev-meta"><span>Екатерина С. · VIP · 3 визита</span><span>Яндекс Карты</span></div>
+          </article>
+          <article class="club-rev">
+            <p>«Подарили сет с косметикой — мастер подобрал глину под мои волосы и идеально оформил бороду. Лучше любых дежурных носков и ремней».</p>
+            <div class="club-rev-meta"><span>Дмитрий Р. · Гость клуба</span><span>2ГИС</span></div>
+          </article>
+          <article class="club-rev">
+            <p>«Брал 4 сертификата коллегам на свободный номинал, каждому подписал свой оборот карты. Удобно, что на лицевой стороне нет суммы».</p>
+            <div class="club-rev-meta"><span>Игорь Л. · Корпоративный заказ</span><span>Яндекс Карты</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="pay-dialog" class="pay-dialog" closedby="any" aria-labelledby="pay-dlg-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h1 id="pay-dlg-title" class="dlg-title">Оплата клубной карты</h1>
+        <button type="button" class="dlg-close" id="dlg-close-btn" aria-label="Закрыть окно">&times;</button>
+      </div>
+      <div id="dlg-step-pay" style="display:flex;flex-direction:column;gap:0.95rem;">
+        <div class="dlg-summary" id="dlg-summary"></div>
+        <div class="dlg-methods" role="group" aria-label="Способ оплаты">
+          <button type="button" class="dlg-mbtn" data-pm="sbp" aria-pressed="true">СБП по QR (мгновенно)</button>
+          <button type="button" class="dlg-mbtn" data-pm="card" aria-pressed="false">Карта / Т-Pay / Мир</button>
+        </div>
+        <div class="dlg-qr-panel" id="dlg-qr-panel">
+          <div class="dlg-qr-box" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="100%" height="100%" fill="currentColor"><path d="M2 2h10v10H2zM4 4v6h6V4zM6 6h2v2H6zM24 2h10v10H24zM26 4v6h6V4zM28 6h2v2h-2zM2 24h10v10H2zM4 26v6h6v-6zM6 28h2v2H6zM15 3h3v3h-3zM19 7h3v3h-3zM15 11h3v4h-3zM21 14h4v3h-4zM14 18h5v3h-5zM26 16h3v5h-3zM31 15h3v4h-3zM16 23h4v4h-4zM22 22h5v3h-5zM29 24h5v3h-5zM15 30h6v4h-6zM24 28h4v6h-4zM30 30h4v4h-4z"/></svg>
+          </div>
+          <div class="dlg-qr-text">
+            <strong>Отсканируйте камерой банка (СБП)</strong>
+            Демо-режим оплаты: нажмите кнопку ниже, чтобы увидеть выдачу готовой именной карты.
+          </div>
+        </div>
+        <button type="button" id="dlg-confirm-pay" class="btn btn-brass tabular" style="width:100%;min-height:52px;" autofocus>Подтвердить оплату</button>
+      </div>
+      <div id="dlg-step-done" style="display:flex;flex-direction:column;gap:0.9rem;" hidden>
+        <p id="dlg-done-text" style="margin:0;font-size:0.88rem;color:#D7D1C6;line-height:1.5;"></p>
+        <img id="dlg-cert-img" class="dlg-preview-img" alt="Готовая карта КОДЕКС">
+        <div class="dlg-actions">
+          <button type="button" id="dlg-dl-png" class="btn btn-brass btn-sm">Скачать PNG (мессенджер)</button>
+          <button type="button" id="dlg-print-pdf" class="btn btn-outline btn-sm">Распечатать / PDF (A5)</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="mobile-sticky" id="mobile-sticky" aria-label="Быстрый переход к оформлению">
+    <div class="ms-info">
+      <strong id="ms-title">Стрижка + оформление бороды</strong>
+      <span class="tabular" id="ms-price">4 900 ₽ · PDF за 2 мин</span>
+    </div>
+    <a href="#studio" class="btn btn-brass btn-sm">Оформить</a>
+  </div>
+
+  <div class="print-sheet" aria-hidden="true">
+    <img id="print-cert-img" alt="Печатная версия карты КОДЕКС">
+    <p>КОДЕКС. · Санкт-Петербург, ул. Рубинштейна, 18 · +7 (812) 604-77-15 · Действует 12 месяцев</p>
+  </div>
+
+  <footer class="club-footer">
+    <div class="container foot-inner">
+      <div><strong style="color:var(--ivory);font-family:var(--font-display);letter-spacing:0.12em;">КОДЕКС.</strong> · Санкт-Петербург, ул. Рубинштейна, 18</div>
+      <div class="tabular">10:00–22:00 ежедневно · 31 декабря до 19:00 · +7 (812) 604-77-15</div>
+    </div>
+  </footer>
+
+  <script>
+    const SETS = [
+      { title: 'Стрижка + оформление бороды', sub: '90 мин · старший мастер · напиток в баре', price: 4900, finish: 'brass', ed: 'BRASS EDITION · 2026' },
+      { title: 'Королевское бритьё + уход лица', sub: '75 мин · опасная бритва · эвкалипт', price: 4200, finish: 'titanium', ed: 'BLACK TITANIUM · 2026' },
+      { title: 'Полный сет + мужская косметика', sub: '105 мин + подарочный набор глины и масла', price: 8900, finish: 'walnut', ed: 'DARK WALNUT · 2026' },
+      { title: 'Клубный абонемент · 3 визита', sub: 'На 12 месяцев к любому мастеру клуба', price: 13500, finish: 'vip', ed: 'VIP CLUB RESERVE' },
+      { title: 'Свободный номинал', sub: 'На любые услуги клуба и мужскую косметику', price: 10000, isNominal: true, finish: 'brass', ed: 'CUSTOM RESERVE · 2026' }
+    ];
+
+    const BUMP_PRICE = 900;
+    const state = {
+      idx: 0, customSum: 10000, bump: false, flipped: false,
+      rec: 'Дмитрий', snd: 'От Екатерины',
+      wish: 'С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.',
+      code: `KDX-2026-${Math.floor(1000 + Math.random() * 8999)}`
+    };
+    document.getElementById('hc-code').textContent = state.code;
+    document.getElementById('f-code').textContent = state.code;
+    const rub = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+
+    function currentSet() {
+      const s = SETS[state.idx] || SETS[0];
+      const base = s.isNominal
+        ? { ...s, title: `Номинал ${rub(Math.min(50000, Math.max(3000, state.customSum || 10000)))}`, price: Math.min(50000, Math.max(3000, state.customSum || 10000)) }
+        : s;
+      return { ...base, total: base.price + (state.bump ? BUMP_PRICE : 0) };
+    }
+
+    // 3D metallic tilt on Hero Card (no forced scroll on tap)
+    (function initHeroTilt() {
+      const card = document.getElementById('hero-metal-card');
+      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.transform = `rotateX(${((0.5 - py) * 12).toFixed(1)}deg) rotateY(${((px - 0.5) * 15).toFixed(1)}deg)`;
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+    })();
+
+    function render() {
+      const o = currentSet();
+      ['hero-metal-card', 'studio-front-card'].forEach((id) => {
+        document.getElementById(id).dataset.finish = o.finish;
+      });
+      document.getElementById('hc-edition').textContent = o.ed;
+      document.getElementById('hc-title').textContent = o.title;
+      document.getElementById('hc-sub').textContent = o.sub;
+      document.getElementById('hc-owner').textContent = `Владелец карты: ${state.rec}`;
+      document.getElementById('hero-cta-btn').textContent = `Подписать и оформить · ${rub(o.price)}`;
+
+      document.getElementById('f-edition').textContent = o.ed;
+      document.getElementById('f-title').textContent = o.title;
+      document.getElementById('f-sub').textContent = o.sub;
+      document.getElementById('f-owner').textContent = `Владелец карты: ${state.rec}`;
+      document.getElementById('b-wish').textContent = state.wish;
+      document.getElementById('b-from').textContent = state.snd || 'Клубная карта КОДЕКС';
+      document.getElementById('b-submit').textContent = `Оплатить и получить карту · ${rub(o.total)}`;
+      document.getElementById('ms-title').textContent = o.title;
+      document.getElementById('ms-price').textContent = `${rub(o.total)} · PDF за 2 мин`;
+
+      const rad = document.getElementById(`bs-${state.idx}`);
+      if (rad) rad.checked = true;
+      document.getElementById('b-custom-wrap').hidden = !SETS[state.idx].isNominal;
+      document.getElementById('b-custom-sum').required = !!SETS[state.idx].isNominal;
+      document.querySelectorAll('[data-set]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.set) === state.idx));
+      });
+    }
+
+    function pickSet(idx) {
+      state.idx = idx;
+      const hc = document.getElementById('hero-metal-card');
+      hc.classList.add('switching');
+      setTimeout(() => hc.classList.remove('switching'), 170);
+      render();
+    }
+
+    function toggleFlip(force) {
+      state.flipped = typeof force === 'boolean' ? force : !state.flipped;
+      document.getElementById('flip-card').classList.toggle('is-flipped', state.flipped);
+      document.getElementById('flip-btn').textContent = state.flipped ? 'Показать лицевую сторону' : 'Перевернуть карту (оборот)';
+    }
+
+    document.getElementById('flip-scene').addEventListener('click', () => toggleFlip());
+    document.getElementById('flip-btn').addEventListener('click', () => toggleFlip());
+    document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => pickSet(Number(b.dataset.set))));
+    document.querySelectorAll('input[name="b_set"]').forEach((r) => r.addEventListener('change', () => pickSet(Number(r.value))));
+
+    document.getElementById('b-rec').addEventListener('input', (e) => {
+      state.rec = e.target.value.trim() || 'Дмитрий';
+      if (state.flipped) toggleFlip(false);
+      render();
+    });
+    document.getElementById('b-snd').addEventListener('input', (e) => { state.snd = e.target.value.trim(); render(); });
+    document.getElementById('b-wish-in').addEventListener('focus', () => toggleFlip(true));
+    document.getElementById('b-wish-in').addEventListener('input', (e) => {
+      state.wish = e.target.value.trim() || 'С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.';
+      render();
+    });
+    document.querySelectorAll('[data-bw]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.getElementById('b-wish-in').value = b.dataset.bw;
+        state.wish = b.dataset.bw; toggleFlip(true); render();
+      });
+    });
+    document.getElementById('b-custom-sum').addEventListener('input', (e) => {
+      const n = Number(e.target.value.replace(/\D/g, ''));
+      if (n >= 3000 && n <= 50000) { state.customSum = n; e.target.setCustomValidity(''); }
+      else { e.target.setCustomValidity('Сумма от 3 000 до 50 000 ₽'); }
+      render();
+    });
+    document.querySelectorAll('input[name="b_del"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        const toHim = r.value === 'him';
+        document.getElementById('b-sched-row').hidden = !toHim;
+        document.getElementById('b-rec-email').required = toHim;
+      });
+    });
+    document.getElementById('b-bump').addEventListener('change', (e) => { state.bump = e.target.checked; render(); });
+
+    function drawMiniQr(ctx, x, y, size, fg, bg) {
+      ctx.save(); ctx.fillStyle = bg; ctx.fillRect(x, y, size, size); ctx.fillStyle = fg;
+      const u = size / 11;
+      const df = (fx, fy) => {
+        ctx.fillRect(x + fx * u, y + fy * u, 3 * u, 3 * u);
+        ctx.fillStyle = bg; ctx.fillRect(x + (fx + 0.6) * u, y + (fy + 0.6) * u, 1.8 * u, 1.8 * u);
+        ctx.fillStyle = fg; ctx.fillRect(x + (fx + 1.05) * u, y + (fy + 1.05) * u, 0.9 * u, 0.9 * u);
+      };
+      df(0.6, 0.6); df(7.4, 0.6); df(0.6, 7.4);
+      [[4.5,1],[5.8,2.2],[4.5,4.5],[6,4.5],[4.5,6.2],[7.5,5],[9,4.5],[5.8,7.6],[7.4,7.4],[9,7.4],[7.4,9],[9,9]].forEach(([px, py]) => {
+        ctx.fillRect(x + px * u, y + py * u, 0.95 * u, 0.95 * u);
+      });
+      ctx.restore();
+    }
+
+    function buildCardDataUrl() {
+      const c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
+      const ctx = c.getContext('2d'); const o = currentSet();
+      const pal = {
+        brass: { bg1: '#EED296', bg2: '#9B6E28', fg: '#13110D', acc: '#4A310B', crBg: '#121419', crFg: '#F0D49B' },
+        titanium: { bg1: '#252831', bg2: '#090A0D', fg: '#F5F0E7', acc: '#E3BC74', crBg: '#D4A552', crFg: '#141008' },
+        walnut: { bg1: '#352418', bg2: '#110A06', fg: '#F6EFE4', acc: '#E3BC74', crBg: '#D4A552', crFg: '#141008' },
+        vip: { bg1: '#171410', bg2: '#09090B', fg: '#FBF4E5', acc: '#E8C57B', crBg: '#D4A552', crFg: '#141008' }
+      }[o.finish];
+      const g = ctx.createLinearGradient(0, 0, 1600, 1000); g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1600, 1000);
+      ctx.strokeStyle = pal.acc; ctx.globalAlpha = 0.5; ctx.lineWidth = 2.5; ctx.strokeRect(48, 48, 1504, 904);
+      ctx.globalAlpha = 0.25; ctx.lineWidth = 1; ctx.strokeRect(66, 66, 1468, 868);
+      ctx.globalAlpha = 0.72; ctx.lineWidth = 3;
+      [[80,126,80,80,126,80],[1474,80,1520,80,1520,126],[80,874,80,920,126,920],[1474,920,1520,920,1520,874]].forEach(([x1,y1,x2,y2,x3,y3]) => {
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
+      });
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.fg; ctx.font = '600 44px "Unbounded", sans-serif'; ctx.fillText('КОДЕКС.', 116, 160);
+      ctx.textAlign = 'right'; ctx.font = '600 24px "Golos Text", sans-serif'; ctx.fillText(o.ed, 1484, 156);
+      ctx.textAlign = 'left'; ctx.font = '500 66px "Unbounded", sans-serif'; ctx.fillText(o.title, 116, 412, 1280);
+      ctx.fillStyle = pal.acc; ctx.font = '500 32px "Golos Text", sans-serif'; ctx.fillText(o.sub, 116, 484, 1240);
+      ctx.fillStyle = pal.fg; ctx.font = '600 38px "Golos Text", sans-serif'; ctx.fillText(`Владелец карты: ${state.rec}`, 116, 642, 1120);
+      ctx.globalAlpha = 0.8; ctx.font = '400 28px "Golos Text", sans-serif'; ctx.fillText(state.wish.slice(0, 86), 116, 718, 1100);
+      ctx.fillText(state.code, 116, 876);
+      ctx.textAlign = 'right'; ctx.fillText('12 месяцев · Рубинштейна, 18', 1150, 876);
+      drawMiniQr(ctx, 1190, 748, 132, '#0A0B0D', '#F5F0E7');
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.crBg;
+      ctx.beginPath(); ctx.arc(1418, 814, 62, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = pal.crFg; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = pal.crFg; ctx.textAlign = 'center'; ctx.font = '600 38px "Unbounded", sans-serif';
+      ctx.fillText('К.', 1420, 827);
+      return c.toDataURL('image/png');
+    }
+
+    function downloadCardPng() {
+      const a = document.createElement('a'); a.download = 'kodeks-card.png'; a.href = buildCardDataUrl(); a.click();
+    }
+    document.getElementById('barber-png-btn').addEventListener('click', downloadCardPng);
+
+    // Native <dialog> Checkout + Safari closedby fallback
+    const payDialog = document.getElementById('pay-dialog');
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+      let pressedOut = false;
+      payDialog.addEventListener('pointerdown', (e) => { pressedOut = outside(e, payDialog); });
+      payDialog.addEventListener('pointerup', (e) => { if (pressedOut && outside(e, payDialog)) payDialog.close(); });
+    }
+    document.getElementById('dlg-close-btn').addEventListener('click', () => payDialog.close());
+    payDialog.addEventListener('close', () => { payDialog.returnValue = ''; });
+    document.querySelectorAll('[data-pm]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.getElementById('dlg-qr-panel').querySelector('strong').textContent = b.dataset.pm === 'sbp'
+          ? 'Отсканируйте камерой банка (СБП)'
+          : 'Оплата картой Мир / Visa / MC или Т-Pay';
+      });
+    });
+    document.getElementById('dlg-confirm-pay').addEventListener('click', () => {
+      const btn = document.getElementById('dlg-confirm-pay'); const o = currentSet();
+      btn.disabled = true; btn.textContent = 'Проверяем оплату...';
+      setTimeout(() => {
+        btn.disabled = false; btn.textContent = `Подтвердить оплату · ${rub(o.total)}`;
+        const url = buildCardDataUrl();
+        document.getElementById('dlg-cert-img').src = url;
+        document.getElementById('print-cert-img').src = url;
+        document.getElementById('pay-dlg-title').textContent = `Оплачено · ${state.code}`;
+        document.getElementById('dlg-done-text').textContent = `Чек 54-ФЗ и именная карта отправлены на ${document.getElementById('b-email').value.trim()}. Скачайте PNG для мессенджера или распечатайте на формате A5.`;
+        document.getElementById('dlg-step-pay').hidden = true;
+        document.getElementById('dlg-step-done').hidden = false;
+      }, 650);
+    });
+    document.getElementById('dlg-dl-png').addEventListener('click', downloadCardPng);
+    document.getElementById('dlg-print-pdf').addEventListener('click', () => {
+      document.getElementById('print-cert-img').src = buildCardDataUrl();
+      payDialog.close();
+      setTimeout(() => window.print(), 180);
+    });
+
+    // Mobile sticky CTA
+    const stickyBar = document.getElementById('mobile-sticky');
+    let heroOut = false, studioIn = false;
+    const updSticky = () => stickyBar.classList.toggle('is-visible', heroOut && !studioIn);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { heroOut = !es[0].isIntersecting; updSticky(); }, { threshold: 0.15 }).observe(document.querySelector('.poster-hero'));
+      new IntersectionObserver((es) => { studioIn = es[0].isIntersecting; updSticky(); }, { threshold: 0.1 }).observe(document.getElementById('studio'));
+    }
+
+    const form = document.getElementById('barber-form');
+    const touched = new WeakSet();
+    const syncF = (el) => {
+      if (!el?.matches?.('input, textarea')) return;
+      const inv = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : (touched.has(el) && !el.validity.valid);
+      el.classList.toggle('user-invalid-fallback', inv);
+      el.setAttribute('aria-invalid', inv ? 'true' : 'false');
+    };
+    form.addEventListener('blur', (e) => { touched.add(e.target); syncF(e.target); }, true);
+    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncF(e.target); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let bad = null;
+      for (const el of form.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]):not([hidden]), textarea')) {
+        if (el.closest('[hidden]')) continue;
+        touched.add(el);
+        if (!el.validity.valid) { syncF(el); if (!bad) bad = el; }
+      }
+      if (bad) { bad.focus(); return; }
+      const o = currentSet();
+      const summary = document.getElementById('dlg-summary');
+      summary.innerHTML = '';
+      const addRow = (k, v, cls = '') => {
+        const d = document.createElement('div'); d.className = `dlg-sum-row ${cls}`;
+        const s1 = document.createElement('span'); s1.textContent = k;
+        const s2 = document.createElement('strong'); s2.textContent = v; s2.className = 'tabular';
+        d.append(s1, s2); summary.append(d);
+      };
+      addRow('Клубная карта', o.title);
+      addRow('Владелец', state.rec);
+      addRow('Номинал / сет', rub(o.price));
+      if (state.bump) addRow('Курьер + чёрный конверт', rub(BUMP_PRICE));
+      addRow('Итого к оплате', rub(o.total), 'dlg-sum-total');
+
+      document.getElementById('pay-dlg-title').textContent = 'Оплата клубной карты';
+      document.getElementById('dlg-confirm-pay').textContent = `Подтвердить оплату · ${rub(o.total)}`;
+      document.getElementById('dlg-step-pay').hidden = false;
+      document.getElementById('dlg-step-done').hidden = true;
+      payDialog.showModal();
+    });
+
+    render();
+  </script>
+</body>
+</html>

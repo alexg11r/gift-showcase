@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КЕДР &amp; ПАР — Новогодние подарочные сертификаты SPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Forum&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #05140F;
+      --emerald-900: #0A221A;
+      --emerald-800: #113529;
+      --gold-200: #F4E2B8;
+      --gold-300: #E6C789;
+      --gold-400: #CFA458;
+      --gold-600: #9C722E;
+      --burgundy-700: #6E1729;
+      --burgundy-600: #871F35;
+      --ivory-100: #F6F0E6;
+      --ivory-200: #E6DAC7;
+      --ink-dark: #151E19;
+      --ink-muted: #4C5851;
+      --ink-light: #F7F2E9;
+      --ink-light-muted: #BAC6BE;
+      --danger: #F97066;
+      --font-display: "Forum", Georgia, serif;
+      --font-body: "Onest", system-ui, sans-serif;
+      --font-script: "Caveat", cursive;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+      background: var(--emerald-950);
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      accent-color: var(--gold-400);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body { margin: 0; overflow-x: clip; }
+    [hidden] { display: none !important; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: 0.25em; }
+    ::selection { background: var(--gold-400); color: var(--emerald-950); }
+    :focus-visible { outline: 2.5px solid var(--gold-200); outline-offset: 3px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important;
+      overflow: hidden !important; width: 1px !important; height: 1px !important;
+      margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+    }
+
+    .container { width: min(100% - 2.25rem, 1260px); margin-inline: auto; }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 20, 15, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(207, 164, 88, 0.24);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 4.75rem; padding-block: 0.55rem;
+    }
+    .brand { display: flex; align-items: baseline; gap: 0.85rem; text-decoration: none; }
+    .brand-title {
+      font-family: var(--font-display); font-size: clamp(1.38rem, 1.2rem + 0.7vw, 1.85rem);
+      letter-spacing: 0.07em; color: var(--gold-200);
+    }
+    .brand-sub { font-size: 0.8125rem; color: var(--ink-light-muted); }
+    .header-right { display: flex; align-items: center; gap: 1.15rem; }
+
+    .countdown-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.42rem 0.95rem; border-radius: 999px;
+      background: rgba(207, 164, 88, 0.11);
+      border: 1px solid rgba(207, 164, 88, 0.32);
+      font-size: 0.8125rem; color: var(--gold-200); white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      min-height: 48px; padding: 0.8rem 1.65rem; border-radius: 999px;
+      border: 1px solid transparent; font-family: inherit; font-size: 0.94rem;
+      font-weight: 500; text-decoration: none; cursor: pointer;
+      transition: background-color 200ms ease, border-color 200ms ease, transform 160ms ease, box-shadow 200ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F0D9A8 0%, #CFA355 55%, #B8883C 100%);
+      color: var(--emerald-950); font-weight: 600;
+      box-shadow: 0 14px 34px -10px rgba(207, 164, 88, 0.52);
+    }
+    .btn-gold:hover { background: linear-gradient(135deg, #F7E5BE 0%, #DCBA72 55%, #C79948 100%); }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.04); color: var(--gold-200);
+      border-color: rgba(207, 164, 88, 0.42);
+    }
+    .btn-ghost-light:hover { background: rgba(207, 164, 88, 0.15); }
+    .btn-sm { min-height: 42px; padding: 0.55rem 1.2rem; font-size: 0.86rem; }
+
+    /* Theatrical Emerald Hero */
+    .hero {
+      position: relative;
+      min-height: min(94dvh, 930px);
+      display: flex; align-items: center;
+      padding-block: clamp(2.4rem, 5vw, 4.4rem);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 60% at 75% 38%, rgba(214, 172, 96, 0.22) 0%, transparent 64%),
+        radial-gradient(ellipse 55% 65% at 12% 86%, rgba(110, 23, 41, 0.36) 0%, transparent 64%),
+        linear-gradient(165deg, #071E16 0%, #04110D 100%);
+    }
+
+    #sparkle-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.78;
+    }
+
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2.2rem, 4.8vw, 4.5rem); align-items: center;
+    }
+
+    .hero-title {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(2.65rem, 1.7rem + 3.2vw, 4.75rem);
+      font-weight: 400; line-height: 0.99; letter-spacing: -0.02em;
+      color: var(--ink-light); text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 1.35rem 0 0; max-width: 49ch;
+      font-size: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+      color: var(--ink-light-muted); line-height: 1.65;
+    }
+
+    /* Interactive Option Selector in Hero (changes card design live!) */
+    .hero-quick-bar {
+      margin-top: 1.85rem;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem;
+    }
+
+    .quick-pill {
+      display: flex; align-items: center; gap: 0.65rem; text-align: left;
+      min-height: 54px; padding: 0.65rem 0.95rem; border-radius: 14px;
+      border: 1px solid rgba(207, 164, 88, 0.28);
+      background: rgba(255, 255, 255, 0.04); color: var(--ink-light);
+      font-family: inherit; cursor: pointer;
+      transition: all 200ms ease;
+    }
+    .quick-pill:hover { border-color: var(--gold-200); background: rgba(207, 164, 88, 0.13); }
+    .quick-pill[aria-pressed="true"] {
+      background: rgba(207, 164, 88, 0.18);
+      border-color: var(--gold-200);
+      box-shadow: 0 10px 26px -12px rgba(207, 164, 88, 0.45);
+    }
+    .qp-swatch {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid rgba(255, 245, 220, 0.65);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.35);
+    }
+    .qp-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .qp-text strong { font-size: 0.87rem; font-weight: 600; color: var(--ink-light); }
+    .qp-text span { font-size: 0.78rem; color: var(--gold-200); }
+
+    .hero-cta-row {
+      margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem;
+    }
+    .hero-meta-note { font-size: 0.84rem; color: var(--gold-200); max-width: 26ch; line-height: 1.4; }
+
+    /* Jewelry-Grade 3D Certificate Stage */
+    .stage-backdrop-photo {
+      position: relative; width: 100%;
+      border-radius: 26px; padding: clamp(1.2rem, 2.6vw, 2.15rem);
+      background:
+        linear-gradient(155deg, rgba(6, 24, 18, 0.56), rgba(4, 16, 12, 0.84)),
+        url("../assets/spa_couple.jpg") center / cover no-repeat;
+      border: 1px solid rgba(230, 199, 137, 0.34);
+      box-shadow: 0 40px 85px -24px rgba(0, 0, 0, 0.8);
+      perspective: 1200px;
+    }
+
+    .foil-card {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      padding: clamp(1.55rem, 5cqi, 2.35rem) clamp(1.7rem, 5.6cqi, 2.6rem);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background 420ms ease, border-color 320ms ease, box-shadow 320ms ease;
+      container-type: inline-size;
+    }
+
+    .foil-card.switching {
+      transform: scale(0.975) rotateY(-6deg);
+    }
+
+    /* 1. DEFAULT: Brushed Champagne Gold Edition */
+    .foil-card[data-material="gold"] {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 250, 232, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 86% 88%, rgba(128, 86, 26, 0.42) 0%, transparent 52%),
+        repeating-linear-gradient(112deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 4px),
+        linear-gradient(135deg, #F4DFAD 0%, #DFBC75 34%, #C49547 68%, #DFC07D 100%);
+      color: #1A1710;
+      border: 1.5px solid rgba(255, 248, 224, 0.85);
+      box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(156, 114, 46, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px rgba(102, 68, 18, 0.45);
+    }
+
+    /* 2. Forest Emerald Velvet Edition */
+    .foil-card[data-material="emerald"] {
+      background:
+        radial-gradient(circle at 84% 15%, rgba(226, 195, 134, 0.3) 0%, transparent 46%),
+        repeating-linear-gradient(130deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 5px),
+        linear-gradient(142deg, #134131 0%, #092119 52%, #05130E 100%);
+      color: #F7F1E5;
+      border: 1.5px solid rgba(232, 204, 146, 0.65);
+      box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(244, 226, 184, 0.45);
+    }
+
+    /* 3. Royal Ruby Silk Edition */
+    .foil-card[data-material="burgundy"] {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(244, 214, 152, 0.28) 0%, transparent 48%),
+        repeating-linear-gradient(120deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 5px),
+        linear-gradient(142deg, #881E35 0%, #560F1F 54%, #350712 100%);
+      color: #FAF3EA;
+      border: 1.5px solid rgba(240, 210, 152, 0.65);
+      box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(244, 226, 184, 0.4);
+    }
+
+    /* 4. Winter Porcelain Silk Edition */
+    .foil-card[data-material="champagne"] {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+        repeating-linear-gradient(90deg, rgba(160,130,85,0.03) 0 1px, transparent 1px 6px),
+        linear-gradient(145deg, #FCF8F0 0%, #EFE4D1 100%);
+      color: #16231D;
+      border: 1.5px solid #C8A25B;
+      box-shadow: 0 30px 60px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .foil-sheen {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(circle at var(--mx, 72%) var(--my, 24%), rgba(255, 250, 230, 0.42) 0%, transparent 50%);
+      mix-blend-mode: soft-light;
+    }
+    .foil-card[data-material="gold"] .foil-sheen {
+      background: radial-gradient(circle at var(--mx, 72%) var(--my, 24%), rgba(255, 253, 244, 0.75) 0%, transparent 48%);
+      mix-blend-mode: overlay;
+    }
+
+    /* Guilloche + Botanical Branch Engraving Layer */
+    .card-ornament-svg {
+      position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px);
+      pointer-events: none; z-index: 1;
+    }
+    .card-branch-svg {
+      position: absolute; right: -8px; top: -6px; width: 46%; height: 74%;
+      pointer-events: none; z-index: 1; opacity: 0.2;
+    }
+    .foil-card[data-material="gold"] .card-branch-svg { opacity: 0.16; }
+
+    /* Embossed Wax Seal Medallion on Certificate */
+    .card-seal {
+      position: absolute; right: clamp(18px, 4.5cqi, 34px); bottom: clamp(24px, 6cqi, 46px);
+      width: clamp(46px, 11cqi, 64px); height: clamp(46px, 11cqi, 64px);
+      border-radius: 50%; z-index: 3; pointer-events: none;
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: clamp(0.75rem, 2.3cqi, 1rem); letter-spacing: 0.04em;
+      background: radial-gradient(circle at 32% 28%, #8F2239 0%, #5B0F20 68%, #3B0813 100%);
+      color: #F4DFAD;
+      border: 2px solid rgba(244, 223, 173, 0.55);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36), inset 0 2px 4px rgba(255, 220, 170, 0.35);
+    }
+    .foil-card[data-material="burgundy"] .card-seal,
+    .foil-card[data-material="emerald"] .card-seal {
+      background: radial-gradient(circle at 32% 28%, #F7E5B8 0%, #C99A49 68%, #8B6120 100%);
+      color: #211505;
+      border-color: rgba(255, 248, 225, 0.65);
+    }
+
+    .fc-top, .fc-mid, .fc-bot { position: relative; z-index: 3; }
+    .fc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .fc-brand { font-family: var(--font-display); font-size: clamp(1.1rem, 4cqi, 1.55rem); letter-spacing: 0.08em; }
+    .foil-card[data-material="emerald"] .fc-brand,
+    .foil-card[data-material="burgundy"] .fc-brand { color: var(--gold-200); }
+    .foil-card[data-material="gold"] .fc-brand { color: #241907; }
+    .foil-card[data-material="champagne"] .fc-brand { color: #7C5821; }
+
+    .fc-edition-tag {
+      padding: 0.2rem 0.6rem; border-radius: 999px;
+      font-size: clamp(0.58rem, 1.65cqi, 0.7rem); font-weight: 600; letter-spacing: 0.04em;
+      border: 1px solid currentColor; opacity: 0.78; white-space: nowrap;
+    }
+
+    .fc-title {
+      margin: 0.1rem 0 0; font-family: var(--font-display);
+      font-size: clamp(1.4rem, 5.4cqi, 2.38rem); line-height: 1.03;
+      max-width: 82%;
+    }
+    .fc-sub { margin: 0.25rem 0 0; font-size: clamp(0.73rem, 2.15cqi, 0.9rem); font-weight: 500; opacity: 0.85; max-width: 80%; }
+    .foil-card[data-material="emerald"] .fc-sub,
+    .foil-card[data-material="burgundy"] .fc-sub { color: var(--gold-200); opacity: 1; }
+    .foil-card[data-material="gold"] .fc-sub { color: #54370E; opacity: 1; }
+    .foil-card[data-material="champagne"] .fc-sub { color: #6E1729; opacity: 1; }
+
+    .fc-script-wrap {
+      margin-top: 0.6rem; padding-top: 0.55rem; max-width: 78%;
+      border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    }
+    .fc-recipient {
+      margin: 0; font-family: var(--font-script);
+      font-size: clamp(1.38rem, 4.7cqi, 2rem); line-height: 1.04;
+    }
+    .foil-card[data-material="emerald"] .fc-recipient,
+    .foil-card[data-material="burgundy"] .fc-recipient { color: var(--gold-200); }
+    .foil-card[data-material="gold"] .fc-recipient { color: #3D121B; }
+    .foil-card[data-material="champagne"] .fc-recipient { color: #6E1729; }
+
+    .fc-wish {
+      margin: 0.16rem 0 0; font-size: clamp(0.68rem, 1.95cqi, 0.82rem); opacity: 0.84;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .fc-bot {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+      padding-right: 4.5rem;
+      font-size: clamp(0.63rem, 1.75cqi, 0.74rem); opacity: 0.8;
+    }
+
+    .stage-caption {
+      margin-top: 1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      font-size: 0.82rem; color: var(--gold-200);
+    }
+
+    /* Act 2: Editorial Photo-Rich Winter Rituals Showcase */
+    .rituals-section {
+      background: var(--ivory-100);
+      color: var(--ink-dark);
+      padding-block: clamp(3.5rem, 7vw, 6.25rem);
+    }
+
+    .section-head-split {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.5rem 3rem; align-items: end;
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+    }
+    .sec-title {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(2.15rem, 1.5rem + 2.3vw, 3.6rem);
+      font-weight: 400; line-height: 1.02; letter-spacing: -0.02em;
+    }
+    .sec-lead { margin: 0; font-size: 1rem; color: var(--ink-muted); max-width: 48ch; line-height: 1.6; }
+
+    .ritual-mosaic {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 1.4rem; align-items: stretch;
+    }
+
+    /* Flagship Photo Card */
+    .ritual-flagship {
+      position: relative; overflow: hidden; border-radius: 24px;
+      background: #081D16; color: var(--ink-light);
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(207, 164, 88, 0.35);
+      box-shadow: 0 30px 65px -24px rgba(10, 34, 26, 0.42);
+    }
+    .flagship-media {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    }
+    .flagship-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 600ms ease;
+    }
+    .ritual-flagship:hover .flagship-media img { transform: scale(1.03); }
+    .flagship-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,29,22,0.08) 35%, #081D16 100%);
+    }
+    .flagship-tag {
+      position: absolute; top: 1.25rem; left: 1.25rem; z-index: 2;
+      padding: 0.4rem 0.95rem; border-radius: 999px;
+      background: rgba(110, 23, 41, 0.92); backdrop-filter: blur(6px);
+      color: var(--gold-200); font-size: 0.8rem; font-weight: 500;
+      border: 1px solid rgba(244, 226, 184, 0.35);
+    }
+    .flagship-body {
+      padding: 0.4rem clamp(1.5rem, 3vw, 2.4rem) clamp(1.6rem, 3vw, 2.4rem);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; flex: 1;
+    }
+    .flagship-body h3 {
+      margin: 0; font-family: var(--font-display);
+      font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.7rem); font-weight: 400; line-height: 1.05;
+    }
+    .flagship-body p { margin: 0.85rem 0 0; color: var(--ink-light-muted); line-height: 1.62; }
+
+    /* Photo Horizontal Cards on the Right */
+    .ritual-list-stack { display: flex; flex-direction: column; gap: 1.15rem; }
+
+    .ritual-photo-card {
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-200);
+      border-radius: 20px; overflow: hidden;
+      display: grid; grid-template-columns: 195px minmax(0, 1fr);
+      box-shadow: 0 16px 36px -22px rgba(21, 30, 25, 0.22);
+      transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+    }
+    .ritual-photo-card:hover {
+      border-color: var(--gold-400); transform: translateY(-2px);
+      box-shadow: 0 22px 44px -20px rgba(21, 30, 25, 0.28);
+    }
+    .rpc-img { height: 100%; min-height: 185px; overflow: hidden; background: var(--emerald-900); }
+    .rpc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+    .ritual-photo-card:hover .rpc-img img { transform: scale(1.05); }
+
+    .rpc-body {
+      padding: 1.2rem 1.35rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.7rem;
+    }
+    .ritual-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .ritual-row-top h3 { margin: 0; font-family: var(--font-display); font-size: 1.42rem; font-weight: 400; line-height: 1.1; }
+    .ritual-price { font-weight: 600; font-size: 1.06rem; white-space: nowrap; color: var(--burgundy-700); }
+    .rpc-body p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5; }
+    .ritual-row-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding-top: 0.6rem; border-top: 1px solid var(--ivory-200);
+      font-size: 0.82rem; color: var(--ink-muted);
+    }
+    .pick-link-btn {
+      background: none; border: 0; padding: 0.3rem 0;
+      font-family: inherit; font-size: 0.86rem; font-weight: 600;
+      color: var(--emerald-900); cursor: pointer;
+      border-bottom: 1.5px solid var(--gold-400);
+    }
+    .pick-link-btn:hover { color: var(--burgundy-700); border-color: var(--burgundy-700); }
+
+    /* Act 3: Personalization Workshop */
+    .workshop-section {
+      padding-block: clamp(3.5rem, 7vw, 6.25rem);
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 20%, rgba(110, 23, 41, 0.3) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 85% 80%, rgba(207, 164, 88, 0.14) 0%, transparent 65%),
+        var(--emerald-950);
+    }
+
+    .workshop-grid {
+      display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start;
+    }
+    .workshop-preview { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .material-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.9rem 1rem; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(207, 164, 88, 0.24);
+    }
+    .mat-swatches { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .mat-btn {
+      display: inline-flex; align-items: center; gap: 0.42rem;
+      min-height: 40px; padding: 0.38rem 0.82rem; border-radius: 999px;
+      border: 1px solid rgba(207, 164, 88, 0.28);
+      background: transparent; color: var(--ink-light);
+      font-family: inherit; font-size: 0.82rem; cursor: pointer;
+    }
+    .mat-btn[aria-pressed="true"] {
+      background: rgba(207, 164, 88, 0.2); border-color: var(--gold-200); color: var(--gold-200); font-weight: 600;
+    }
+    .mat-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); }
+
+    .velvet-form {
+      background: rgba(10, 32, 24, 0.86);
+      border: 1px solid rgba(207, 164, 88, 0.28);
+      border-radius: 22px; padding: clamp(1.5rem, 3vw, 2.4rem);
+      display: flex; flex-direction: column; gap: 1.6rem;
+      box-shadow: 0 32px 68px -24px rgba(0, 0, 0, 0.7);
+    }
+    .vf-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .vf-group + .vf-group { padding-top: 1.4rem; border-top: 1px solid rgba(207, 164, 88, 0.16); }
+    .vf-group > legend {
+      font-family: var(--font-display); font-size: 1.55rem; color: var(--gold-200);
+      padding: 0; margin-bottom: 1rem; width: 100%;
+    }
+
+    .ritual-radio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .rr-item { position: relative; }
+    .rr-lbl {
+      display: flex; flex-direction: column; gap: 0.18rem;
+      padding: 0.8rem 0.95rem; border-radius: 12px; min-height: 70px;
+      border: 1px solid rgba(207, 164, 88, 0.26);
+      background: rgba(5, 20, 15, 0.65); cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .rr-lbl strong { font-size: 0.88rem; color: var(--ink-light); font-weight: 600; }
+    .rr-lbl span { font-size: 0.82rem; color: var(--gold-200); }
+    .rr-item input:checked + .rr-lbl {
+      border-color: var(--gold-200);
+      background: rgba(207, 164, 88, 0.17);
+    }
+    .rr-item input:focus-visible + .rr-lbl { outline: 2.5px solid var(--gold-200); outline-offset: 2px; }
+
+    .seg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .seg-opt { position: relative; }
+    .seg-lbl {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 46px; padding: 0.55rem 0.9rem; border-radius: 10px;
+      border: 1px solid rgba(207, 164, 88, 0.28);
+      background: rgba(255, 255, 255, 0.03); color: var(--ink-light-muted);
+      font-size: 0.88rem; font-weight: 500; cursor: pointer;
+    }
+    .seg-opt input:checked + .seg-lbl { background: var(--burgundy-700); border-color: var(--gold-300); color: #FFF; }
+    .seg-opt input:focus-visible + .seg-lbl { outline: 2.5px solid var(--gold-200); outline-offset: 2px; }
+
+    .field-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .field-col { display: flex; flex-direction: column; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.85rem; font-weight: 500; color: var(--ink-light); }
+    .field input, .field textarea {
+      width: 100%; font: inherit; font-size: max(1rem, 1em); min-height: 48px;
+      padding: 0.7rem 0.95rem; border-radius: 10px;
+      border: 1px solid rgba(207, 164, 88, 0.3);
+      background: rgba(5, 20, 15, 0.88); color: var(--ink-light);
+    }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--danger); background: rgba(180, 35, 24, 0.16);
+    }
+    .error-msg { display: none; font-size: 0.82rem; color: var(--danger); }
+    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+
+    .wish-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.2rem; }
+    .wish-chip {
+      min-height: 36px; padding: 0.3rem 0.75rem; border-radius: 999px;
+      border: 1px solid rgba(207, 164, 88, 0.28);
+      background: rgba(255, 255, 255, 0.04); color: var(--gold-200);
+      font-family: inherit; font-size: 0.8rem; cursor: pointer;
+    }
+    .wish-chip:hover { background: rgba(207, 164, 88, 0.16); }
+
+    .order-done {
+      padding: 1.25rem; border-radius: 14px;
+      background: rgba(207, 164, 88, 0.14); border: 1px solid var(--gold-300);
+    }
+    .order-done h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1.5rem; color: var(--gold-200); }
+    .order-done p { margin: 0.35rem 0; font-size: 0.9rem; color: var(--ink-light-muted); }
+
+    /* Act 4: Physical Presentation + FAQ */
+    .delivery-band { background: var(--ivory-100); color: var(--ink-dark); padding-block: clamp(3.5rem, 6.5vw, 5.5rem); }
+    .delivery-split {
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+    }
+    .delivery-photo { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 28px 60px -24px rgba(10, 34, 26, 0.32); }
+    .delivery-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .faq-list { margin-top: 2rem; border-top: 1px solid var(--ivory-200); }
+    .faq-list details { border-bottom: 1px solid var(--ivory-200); }
+    .faq-list summary {
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1rem 0; font-weight: 600; cursor: pointer;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list p { margin: 0 0 1rem; font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; }
+
+    .site-footer { background: var(--emerald-950); border-top: 1px solid rgba(207, 164, 88, 0.22); padding-block: 2.5rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; font-size: 0.9rem; color: var(--ink-light-muted); }
+
+    /* Trust Bar & Gift Reviews */
+    .trust-strip {
+      margin-top: clamp(2.5rem, 5vw, 3.75rem);
+      padding-top: 2rem; border-top: 1px solid var(--ivory-200);
+    }
+    .trust-metrics {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem;
+      padding: 1rem 1.35rem; border-radius: 16px;
+      background: #FFFDF8; border: 1px solid var(--ivory-200);
+      font-size: 0.88rem; color: var(--ink-dark);
+    }
+    .trust-metrics strong { color: var(--ruby-700); font-weight: 600; }
+    .reviews-grid {
+      margin-top: 1.35rem;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+    }
+    .review-card {
+      padding: 1.25rem 1.35rem; border-radius: 16px;
+      background: #FFFDF8; border: 1px solid var(--ivory-200);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+    }
+    .review-card p { margin: 0; font-size: 0.9rem; color: var(--ink-dark); line-height: 1.55; }
+    .review-meta { font-size: 0.78rem; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 0.5rem; }
+
+    /* Order Bump & Payment Trust Badges */
+    .order-bump {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.9rem 1.05rem; border-radius: 12px; cursor: pointer;
+      border: 1px dashed rgba(230, 199, 137, 0.5);
+      background: rgba(207, 164, 88, 0.08);
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .order-bump:has(input:checked) {
+      border-style: solid; border-color: var(--gold-200);
+      background: rgba(207, 164, 88, 0.18);
+    }
+    .order-bump input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--gold-300); flex-shrink: 0; }
+    .ob-text strong { display: block; font-size: 0.88rem; color: var(--ink-light); font-weight: 600; }
+    .ob-text span { display: block; font-size: 0.78rem; color: var(--ink-light-muted); margin-top: 2px; line-height: 1.4; }
+    .pay-trust {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      margin-top: -0.25rem; text-align: center;
+    }
+    .pay-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+    .pay-badge {
+      padding: 0.24rem 0.65rem; border-radius: 6px;
+      border: 1px solid rgba(207, 164, 88, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.74rem; font-weight: 600; color: var(--gold-200); letter-spacing: 0.03em;
+    }
+    .pay-note { font-size: 0.77rem; color: var(--ink-light-muted); }
+
+    /* Native Modal Checkout Dialog */
+    dialog.pay-dialog {
+      padding: 0; border: 1px solid rgba(230, 199, 137, 0.45);
+      border-radius: 22px; max-width: 520px; width: calc(100% - 2rem);
+      background: linear-gradient(160deg, #0D2E22 0%, #061812 100%);
+      color: var(--ink-light);
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.75);
+    }
+    dialog.pay-dialog:modal { overscroll-behavior: contain; }
+    dialog.pay-dialog::backdrop {
+      background: rgba(2, 10, 8, 0.76);
+      backdrop-filter: blur(6px);
+      overflow: hidden; overscroll-behavior: contain;
+    }
+    .dlg-inner { padding: 1.6rem 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 1.15rem; }
+    .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .dlg-title { margin: 0; font-family: var(--font-display); font-size: 1.65rem; font-weight: 400; color: var(--gold-200); line-height: 1.1; }
+    .dlg-close {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(207, 164, 88, 0.35); background: transparent;
+      color: var(--ink-light); font-size: 1.25rem; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .dlg-close:hover { background: rgba(207, 164, 88, 0.16); }
+    .dlg-summary {
+      padding: 0.95rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(207, 164, 88, 0.22);
+      display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem;
+    }
+    .dlg-sum-row { display: flex; justify-content: space-between; gap: 0.75rem; color: var(--ink-light-muted); }
+    .dlg-sum-row strong { color: var(--ink-light); font-weight: 600; }
+    .dlg-sum-total { padding-top: 0.55rem; margin-top: 0.25rem; border-top: 1px solid rgba(207, 164, 88, 0.22); font-size: 1rem; color: var(--gold-200); }
+    .dlg-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .dlg-mbtn {
+      min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 10px;
+      border: 1px solid rgba(207, 164, 88, 0.28); background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-light); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .dlg-mbtn[aria-pressed="true"] { border-color: var(--gold-200); background: rgba(207, 164, 88, 0.2); color: var(--gold-200); }
+    .dlg-qr-panel {
+      display: flex; align-items: center; gap: 1.1rem;
+      padding: 0.95rem; border-radius: 14px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(207, 164, 88, 0.2);
+    }
+    .dlg-qr-box { width: 92px; height: 92px; padding: 7px; border-radius: 10px; background: #FFFDF8; color: #0A1E17; flex-shrink: 0; }
+    .dlg-qr-text { font-size: 0.84rem; color: var(--ink-light-muted); line-height: 1.45; }
+    .dlg-qr-text strong { display: block; color: var(--ink-light); margin-bottom: 0.2rem; }
+    .dlg-preview-img { width: 100%; border-radius: 12px; border: 1px solid rgba(230, 199, 137, 0.45); display: block; }
+    .dlg-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+
+    /* Mobile Sticky Checkout Bar */
+    .mobile-sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: rgba(6, 22, 16, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(207, 164, 88, 0.35);
+      display: none; align-items: center; justify-content: space-between; gap: 0.75rem;
+      transform: translateY(110%); transition: transform 240ms ease;
+    }
+    .mobile-sticky.is-visible { transform: translateY(0); }
+    .ms-info strong { display: block; font-size: 0.84rem; color: var(--ink-light); line-height: 1.2; }
+    .ms-info span { display: block; font-size: 0.78rem; color: var(--gold-200); }
+
+    /* Clean A5 Print Sheet */
+    .print-sheet { display: none; }
+    @media print {
+      body > *:not(.print-sheet) { display: none !important; }
+      .print-sheet { display: flex !important; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 12mm; background: #FFF; color: #111; }
+      .print-sheet img { width: 100%; max-width: 190mm; border-radius: 8mm; }
+      .print-sheet p { margin-top: 8mm; font-size: 11pt; color: #333; text-align: center; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .section-head-split, .ritual-mosaic, .workshop-grid, .delivery-split, .reviews-grid { grid-template-columns: minmax(0, 1fr); }
+      .workshop-preview { position: static; }
+    }
+    @media (max-width: 768px) {
+      .mobile-sticky { display: flex; }
+      body { padding-bottom: 72px; }
+    }
+    @media (max-width: 640px) {
+      .countdown-pill, .brand-sub { display: none; }
+      .hero-quick-bar, .field-grid-2, .seg-grid, .ritual-radio-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); }
+      .ritual-photo-card { grid-template-columns: minmax(0, 1fr); }
+      .rpc-img { aspect-ratio: 16 / 10; min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title">КЕДР &amp; ПАР</span>
+        <span class="brand-sub">Зимняя SPA-резиденция · Москва</span>
+      </a>
+      <div class="header-right">
+        <div class="countdown-pill tabular" id="ny-countdown">До боя курантов: 14 дн · 14 ч</div>
+        <a href="#workshop" class="btn btn-gold btn-sm">Собрать подарок</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Подарите тишину и тепло, пока город стоит в пробках</h1>
+          <p class="hero-lead">Именной электронный сертификат в SPA-резиденцию «КЕДР &amp; ПАР». Выберите зимний ритуал — карта сразу сменит оформление, а праздничный PDF придёт на почту через 2 минуты даже вечером 31 декабря.</p>
+
+          <div class="hero-quick-bar" role="group" aria-label="Быстрый выбор новогоднего подарка">
+            <button type="button" class="quick-pill" data-pick-idx="0" aria-pressed="true">
+              <span class="qp-swatch" style="background:linear-gradient(135deg,#F4DFAD,#C49547);"></span>
+              <span class="qp-text"><strong>Зимняя сказка для двоих</strong><span class="tabular">14 500 ₽ · Золотое издание</span></span>
+            </button>
+            <button type="button" class="quick-pill" data-pick-idx="1" aria-pressed="false">
+              <span class="qp-swatch" style="background:linear-gradient(135deg,#184B39,#061711);"></span>
+              <span class="qp-text"><strong>Кедр и тёплые камни</strong><span class="tabular">7 500 ₽ · Хвойный бархат</span></span>
+            </button>
+            <button type="button" class="quick-pill" data-pick-idx="2" aria-pressed="false">
+              <span class="qp-swatch" style="background:linear-gradient(135deg,#8E2038,#3B0813);"></span>
+              <span class="qp-text"><strong>День тишины All-Inclusive</strong><span class="tabular">17 900 ₽ · Рубиновый шёлк</span></span>
+            </button>
+            <button type="button" class="quick-pill" data-pick-idx="3" aria-pressed="false">
+              <span class="qp-swatch" style="background:linear-gradient(135deg,#FCF8F0,#E3D2B5);"></span>
+              <span class="qp-text"><strong>Свободный номинал</strong><span class="tabular">от 5 000 ₽ · Зимний фарфор</span></span>
+            </button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#workshop" class="btn btn-gold">Подписать и оформить сертификат</a>
+            <span class="hero-meta-note">Срок действия 6 месяцев · свободный обмен ритуала</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-backdrop-photo">
+            <article class="foil-card" id="hero-foil-card" data-material="gold" aria-label="Интерактивная золотая подарочная карта">
+              <div class="foil-sheen" aria-hidden="true"></div>
+              <svg class="card-ornament-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
+                <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.5" stroke-opacity="0.28"/>
+                <path d="M11 22V11h11M378 11h11v11M11 228v11h11M378 239h11v-11" stroke-width="1.3" stroke-opacity="0.65"/>
+              </svg>
+              <svg class="card-branch-svg" viewBox="0 0 220 180" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <path d="M210 10C160 35 120 75 78 165M174 30l-28-5M154 48l-30 1M135 70l-32 7M116 98l-30 12M176 30l9 25M156 48l12 28M137 70l14 31"/>
+                <circle cx="148" cy="24" r="2.2" fill="currentColor"/><circle cx="118" cy="54" r="1.8" fill="currentColor"/><circle cx="176" cy="78" r="2" fill="currentColor"/>
+              </svg>
+              <div class="card-seal" aria-hidden="true">К&amp;П</div>
+
+              <div class="fc-top">
+                <div class="fc-brand">КЕДР &amp; ПАР</div>
+                <div class="fc-edition-tag tabular" id="hero-card-tag">GOLD RESERVE · 2026</div>
+              </div>
+              <div class="fc-mid">
+                <div class="fc-title" id="hero-card-title">Зимняя сказка для двоих</div>
+                <div class="fc-sub" id="hero-card-sub">150 минут · хаммам, пилинг, синхронный массаж</div>
+                <div class="fc-script-wrap">
+                  <p class="fc-recipient" id="hero-card-recipient">Для любимой Анны</p>
+                  <p class="fc-wish" id="hero-card-wish">Пусть этот год начнётся с тепла, спокойствия и времени для себя.</p>
+                </div>
+              </div>
+              <div class="fc-bot">
+                <span>Подарочный сертификат</span>
+                <span class="tabular">Действует до 30.06.2027</span>
+              </div>
+            </article>
+            <div class="stage-caption">
+              <span>Поведите курсором — перелив фольги · кликните опцию слева</span>
+              <span class="tabular">PDF A5 + конверт</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rituals-section" aria-labelledby="rituals-h">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="rituals-h" class="sec-title">Четыре зимних ритуала вместо дежурного подарка</h2>
+          <p class="sec-lead">На самой открытке печатается название программы без цены. Если получателю захочется другую процедуру, администратор обменяет сертификат на любую услугу резиденции.</p>
+        </div>
+
+        <div class="ritual-mosaic">
+          <article class="ritual-flagship">
+            <div class="flagship-media">
+              <span class="flagship-tag">Выбор декабря · Золотой сертификат</span>
+              <img src="../assets/spa_couple.jpg" alt="Приватный зимний SPA-люкс для двоих со свечами, паром и камином" width="1280" height="720">
+            </div>
+            <div class="flagship-body">
+              <div>
+                <h3>Зимняя сказка для двоих</h3>
+                <p>Два с половиной часа полной тишины в приватном кедровом люксе: мягкий прогрев в хаммаме, хвойно-солевой пилинг, синхронный аромамассаж тёплым маслом пихты и отдых у камина с травяным сбором и ягодами.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+                <div>
+                  <div style="font-family:var(--font-display);font-size:2.2rem;color:var(--gold-200);" class="tabular">14 500 ₽</div>
+                  <div style="font-size:0.84rem;color:var(--ink-light-muted);">150 минут · 2 гостя</div>
+                </div>
+                <button type="button" class="btn btn-gold" data-select-ritual="0">Выбрать этот ритуал</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="ritual-list-stack">
+            <article class="ritual-photo-card">
+              <div class="rpc-img">
+                <img src="../assets/spa_stones.jpg" alt="Горячие базальтовые камни, эфирное масло сибирского кедра и свечи" width="800" height="600">
+              </div>
+              <div class="rpc-body">
+                <div>
+                  <div class="ritual-row-top">
+                    <h3>Кедр и тёплые камни</h3>
+                    <span class="ritual-price tabular">7 500 ₽</span>
+                  </div>
+                  <p>Глубокий расслабляющий массаж тела с горячим базальтом, маслом сибирского кедра и уходом для стоп.</p>
+                </div>
+                <div class="ritual-row-foot">
+                  <span>90 минут · 1 гость</span>
+                  <button type="button" class="pick-link-btn" data-select-ritual="1">Оформить в подарок</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="ritual-photo-card">
+              <div class="rpc-img">
+                <img src="../assets/spa_lounge.jpg" alt="Зимний панорамный SPA-лаунж с кашемировым пледом и видом на хвойный лес" width="800" height="600">
+              </div>
+              <div class="rpc-body">
+                <div>
+                  <div class="ritual-row-top">
+                    <h3>День тишины All-Inclusive</h3>
+                    <span class="ritual-price tabular">17 900 ₽</span>
+                  </div>
+                  <p>Три часа восстановления: парение, обёртывание, скульптурирующий массаж лица и ужин у панорамного окна.</p>
+                </div>
+                <div class="ritual-row-foot">
+                  <span>180 минут · 1 гость</span>
+                  <button type="button" class="pick-link-btn" data-select-ritual="2">Оформить в подарок</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="ritual-photo-card">
+              <div class="rpc-img">
+                <img src="../assets/spa_voucher.jpg" alt="Фирменный подарочный сертификат с бордовой атласной лентой и сургучной печатью" width="800" height="600">
+              </div>
+              <div class="rpc-body">
+                <div>
+                  <div class="ritual-row-top">
+                    <h3>Свободный номинал</h3>
+                    <span class="ritual-price tabular">от 5 000 ₽</span>
+                  </div>
+                  <p>Комфортная сумма от 5 000 до 50 000 ₽ — получатель сам выберет массаж, уход или серию визитов.</p>
+                </div>
+                <div class="ritual-row-foot">
+                  <span>На любые услуги и уход</span>
+                  <button type="button" class="pick-link-btn" data-select-ritual="3">Выбрать сумму</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workshop" class="workshop-section" aria-labelledby="workshop-h">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="workshop-h" class="sec-title">Мастерская именного сертификата</h2>
+          <p class="sec-lead" style="color:var(--ink-light-muted);">Переключайте ювелирную фактуру карты, подписывайте живым почерком и скачивайте открытку сразу после настройки.</p>
+        </div>
+
+        <div class="workshop-grid">
+          <div class="workshop-preview">
+            <article class="foil-card" id="main-foil-card" data-material="gold" aria-label="Предпросмотр вашего сертификата">
+              <div class="foil-sheen" aria-hidden="true"></div>
+              <svg class="card-ornament-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+                <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
+                <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.5" stroke-opacity="0.28"/>
+                <path d="M11 22V11h11M378 11h11v11M11 228v11h11M378 239h11v-11" stroke-width="1.3" stroke-opacity="0.65"/>
+              </svg>
+              <svg class="card-branch-svg" viewBox="0 0 220 180" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <path d="M210 10C160 35 120 75 78 165M174 30l-28-5M154 48l-30 1M135 70l-32 7M116 98l-30 12M176 30l9 25M156 48l12 28M137 70l14 31"/>
+                <circle cx="148" cy="24" r="2.2" fill="currentColor"/><circle cx="118" cy="54" r="1.8" fill="currentColor"/><circle cx="176" cy="78" r="2" fill="currentColor"/>
+              </svg>
+              <div class="card-seal" aria-hidden="true">К&amp;П</div>
+
+              <div class="fc-top">
+                <div class="fc-brand">КЕДР &amp; ПАР</div>
+                <div class="fc-edition-tag tabular" id="main-card-code">№ NY-26-8419</div>
+              </div>
+              <div class="fc-mid">
+                <div class="fc-title" id="main-card-title">Зимняя сказка для двоих</div>
+                <div class="fc-sub" id="main-card-sub">150 минут · 2 гостя · без цены в открытке</div>
+                <div class="fc-script-wrap">
+                  <p class="fc-recipient" id="main-card-recipient">Для любимой Анны</p>
+                  <p class="fc-wish" id="main-card-wish">Пусть этот год начнётся с тепла, спокойствия и времени для себя.</p>
+                </div>
+              </div>
+              <div class="fc-bot">
+                <span id="main-card-sender">От: Алексея</span>
+                <span class="tabular">Действует 6 месяцев</span>
+              </div>
+            </article>
+
+            <div class="material-bar">
+              <div class="mat-swatches" role="group" aria-label="Материал открытки">
+                <button type="button" class="mat-btn" data-mat="gold" aria-pressed="true"><span class="mat-dot" style="background:linear-gradient(135deg,#F4DFAD,#C49547);"></span>Золотой слиток</button>
+                <button type="button" class="mat-btn" data-mat="emerald" aria-pressed="false"><span class="mat-dot" style="background:#0F3226;"></span>Хвойный бархат</button>
+                <button type="button" class="mat-btn" data-mat="burgundy" aria-pressed="false"><span class="mat-dot" style="background:#6E1729;"></span>Рубиновый шёлк</button>
+                <button type="button" class="mat-btn" data-mat="champagne" aria-pressed="false"><span class="mat-dot" style="background:#EFE4D1;"></span>Фарфор</button>
+              </div>
+              <button type="button" id="dl-png-btn" class="btn btn-ghost-light btn-sm">Скачать PNG</button>
+            </div>
+          </div>
+
+          <form id="spa-form" class="velvet-form" method="post" action="#workshop" novalidate aria-labelledby="workshop-h">
+            <fieldset class="vf-group">
+              <legend>Выбор подарка</legend>
+              <div class="field-col">
+                <div class="ritual-radio-grid">
+                  <div class="rr-item">
+                    <input class="visually-hidden" type="radio" name="ritual_radio" id="rr-0" value="0" checked>
+                    <label class="rr-lbl" for="rr-0"><strong>Зимняя сказка для двоих</strong><span class="tabular">14 500 ₽ · 150 мин</span></label>
+                  </div>
+                  <div class="rr-item">
+                    <input class="visually-hidden" type="radio" name="ritual_radio" id="rr-1" value="1">
+                    <label class="rr-lbl" for="rr-1"><strong>Кедр и тёплые камни</strong><span class="tabular">7 500 ₽ · 90 мин</span></label>
+                  </div>
+                  <div class="rr-item">
+                    <input class="visually-hidden" type="radio" name="ritual_radio" id="rr-2" value="2">
+                    <label class="rr-lbl" for="rr-2"><strong>День тишины All-Inclusive</strong><span class="tabular">17 900 ₽ · 180 мин</span></label>
+                  </div>
+                  <div class="rr-item">
+                    <input class="visually-hidden" type="radio" name="ritual_radio" id="rr-3" value="3">
+                    <label class="rr-lbl" for="rr-3"><strong>Свободный номинал</strong><span>Указать свою сумму</span></label>
+                  </div>
+                </div>
+                <div class="field" id="custom-sum-wrap" hidden>
+                  <label for="custom-sum">Сумма сертификата (₽)</label>
+                  <input type="text" id="custom-sum" name="custom_sum" inputmode="numeric" value="5000" pattern="[0-9\s]{4,7}" data-error="sum-err">
+                  <div id="sum-err" class="error-msg">Укажите сумму цифрами от 3 000 до 100 000 ₽.</div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="vf-group">
+              <legend>Персональная подпись</legend>
+              <div class="field-col">
+                <div class="field-grid-2">
+                  <div class="field">
+                    <label for="rec-name">Кому дарим</label>
+                    <input type="text" id="rec-name" name="recipient" placeholder="Для любимой Анны" maxlength="40" required data-error="rec-err" enterkeyhint="next">
+                    <div id="rec-err" class="error-msg">Напишите имя получателя, чтобы подписать сертификат.</div>
+                  </div>
+                  <div class="field">
+                    <label for="snd-name">От кого</label>
+                    <input type="text" id="snd-name" name="sender" placeholder="От Алексея" maxlength="36" enterkeyhint="next">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="wish-input">Пожелание</label>
+                  <textarea id="wish-input" name="wish" maxlength="130" placeholder="Пусть этот год начнётся с тепла, спокойствия и времени для себя."></textarea>
+                  <div class="wish-chips">
+                    <button type="button" class="wish-chip" data-w="С Новым годом! Пусть этот вечер подарит полное спокойствие и тепло.">С Новым годом</button>
+                    <button type="button" class="wish-chip" data-w="Заслуженный отдых после бесконечного декабря. С любовью!">После декабря</button>
+                    <button type="button" class="wish-chip" data-w="Для тебя — день без звонков, спешки и забот.">День без спешки</button>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="vf-group">
+              <legend>Доставка PDF и оплата</legend>
+              <div class="field-col">
+                <div class="seg-grid">
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="send_mode" id="sm-me" value="me" checked>
+                    <label class="seg-lbl" for="sm-me">Прислать мне сразу</label>
+                  </div>
+                  <div class="seg-opt">
+                    <input class="visually-hidden" type="radio" name="send_mode" id="sm-her" value="recipient">
+                    <label class="seg-lbl" for="sm-her">Отправить к точному часу</label>
+                  </div>
+                </div>
+
+                <div id="schedule-row" class="field-grid-2" hidden>
+                  <div class="field">
+                    <label for="rec-email">Email получателя</label>
+                    <input type="email" id="rec-email" name="rec_email" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="re-err">
+                    <div id="re-err" class="error-msg">Укажите корректный email получателя.</div>
+                  </div>
+                  <div class="field">
+                    <label for="send-at">Дата и время (МСК)</label>
+                    <input type="datetime-local" id="send-at" name="send_at" value="2026-12-31T23:55">
+                  </div>
+                </div>
+
+                <div class="field-grid-2">
+                  <div class="field">
+                    <label for="buyer-email">Ваш Email для PDF и чека</label>
+                    <input type="email" id="buyer-email" name="buyer_email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="be-err" enterkeyhint="next">
+                    <div id="be-err" class="error-msg">Введите email в формате name@mail.ru.</div>
+                  </div>
+                  <div class="field">
+                    <label for="buyer-tel">Телефон / WhatsApp</label>
+                    <input type="tel" id="buyer-tel" name="buyer_tel" required autocomplete="tel" inputmode="tel" placeholder="+7 999 000-00-00" pattern="[\+\d\s\-\(\)]{10,20}" data-error="bt-err" enterkeyhint="done">
+                    <div id="bt-err" class="error-msg">Введите номер телефона (от 10 цифр).</div>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <label class="order-bump" for="spa-bump">
+              <input type="checkbox" id="spa-bump" name="bump">
+              <span class="ob-text">
+                <strong>+ Доставка в бархатном конверте с сургучной печатью сегодня (+1 400 ₽)</strong>
+                <span>Курьер привезёт напечатанную золотую открытку в течение 3 часов по Москве (плюс PDF сразу на почту).</span>
+              </span>
+            </label>
+
+            <button type="submit" id="pay-btn" class="btn btn-gold tabular" style="width:100%;min-height:56px;font-size:1.02rem;">Перейти к оплате · 14 500 ₽</button>
+            <div class="pay-trust">
+              <div class="pay-badges">
+                <span class="pay-badge">СБП · QR</span>
+                <span class="pay-badge">Мир / Visa / MC</span>
+                <span class="pay-badge">Т-Pay · SberPay</span>
+              </div>
+              <span class="pay-note">Фискальный чек 54-ФЗ и именной PDF приходят автоматически через 1–2 минуты</span>
+            </div>
+            <div id="order-done" class="order-done" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery-band">
+      <div class="container delivery-split">
+        <div class="delivery-photo">
+          <img src="../assets/spa_voucher.jpg" alt="Фирменный сертификат с бордовой атласной лентой и сургучной печатью" width="1200" height="900">
+        </div>
+        <div>
+          <h2 class="sec-title">Идеально и в мессенджере, и в руках под ёлкой</h2>
+          <p class="sec-lead" style="margin-top:1rem;">Электронный PDF приходит на почту за 2 минуты, а если хотите вручить подарок лично — бесплатно упакуем вашу именную открытку в плотный конверт с бордовой атласной лентой и сургучной печатью на ресепшене.</p>
+          <div class="faq-list">
+            <details open>
+              <summary>Успею ли получить сертификат вечером 31 декабря? <span>+</span></summary>
+              <p>Да, оплата и генерация именного PDF работают круглосуточно. Через 1–2 минуты после оплаты файл окажется на вашей почте.</p>
+            </details>
+            <details>
+              <summary>Что если я не угадал с SPA-программой? <span>+</span></summary>
+              <p>Получатель сможет обменять выбранный ритуал на любые другие процедуры резиденции в пределах суммы без потери номинала.</p>
+            </details>
+            <details>
+              <summary>Сколько действует сертификат? <span>+</span></summary>
+              <p>Ровно 6 месяцев с 1 января — удобно прийти и в новогодние каникулы, и весной.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="container trust-strip">
+        <div class="trust-metrics">
+          <span><strong>5.0 на Яндекс Картах</strong> · 438 отзывов гостей</span>
+          <span>м. Арбатская / Тверская · бесплатная парковка во дворе</span>
+          <span>Автоматическая выдача PDF 24/7 + чек 54-ФЗ</span>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p>«Вспомнил про подарок жене 31 декабря в 20:40. Оплатил по СБП за минуту, распечатал золотую открытку — выглядело так, будто готовился за месяц».</p>
+            <div class="review-meta"><span>Алексей М. · Зимняя сказка для двоих</span><span>Яндекс Карты</span></div>
+          </article>
+          <article class="review-card">
+            <p>«Мне подарили «Кедр и тёплые камни», а на ресепшене без доплат и вопросов обменяли часть программы на массаж лица. Очень бережный сервис».</p>
+            <div class="review-meta"><span>Ольга К. · Гостья резиденции</span><span>2ГИС</span></div>
+          </article>
+          <article class="review-card">
+            <p>«Забрали бумажный сертификат в бархатном конверте с сургучной печатью — дарили руководителю, конверт прямо держит статус».</p>
+            <div class="review-meta"><span>Марина В. · День тишины All-Inclusive</span><span>Яндекс Карты</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="pay-dialog" class="pay-dialog" closedby="any" aria-labelledby="pay-dlg-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h1 id="pay-dlg-title" class="dlg-title">Оплата сертификата</h1>
+        <button type="button" class="dlg-close" id="dlg-close-btn" aria-label="Закрыть окно">&times;</button>
+      </div>
+
+      <div id="dlg-step-pay" style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="dlg-summary" id="dlg-summary"></div>
+        <div class="dlg-methods" role="group" aria-label="Способ оплаты">
+          <button type="button" class="dlg-mbtn" data-pm="sbp" aria-pressed="true">СБП по QR (мгновенно)</button>
+          <button type="button" class="dlg-mbtn" data-pm="card" aria-pressed="false">Карта / Т-Pay / Мир</button>
+        </div>
+        <div class="dlg-qr-panel" id="dlg-qr-panel">
+          <div class="dlg-qr-box" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="100%" height="100%" fill="currentColor"><path d="M2 2h10v10H2zM4 4v6h6V4zM6 6h2v2H6zM24 2h10v10H24zM26 4v6h6V4zM28 6h2v2h-2zM2 24h10v10H2zM4 26v6h6v-6zM6 28h2v2H6zM15 3h3v3h-3zM19 7h3v3h-3zM15 11h3v4h-3zM21 14h4v3h-4zM14 18h5v3h-5zM26 16h3v5h-3zM31 15h3v4h-3zM16 23h4v4h-4zM22 22h5v3h-5zM29 24h5v3h-5zM15 30h6v4h-6zM24 28h4v6h-4zM30 30h4v4h-4z"/></svg>
+          </div>
+          <div class="dlg-qr-text">
+            <strong>Отсканируйте камерой банка (СБП)</strong>
+            Демо-режим оплаты: нажмите кнопку ниже, чтобы увидеть мгновенную выдачу готового сертификата.
+          </div>
+        </div>
+        <button type="button" id="dlg-confirm-pay" class="btn btn-gold tabular" style="width:100%;min-height:52px;" autofocus>Подтвердить оплату</button>
+      </div>
+
+      <div id="dlg-step-done" style="display:flex;flex-direction:column;gap:0.95rem;" hidden>
+        <p id="dlg-done-text" style="margin:0;font-size:0.9rem;color:var(--ink-light-muted);line-height:1.5;"></p>
+        <img id="dlg-cert-img" class="dlg-preview-img" alt="Готовый именной сертификат КЕДР & ПАР">
+        <div class="dlg-actions">
+          <button type="button" id="dlg-dl-png" class="btn btn-gold btn-sm">Скачать PNG (мессенджер)</button>
+          <button type="button" id="dlg-print-pdf" class="btn btn-ghost-light btn-sm">Распечатать / PDF (A5)</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="mobile-sticky" id="mobile-sticky" aria-label="Быстрый переход к оформлению">
+    <div class="ms-info">
+      <strong id="ms-title">Зимняя сказка для двоих</strong>
+      <span class="tabular" id="ms-price">14 500 ₽ · PDF за 2 мин</span>
+    </div>
+    <a href="#workshop" class="btn btn-gold btn-sm">Оформить</a>
+  </div>
+
+  <div class="print-sheet" aria-hidden="true">
+    <img id="print-cert-img" alt="Печатная версия сертификата">
+    <p>КЕДР &amp; ПАР · Москва, Большая Никитская, 24 · +7 (495) 842-19-30 · Предъявите этот сертификат или назовите номер при записи</p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong style="color:var(--gold-200);font-family:var(--font-display);font-size:1.25rem;letter-spacing:0.06em;">КЕДР &amp; ПАР</strong> · Москва, Большая Никитская, 24</div>
+      <div class="tabular">Ежедневно 10:00–22:00 · 31 декабря до 19:00 · +7 (495) 842-19-30</div>
+    </div>
+  </footer>
+
+  <script>
+    const RITUALS = [
+      { title: 'Зимняя сказка для двоих', sub: '150 минут · хаммам, пилинг, синхронный массаж', price: 14500, defaultMat: 'gold', tag: 'GOLD RESERVE · 2026' },
+      { title: 'Кедр и тёплые камни', sub: '90 минут · горячий базальт и масло сибирского кедра', price: 7500, defaultMat: 'emerald', tag: 'FOREST VELVET · 2026' },
+      { title: 'День тишины All-Inclusive', sub: '180 минут · парение, уход за лицом и ужин в лаунже', price: 17900, defaultMat: 'burgundy', tag: 'ROYAL RUBY · VIP' },
+      { title: 'Свободный номинал', sub: 'На любые ритуалы, массажи и уход в резиденции', price: 5000, isNominal: true, defaultMat: 'champagne', tag: 'WINTER PORCELAIN · 2026' }
+    ];
+
+    const st = {
+      idx: 0, customSum: 5000, mat: 'gold', manualMat: false, bump: false,
+      rec: 'Для любимой Анны', snd: 'Алексея',
+      wish: 'Пусть этот год начнётся с тепла, спокойствия и времени для себя.',
+      code: `№ NY-26-${Math.floor(1000 + Math.random() * 8999)}`
+    };
+    const BUMP_PRICE = 1400;
+    document.getElementById('main-card-code').textContent = st.code;
+    const rub = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+
+    function tickCountdown() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+      const diff = Math.max(0, target - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('ny-countdown').textContent = `До боя курантов: ${d} дн · ${String(h).padStart(2,'0')} ч · ${String(m).padStart(2,'0')} м`;
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 30000);
+
+    (function initSparkles() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('sparkle-canvas');
+      const ctx = c.getContext('2d');
+      let w, h, pts;
+      function resize() {
+        w = c.width = c.offsetWidth; h = c.height = c.offsetHeight;
+        pts = Array.from({ length: 36 }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: 0.7 + Math.random() * 2,
+          vx: (Math.random() - 0.5) * 0.22, vy: 0.14 + Math.random() * 0.28,
+          a: 0.16 + Math.random() * 0.55, p: Math.random() * Math.PI * 2
+        }));
+      }
+      resize(); window.addEventListener('resize', resize);
+      (function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy; p.p += 0.018;
+          if (p.y > h + 8) { p.y = -8; p.x = Math.random() * w; }
+          ctx.fillStyle = `rgba(244, 226, 184, ${(p.a * (0.55 + 0.45 * Math.sin(p.p))).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      })();
+    })();
+
+    function attachTilt(el) {
+      if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        el.style.transform = `rotateX(${((0.5 - py) * 11).toFixed(1)}deg) rotateY(${((px - 0.5) * 14).toFixed(1)}deg)`;
+        el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+    }
+    attachTilt(document.getElementById('hero-foil-card'));
+    attachTilt(document.getElementById('main-foil-card'));
+
+    function pulseCards() {
+      ['hero-foil-card', 'main-foil-card'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.classList.add('switching');
+        setTimeout(() => el.classList.remove('switching'), 170);
+      });
+    }
+
+    function currentOffer() {
+      const r = RITUALS[st.idx] || RITUALS[0];
+      const base = r.isNominal
+        ? { title: `Номинал ${rub(Math.min(100000, Math.max(3000, st.customSum || 5000)))}`, sub: r.sub, price: Math.min(100000, Math.max(3000, st.customSum || 5000)), tag: r.tag }
+        : r;
+      return { ...base, total: base.price + (st.bump ? BUMP_PRICE : 0) };
+    }
+
+    function syncAll() {
+      const o = currentOffer();
+      ['hero-foil-card', 'main-foil-card'].forEach((id) => {
+        document.getElementById(id).dataset.material = st.mat;
+      });
+      document.getElementById('hero-card-tag').textContent = o.tag;
+      document.getElementById('hero-card-title').textContent = o.title;
+      document.getElementById('hero-card-sub').textContent = o.sub;
+      document.getElementById('hero-card-recipient').textContent = st.rec;
+      document.getElementById('hero-card-wish').textContent = st.wish;
+
+      document.getElementById('main-card-title').textContent = o.title;
+      document.getElementById('main-card-sub').textContent = o.sub;
+      document.getElementById('main-card-recipient').textContent = st.rec;
+      document.getElementById('main-card-wish').textContent = st.wish;
+      document.getElementById('main-card-sender').textContent = st.snd ? `От: ${st.snd}` : 'С наилучшими пожеланиями';
+      document.getElementById('pay-btn').textContent = `Перейти к оплате · ${rub(o.total)}`;
+      document.getElementById('ms-title').textContent = o.title;
+      document.getElementById('ms-price').textContent = `${rub(o.total)} · PDF за 2 мин`;
+
+      const rad = document.getElementById(`rr-${st.idx}`);
+      if (rad) rad.checked = true;
+      document.getElementById('custom-sum-wrap').hidden = !RITUALS[st.idx].isNominal;
+      document.getElementById('custom-sum').required = !!RITUALS[st.idx].isNominal;
+
+      document.querySelectorAll('[data-pick-idx]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pickIdx) === st.idx)));
+      document.querySelectorAll('[data-mat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mat === st.mat)));
+    }
+
+    function chooseOption(idx, scrollToWorkshop = false, forceDefaultMat = true) {
+      st.idx = idx;
+      if (forceDefaultMat || !st.manualMat) {
+        st.mat = RITUALS[idx].defaultMat;
+        if (forceDefaultMat) st.manualMat = false;
+      }
+      pulseCards();
+      syncAll();
+      if (scrollToWorkshop) document.getElementById('workshop').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-pick-idx]').forEach((b) => {
+      b.addEventListener('click', () => chooseOption(Number(b.dataset.pickIdx), false, true));
+    });
+    document.querySelectorAll('[data-select-ritual]').forEach((b) => {
+      b.addEventListener('click', () => chooseOption(Number(b.dataset.selectRitual), true, true));
+    });
+    document.querySelectorAll('input[name="ritual_radio"]').forEach((r) => {
+      r.addEventListener('change', () => chooseOption(Number(r.value), false, false));
+    });
+    document.querySelectorAll('[data-mat]').forEach((b) => {
+      b.addEventListener('click', () => { st.mat = b.dataset.mat; st.manualMat = true; pulseCards(); syncAll(); });
+    });
+    document.getElementById('spa-bump').addEventListener('change', (e) => { st.bump = e.target.checked; syncAll(); });
+    document.getElementById('custom-sum').addEventListener('input', (e) => {
+      const n = Number(e.target.value.replace(/\D/g, ''));
+      if (n >= 3000 && n <= 100000) { st.customSum = n; e.target.setCustomValidity(''); }
+      else { e.target.setCustomValidity('Сумма от 3 000 до 100 000 ₽'); }
+      syncAll();
+    });
+    document.getElementById('rec-name').addEventListener('input', (e) => { st.rec = e.target.value.trim() || 'Для любимой Анны'; syncAll(); });
+    document.getElementById('snd-name').addEventListener('input', (e) => { st.snd = e.target.value.trim(); syncAll(); });
+    document.getElementById('wish-input').addEventListener('input', (e) => {
+      st.wish = e.target.value.trim() || 'Пусть этот год начнётся с тепла, спокойствия и времени для себя.'; syncAll();
+    });
+    document.querySelectorAll('[data-w]').forEach((b) => {
+      b.addEventListener('click', () => { document.getElementById('wish-input').value = b.dataset.w; st.wish = b.dataset.w; syncAll(); });
+    });
+    document.querySelectorAll('input[name="send_mode"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        const toRec = r.value === 'recipient';
+        document.getElementById('schedule-row').hidden = !toRec;
+        document.getElementById('rec-email').required = toRec;
+      });
+    });
+
+    function drawMiniQr(ctx, x, y, size, fg, bg) {
+      ctx.save();
+      ctx.fillStyle = bg; ctx.fillRect(x, y, size, size);
+      ctx.fillStyle = fg;
+      const u = size / 11;
+      const drawFinder = (fx, fy) => {
+        ctx.fillRect(x + fx * u, y + fy * u, 3 * u, 3 * u);
+        ctx.fillStyle = bg; ctx.fillRect(x + (fx + 0.6) * u, y + (fy + 0.6) * u, 1.8 * u, 1.8 * u);
+        ctx.fillStyle = fg; ctx.fillRect(x + (fx + 1.05) * u, y + (fy + 1.05) * u, 0.9 * u, 0.9 * u);
+      };
+      drawFinder(0.6, 0.6); drawFinder(7.4, 0.6); drawFinder(0.6, 7.4);
+      [[4.5,1],[5.8,2.2],[4.5,4.5],[6,4.5],[4.5,6.2],[7.5,5],[9,4.5],[5.8,7.6],[7.4,7.4],[9,7.4],[7.4,9],[9,9]].forEach(([px, py]) => {
+        ctx.fillRect(x + px * u, y + py * u, 0.95 * u, 0.95 * u);
+      });
+      ctx.restore();
+    }
+
+    function buildCardDataUrl() {
+      const c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
+      const ctx = c.getContext('2d'); const o = currentOffer();
+      const pal = {
+        gold: { bg1: '#F4DFAD', bg2: '#C49547', fg: '#1A1710', acc: '#54370E', sealBg: '#6E1729', sealFg: '#F4DFAD' },
+        emerald: { bg1: '#144232', bg2: '#05130E', fg: '#F7F1E5', acc: '#E6C789', sealBg: '#D4AA5C', sealFg: '#211505' },
+        burgundy: { bg1: '#881E35', bg2: '#350712', fg: '#FAF3EA', acc: '#E6C789', sealBg: '#D4AA5C', sealFg: '#211505' },
+        champagne: { bg1: '#FCF8F0', bg2: '#E8D8BE', fg: '#16231D', acc: '#6E1729', sealBg: '#6E1729', sealFg: '#F4DFAD' }
+      }[st.mat];
+      const g = ctx.createLinearGradient(0, 0, 1600, 1000); g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1600, 1000);
+      ctx.strokeStyle = pal.acc; ctx.globalAlpha = 0.5; ctx.lineWidth = 2.5; ctx.strokeRect(46, 46, 1508, 908);
+      ctx.globalAlpha = 0.25; ctx.lineWidth = 1; ctx.strokeRect(64, 64, 1472, 872);
+      // Corner L-brackets
+      ctx.globalAlpha = 0.7; ctx.lineWidth = 3;
+      [[78,124,78,78,124,78],[1476,78,1522,78,1522,124],[78,876,78,922,124,922],[1476,922,1522,922,1522,876]].forEach(([x1,y1,x2,y2,x3,y3]) => {
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
+      });
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.fg; ctx.font = '400 54px "Forum", Georgia, serif';
+      ctx.fillText('КЕДР & ПАР', 118, 164);
+      ctx.textAlign = 'right'; ctx.font = '500 26px "Onest", sans-serif'; ctx.fillText(st.code, 1482, 160);
+      ctx.textAlign = 'left'; ctx.font = '400 84px "Forum", Georgia, serif'; ctx.fillText(o.title, 118, 405, 1280);
+      ctx.fillStyle = pal.acc; ctx.font = '500 34px "Onest", sans-serif'; ctx.fillText(o.sub, 118, 474, 1240);
+      ctx.font = '600 74px "Caveat", cursive'; ctx.fillText(st.rec, 118, 636, 1120);
+      ctx.fillStyle = pal.fg; ctx.globalAlpha = 0.85; ctx.font = '400 30px "Onest", sans-serif';
+      ctx.fillText(st.wish.slice(0, 88), 118, 710, 1100);
+      ctx.globalAlpha = 0.78; ctx.font = '400 26px "Onest", sans-serif';
+      ctx.fillText(st.snd ? `От: ${st.snd}` : 'Подарочный сертификат', 118, 876);
+      ctx.textAlign = 'right'; ctx.fillText('Действует 6 месяцев · Москва', 1150, 876);
+      // QR + Wax seal
+      drawMiniQr(ctx, 1190, 748, 132, '#141714', '#FFFDF8');
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.sealBg;
+      ctx.beginPath(); ctx.arc(1418, 814, 64, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = pal.sealFg; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = pal.sealFg; ctx.textAlign = 'center'; ctx.font = '400 34px "Forum", Georgia, serif';
+      ctx.fillText('К&П', 1418, 826);
+      return c.toDataURL('image/png');
+    }
+
+    function downloadPng() {
+      const a = document.createElement('a'); a.download = 'kedr-par-certificate.png'; a.href = buildCardDataUrl(); a.click();
+    }
+    document.getElementById('dl-png-btn').addEventListener('click', downloadPng);
+
+    // Native <dialog> Checkout + Safari closedby fallback
+    const payDialog = document.getElementById('pay-dialog');
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+      let pressedOut = false;
+      payDialog.addEventListener('pointerdown', (e) => { pressedOut = outside(e, payDialog); });
+      payDialog.addEventListener('pointerup', (e) => { if (pressedOut && outside(e, payDialog)) payDialog.close(); });
+    }
+    document.getElementById('dlg-close-btn').addEventListener('click', () => payDialog.close());
+    payDialog.addEventListener('close', () => { payDialog.returnValue = ''; });
+
+    document.querySelectorAll('[data-pm]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const isSbp = b.dataset.pm === 'sbp';
+        document.getElementById('dlg-qr-panel').querySelector('strong').textContent = isSbp
+          ? 'Отсканируйте камерой банка (СБП)'
+          : 'Оплата картой Мир / Visa / MC или Т-Pay';
+      });
+    });
+
+    document.getElementById('dlg-confirm-pay').addEventListener('click', () => {
+      const btn = document.getElementById('dlg-confirm-pay');
+      const o = currentOffer();
+      btn.disabled = true; btn.textContent = 'Проверяем оплату...';
+      setTimeout(() => {
+        btn.disabled = false; btn.textContent = `Подтвердить оплату · ${rub(o.total)}`;
+        const dataUrl = buildCardDataUrl();
+        document.getElementById('dlg-cert-img').src = dataUrl;
+        document.getElementById('print-cert-img').src = dataUrl;
+        document.getElementById('pay-dlg-title').textContent = `Оплачено · ${st.code}`;
+        document.getElementById('dlg-done-text').textContent = `Чек 54-ФЗ и именной PDF отправлены на ${document.getElementById('buyer-email').value.trim()}. Вы уже можете скачать открытку или распечатать её на формате A5.`;
+        document.getElementById('dlg-step-pay').hidden = true;
+        document.getElementById('dlg-step-done').hidden = false;
+      }, 650);
+    });
+    document.getElementById('dlg-dl-png').addEventListener('click', downloadPng);
+    document.getElementById('dlg-print-pdf').addEventListener('click', () => {
+      document.getElementById('print-cert-img').src = buildCardDataUrl();
+      payDialog.close();
+      setTimeout(() => window.print(), 180);
+    });
+
+    // Mobile sticky CTA visibility
+    const stickyBar = document.getElementById('mobile-sticky');
+    const heroSec = document.querySelector('.hero');
+    const workshopSec = document.getElementById('workshop');
+    let heroOut = false, workshopIn = false;
+    const updateSticky = () => stickyBar.classList.toggle('is-visible', heroOut && !workshopIn);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { heroOut = !es[0].isIntersecting; updateSticky(); }, { threshold: 0.15 }).observe(heroSec);
+      new IntersectionObserver((es) => { workshopIn = es[0].isIntersecting; updateSticky(); }, { threshold: 0.1 }).observe(workshopSec);
+    }
+
+    const form = document.getElementById('spa-form');
+    const touched = new WeakSet();
+    const syncField = (el) => {
+      if (!el?.matches?.('input, textarea')) return;
+      const inv = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : (touched.has(el) && !el.validity.valid);
+      el.classList.toggle('user-invalid-fallback', inv);
+      el.setAttribute('aria-invalid', inv ? 'true' : 'false');
+    };
+    form.addEventListener('blur', (e) => { touched.add(e.target); syncField(e.target); }, true);
+    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncField(e.target); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let bad = null;
+      for (const el of form.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]):not([hidden]), textarea')) {
+        if (el.closest('[hidden]')) continue;
+        touched.add(el);
+        if (!el.validity.valid) { syncField(el); if (!bad) bad = el; }
+      }
+      if (bad) { bad.focus(); return; }
+      const o = currentOffer();
+      const summary = document.getElementById('dlg-summary');
+      summary.innerHTML = '';
+      const addRow = (k, v, cls = '') => {
+        const d = document.createElement('div'); d.className = `dlg-sum-row ${cls}`;
+        const s1 = document.createElement('span'); s1.textContent = k;
+        const s2 = document.createElement('strong'); s2.textContent = v; s2.className = 'tabular';
+        d.append(s1, s2); summary.append(d);
+      };
+      addRow('Сертификат', o.title);
+      addRow('Получатель', st.rec);
+      addRow('Номинал / ритуал', rub(o.price));
+      if (st.bump) addRow('Курьер + бархатный конверт', rub(BUMP_PRICE));
+      addRow('Итого к оплате', rub(o.total), 'dlg-sum-total');
+
+      document.getElementById('pay-dlg-title').textContent = 'Оплата сертификата';
+      document.getElementById('dlg-confirm-pay').textContent = `Подтвердить оплату · ${rub(o.total)}`;
+      document.getElementById('dlg-step-pay').hidden = false;
+      document.getElementById('dlg-step-done').hidden = true;
+      payDialog.showModal();
+    });
+
+    syncAll();
+  </script>
+</body>
+</html>
