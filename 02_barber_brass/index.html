@@ -227,11 +227,11 @@
     }
 
     .club-crest {
-      position: absolute; right: clamp(18px, 4.5cqi, 34px); bottom: clamp(24px, 6cqi, 44px);
-      width: clamp(46px, 11cqi, 64px); height: clamp(46px, 11cqi, 64px);
+      position: absolute; right: clamp(14px, 4.5cqi, 34px); bottom: clamp(16px, 6cqi, 44px);
+      width: clamp(38px, 11cqi, 64px); height: clamp(38px, 11cqi, 64px);
       border-radius: 50%; z-index: 3; pointer-events: none;
       display: grid; place-items: center;
-      font-family: var(--font-display); font-size: clamp(0.85rem, 2.5cqi, 1.15rem); font-weight: 600;
+      font-family: var(--font-display); font-size: clamp(0.74rem, 2.5cqi, 1.15rem); font-weight: 600;
       background: radial-gradient(circle at 32% 28%, #F6DFAB 0%, #C69542 66%, #81591B 100%);
       color: #141008;
       border: 2px solid rgba(255, 248, 224, 0.65);
@@ -243,28 +243,28 @@
     }
 
     .mc-top, .mc-mid, .mc-bot { position: relative; z-index: 3; }
-    .mc-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .mc-logo { font-family: var(--font-display); font-size: clamp(0.95rem, 3.2cqi, 1.32rem); letter-spacing: 0.16em; }
+    .mc-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .mc-logo { font-family: var(--font-display); font-size: clamp(0.82rem, 3.2cqi, 1.32rem); letter-spacing: 0.14em; }
     .metal-card-3d:not([data-finish="brass"]) .mc-logo { color: var(--brass-200); }
-    .mc-edition { font-size: clamp(0.58rem, 1.65cqi, 0.7rem); font-weight: 600; letter-spacing: 0.08em; opacity: 0.78; padding: 0.22rem 0.58rem; border: 1px solid currentColor; border-radius: 4px; }
+    .mc-edition { font-size: clamp(0.5rem, 1.55cqi, 0.7rem); font-weight: 600; letter-spacing: 0.06em; opacity: 0.78; padding: 0.18rem 0.5rem; border: 1px solid currentColor; border-radius: 4px; white-space: nowrap; }
 
     .mc-title {
       margin: 0; font-family: var(--font-display);
-      font-size: clamp(1.18rem, 4.4cqi, 2rem); font-weight: 500; line-height: 1.1;
-      max-width: 82%;
+      font-size: clamp(1rem, 4.2cqi, 2rem); font-weight: 500; line-height: 1.12;
+      max-width: 84%;
     }
-    .mc-sub { margin: 0.35rem 0 0; font-size: clamp(0.73rem, 2.1cqi, 0.9rem); opacity: 0.85; max-width: 80%; }
+    .mc-sub { margin: 0.28rem 0 0; font-size: clamp(0.68rem, 2cqi, 0.9rem); line-height: 1.32; opacity: 0.85; max-width: 82%; }
     .metal-card-3d:not([data-finish="brass"]) .mc-sub { color: var(--brass-200); opacity: 1; }
     .mc-owner {
-      margin: 0.85rem 0 0; padding-top: 0.65rem; max-width: 78%;
+      margin: 0.6rem 0 0; padding-top: 0.5rem; max-width: 78%;
       border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-      font-size: clamp(0.84rem, 2.4cqi, 1.02rem); font-weight: 600;
+      font-size: clamp(0.76rem, 2.3cqi, 1.02rem); font-weight: 600;
     }
 
     .mc-bot {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
-      padding-right: 4.5rem;
-      font-size: clamp(0.64rem, 1.75cqi, 0.75rem); opacity: 0.78;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 0.65rem;
+      padding-right: clamp(3.1rem, 12cqi, 4.5rem);
+      font-size: clamp(0.58rem, 1.65cqi, 0.75rem); opacity: 0.8;
     }
 
     /* Compact 4-Option Selector directly beneath 3D Card in Hero */
@@ -547,6 +547,20 @@
     @media (max-width: 640px) {
       .top-phone { display: none; }
       .hero-guarantees, .hero-card-switcher, .set-radio-grid, .f-row2, .fact-row, .seg-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
+      #hero-metal-card {
+        aspect-ratio: auto;
+        min-height: 222px;
+        gap: 0.65rem;
+        padding: 1.35rem 1.45rem 1.4rem;
+      }
+      .metal-frame-svg { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+      .flip-card { aspect-ratio: 16 / 12.2; }
+      .flip-card .metal-card-3d,
+      .card-face-back { padding: 1.3rem 1.4rem 1.35rem; }
+      .mc-title, .mc-sub { max-width: 100%; }
+      .mc-owner { margin-top: 0.45rem; padding-top: 0.4rem; max-width: 78%; }
+      .back-body { grid-template-columns: minmax(0, 1fr) 70px; gap: 0.85rem; }
+      .qr-box { width: 70px; height: 70px; padding: 6px; }
     }
     .nf-webgl-host { z-index: 1; }
     .studio-section { background: radial-gradient(ellipse 55% 45% at 22% 45%, rgba(204, 157, 78, 0.14) 0%, transparent 65%), rgba(13, 15, 18, 0.8) !important; }

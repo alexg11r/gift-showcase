@@ -215,11 +215,11 @@
     }
 
     .mc-crest {
-      position: absolute; right: clamp(16px, 4.5cqi, 32px); bottom: clamp(22px, 5.8cqi, 42px);
-      width: clamp(46px, 11.5cqi, 64px); height: clamp(46px, 11.5cqi, 64px);
+      position: absolute; right: clamp(14px, 4.5cqi, 32px); bottom: clamp(16px, 5.8cqi, 42px);
+      width: clamp(38px, 11.5cqi, 64px); height: clamp(38px, 11.5cqi, 64px);
       border-radius: 50%; z-index: 3; pointer-events: none;
       display: grid; place-items: center;
-      font-family: var(--font-display); font-size: clamp(0.8rem, 2.5cqi, 1.05rem);
+      font-family: var(--font-display); font-size: clamp(0.72rem, 2.5cqi, 1.05rem);
       background: radial-gradient(circle at 32% 28%, #8F1E37 0%, #580D1F 68%, #360611 100%);
       color: #F5E1B8; border: 2px solid rgba(245, 225, 184, 0.65);
       box-shadow: 0 10px 20px rgba(34, 17, 22, 0.36);
@@ -234,43 +234,43 @@
     #env-maison-card .mcard-bot { padding-right: 0; }
 
     .mcard-top, .mcard-mid, .mcard-bot { position: relative; z-index: 3; }
-    .mcard-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-    .mcard-logo { font-family: var(--font-display); font-size: clamp(1rem, 3.8cqi, 1.48rem); letter-spacing: 0.12em; }
+    .mcard-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .mcard-logo { font-family: var(--font-display); font-size: clamp(0.84rem, 3.6cqi, 1.48rem); letter-spacing: 0.1em; }
     .maison-card[data-edition="ruby"] .mcard-logo,
     .maison-card[data-edition="imperial"] .mcard-logo { color: var(--gold-200); }
     .mcard-badge {
-      padding: 0.2rem 0.6rem; border-radius: 999px;
-      font-size: clamp(0.56rem, 1.6cqi, 0.68rem); font-weight: 600; letter-spacing: 0.06em;
+      padding: 0.18rem 0.55rem; border-radius: 999px;
+      font-size: clamp(0.5rem, 1.55cqi, 0.68rem); font-weight: 600; letter-spacing: 0.05em;
       border: 1px solid currentColor; opacity: 0.8; white-space: nowrap;
     }
 
     .mcard-offer {
       margin: 0.1rem 0 0; font-family: var(--font-display);
-      font-size: clamp(1.22rem, 4.7cqi, 2.1rem); line-height: 1.08; max-width: 82%;
+      font-size: clamp(1.02rem, 4.5cqi, 2.1rem); line-height: 1.1; max-width: 84%;
     }
-    .mcard-meta { margin: 0.25rem 0 0; font-size: clamp(0.72rem, 2.05cqi, 0.88rem); opacity: 0.85; max-width: 80%; }
+    .mcard-meta { margin: 0.22rem 0 0; font-size: clamp(0.68rem, 2cqi, 0.88rem); line-height: 1.32; opacity: 0.85; max-width: 82%; }
     .maison-card[data-edition="ruby"] .mcard-meta,
     .maison-card[data-edition="imperial"] .mcard-meta { color: var(--gold-200); opacity: 1; }
     .maison-card[data-edition="gold"] .mcard-meta { color: #5B0F20; font-weight: 500; opacity: 1; }
 
     .mcard-personal {
-      margin-top: 0.6rem; padding-top: 0.5rem; max-width: 78%;
+      margin-top: 0.5rem; padding-top: 0.45rem; max-width: 78%;
       border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
     }
     .mcard-script {
       margin: 0; font-family: var(--font-script);
-      font-size: clamp(1.38rem, 4.7cqi, 2.05rem); line-height: 1.05;
+      font-size: clamp(1.1rem, 4.4cqi, 2.05rem); line-height: 1.08;
     }
     .maison-card[data-edition="ruby"] .mcard-script,
     .maison-card[data-edition="imperial"] .mcard-script { color: var(--gold-200); }
     .mcard-wish {
-      margin: 0.16rem 0 0; font-size: clamp(0.68rem, 1.9cqi, 0.8rem); opacity: 0.84;
+      margin: 0.14rem 0 0; font-size: clamp(0.64rem, 1.85cqi, 0.8rem); line-height: 1.34; opacity: 0.84;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .mcard-bot {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
-      padding-right: 4.4rem;
-      font-size: clamp(0.62rem, 1.7cqi, 0.74rem); opacity: 0.8;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 0.65rem;
+      padding-right: clamp(3.1rem, 12cqi, 4.4rem);
+      font-size: clamp(0.58rem, 1.65cqi, 0.74rem); opacity: 0.82;
     }
 
     /* Interactive Budget & Edition Guide */
@@ -659,6 +659,26 @@
       .brand { font-size: 1.05rem; white-space: nowrap; }
       .header-actions .btn-sm { white-space: nowrap; padding: 0.48rem 0.95rem; font-size: 0.8rem; }
       .f-2, .budget-pills, .pkg-radio-grid, .del-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); }
+      .hero-cert-stage { padding: 0.85rem; border-radius: 20px; }
+      .maison-card {
+        aspect-ratio: auto;
+        min-height: 228px;
+        gap: 0.65rem;
+        padding: 1.35rem 1.45rem 1.4rem;
+      }
+      .mc-ornament { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+      .mcard-offer, .mcard-meta { max-width: 100%; }
+      .mcard-personal { max-width: 78%; margin-top: 0.35rem; padding-top: 0.35rem; }
+      .env-stage { padding: 8.5rem 0.85rem 1.25rem; min-height: 445px; }
+      .env-wrapper { height: 245px; }
+      .env-card-slot { left: 10px; right: 10px; bottom: 16px; }
+      .env-wrapper.is-open .env-card-slot { transform: translateY(-165px); }
+      #env-maison-card {
+        min-height: 196px;
+        gap: 0.45rem;
+        padding: 1.05rem 1.1rem 1.1rem;
+      }
+      #env-maison-card .mcard-personal { max-width: 100%; }
     }
     .nf-webgl-host { z-index: 1; }
     .editorial-hero { background: radial-gradient(ellipse 65% 55% at 85% 15%, rgba(229, 195, 128, 0.22) 0%, transparent 65%), rgba(251, 245, 236, 0.78) !important; }

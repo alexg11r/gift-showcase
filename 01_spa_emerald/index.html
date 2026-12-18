@@ -298,11 +298,11 @@
 
     /* Embossed Wax Seal Medallion on Certificate */
     .card-seal {
-      position: absolute; right: clamp(18px, 4.5cqi, 34px); bottom: clamp(24px, 6cqi, 46px);
-      width: clamp(46px, 11cqi, 64px); height: clamp(46px, 11cqi, 64px);
+      position: absolute; right: clamp(14px, 4.5cqi, 34px); bottom: clamp(16px, 6cqi, 46px);
+      width: clamp(38px, 11cqi, 64px); height: clamp(38px, 11cqi, 64px);
       border-radius: 50%; z-index: 3; pointer-events: none;
       display: grid; place-items: center;
-      font-family: var(--font-display); font-size: clamp(0.75rem, 2.3cqi, 1rem); letter-spacing: 0.04em;
+      font-family: var(--font-display); font-size: clamp(0.7rem, 2.3cqi, 1rem); letter-spacing: 0.04em;
       background: radial-gradient(circle at 32% 28%, #8F2239 0%, #5B0F20 68%, #3B0813 100%);
       color: #F4DFAD;
       border: 2px solid rgba(244, 223, 173, 0.55);
@@ -316,37 +316,37 @@
     }
 
     .fc-top, .fc-mid, .fc-bot { position: relative; z-index: 3; }
-    .fc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-    .fc-brand { font-family: var(--font-display); font-size: clamp(1.1rem, 4cqi, 1.55rem); letter-spacing: 0.08em; }
+    .fc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .fc-brand { font-family: var(--font-display); font-size: clamp(0.88rem, 3.8cqi, 1.55rem); letter-spacing: 0.08em; }
     .foil-card[data-material="emerald"] .fc-brand,
     .foil-card[data-material="burgundy"] .fc-brand { color: var(--gold-200); }
     .foil-card[data-material="gold"] .fc-brand { color: #241907; }
     .foil-card[data-material="champagne"] .fc-brand { color: #7C5821; }
 
     .fc-edition-tag {
-      padding: 0.2rem 0.6rem; border-radius: 999px;
-      font-size: clamp(0.58rem, 1.65cqi, 0.7rem); font-weight: 600; letter-spacing: 0.04em;
+      padding: 0.18rem 0.55rem; border-radius: 999px;
+      font-size: clamp(0.5rem, 1.55cqi, 0.7rem); font-weight: 600; letter-spacing: 0.04em;
       border: 1px solid currentColor; opacity: 0.78; white-space: nowrap;
     }
 
     .fc-title {
       margin: 0.1rem 0 0; font-family: var(--font-display);
-      font-size: clamp(1.4rem, 5.4cqi, 2.38rem); line-height: 1.03;
-      max-width: 82%;
+      font-size: clamp(1.06rem, 5cqi, 2.38rem); line-height: 1.08;
+      max-width: 84%;
     }
-    .fc-sub { margin: 0.25rem 0 0; font-size: clamp(0.73rem, 2.15cqi, 0.9rem); font-weight: 500; opacity: 0.85; max-width: 80%; }
+    .fc-sub { margin: 0.22rem 0 0; font-size: clamp(0.68rem, 2.05cqi, 0.9rem); line-height: 1.32; font-weight: 500; opacity: 0.85; max-width: 82%; }
     .foil-card[data-material="emerald"] .fc-sub,
     .foil-card[data-material="burgundy"] .fc-sub { color: var(--gold-200); opacity: 1; }
     .foil-card[data-material="gold"] .fc-sub { color: #54370E; opacity: 1; }
     .foil-card[data-material="champagne"] .fc-sub { color: #6E1729; opacity: 1; }
 
     .fc-script-wrap {
-      margin-top: 0.6rem; padding-top: 0.55rem; max-width: 78%;
+      margin-top: 0.5rem; padding-top: 0.45rem; max-width: 78%;
       border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
     }
     .fc-recipient {
       margin: 0; font-family: var(--font-script);
-      font-size: clamp(1.38rem, 4.7cqi, 2rem); line-height: 1.04;
+      font-size: clamp(1.1rem, 4.4cqi, 2rem); line-height: 1.08;
     }
     .foil-card[data-material="emerald"] .fc-recipient,
     .foil-card[data-material="burgundy"] .fc-recipient { color: var(--gold-200); }
@@ -354,14 +354,14 @@
     .foil-card[data-material="champagne"] .fc-recipient { color: #6E1729; }
 
     .fc-wish {
-      margin: 0.16rem 0 0; font-size: clamp(0.68rem, 1.95cqi, 0.82rem); opacity: 0.84;
+      margin: 0.14rem 0 0; font-size: clamp(0.64rem, 1.85cqi, 0.82rem); line-height: 1.34; opacity: 0.84;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
     .fc-bot {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
-      padding-right: 4.5rem;
-      font-size: clamp(0.63rem, 1.75cqi, 0.74rem); opacity: 0.8;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 0.65rem;
+      padding-right: clamp(3.1rem, 12cqi, 4.5rem);
+      font-size: clamp(0.58rem, 1.65cqi, 0.74rem); opacity: 0.82;
     }
 
     .stage-caption {
@@ -742,6 +742,16 @@
       .hero-quick-bar, .field-grid-2, .seg-grid, .ritual-radio-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); }
       .ritual-photo-card { grid-template-columns: minmax(0, 1fr); }
       .rpc-img { aspect-ratio: 16 / 10; min-height: 0; }
+      .stage-backdrop-photo { padding: 0.85rem; border-radius: 20px; }
+      .foil-card {
+        aspect-ratio: auto;
+        min-height: 230px;
+        gap: 0.65rem;
+        padding: 1.35rem 1.45rem 1.4rem;
+      }
+      .card-ornament-svg { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+      .fc-title, .fc-sub { max-width: 100%; }
+      .fc-script-wrap { max-width: 78%; margin-top: 0.35rem; padding-top: 0.35rem; }
     }
     /* Nimbus WebGL integration: rich editorial spa photo + warm candle glow under dark acts */
     .nf-webgl-host { z-index: 1; }

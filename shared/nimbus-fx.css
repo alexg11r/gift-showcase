@@ -388,8 +388,14 @@ header, main, footer, .holiday-ribbon {
   .gs-pitch-bar {
     left: 0.75rem;
     right: 0.75rem;
-    bottom: 5.2rem;
+    bottom: 0.75rem;
+    padding: 0.44rem 0.55rem 0.44rem 0.85rem;
+    font-size: 0.74rem;
     justify-content: space-between;
+    transition: bottom 220ms ease;
+  }
+  body:has(.mobile-sticky.is-visible) .gs-pitch-bar {
+    bottom: 4.85rem;
   }
 }
 @media print {
