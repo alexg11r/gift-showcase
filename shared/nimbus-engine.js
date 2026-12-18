@@ -126,11 +126,13 @@
       }
       if (typeof window.Lenis !== 'undefined' && !isTouch) {
         lenis = new window.Lenis({
-          duration: 1.05,
+          duration: 0.72,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
-          wheelMultiplier: 0.95
+          wheelMultiplier: 1.25
         });
+        document.documentElement.classList.add('lenis');
+        window.__nimbusLenis = lenis;
         lenis.on('scroll', () => {
           updateScrollChrome();
           if (window.ScrollTrigger) window.ScrollTrigger.update();
@@ -154,6 +156,13 @@
           }
         });
       });
+
+      // Helper for smooth programmatic scroll without conflicting with Lenis
+      window.__nimbusScrollTo = function (el) {
+        if (!el) return;
+        if (lenis) lenis.scrollTo(el, { offset: -64 });
+        else el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      };
 
       // Gentle entrance reveals on scroll (content remains visible if ScrollTrigger absent)
       if (window.ScrollTrigger) {

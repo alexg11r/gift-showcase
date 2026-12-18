@@ -1,0 +1,4 @@
+# Ignore generated local preview screenshots so GitHub Pages stays fast & clean
+tools/out/
+__pycache__/
+*.pyc

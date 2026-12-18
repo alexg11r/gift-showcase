@@ -52,7 +52,9 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .maison-card, .maison-card.switching, .env-card-slot,
+      .ruby-photo-card:hover, .rpc-media img { transition: none; transform: none; }
+      .env-wrapper.is-open .env-card-slot { transform: translateY(-158px); }
     }
 
     body { margin: 0; overflow-x: clip; }
@@ -86,9 +88,10 @@
       border-bottom: 1px solid var(--line);
     }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
-    .brand { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem); letter-spacing: 0.1em; text-decoration: none; color: var(--ruby-900); }
-    .header-actions { display: flex; align-items: center; gap: 1.25rem; }
-    .header-tel { font-size: 0.92rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; }
+    .brand { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem); letter-spacing: 0.1em; text-decoration: none; color: var(--ruby-900); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 1.15rem; flex-shrink: 0; }
+    .header-actions .btn { white-space: nowrap; }
+    .header-tel { font-size: 0.92rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; white-space: nowrap; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
@@ -154,6 +157,7 @@
       display: flex; flex-direction: column; justify-content: space-between;
       overflow: hidden;
       transform-style: preserve-3d;
+      will-change: transform;
       transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background 400ms ease, border-color 300ms ease;
       container-type: inline-size;
     }
@@ -826,56 +830,6 @@
       </div>
     </section>
 
-    <section class="nf-story-section" aria-labelledby="me-flow-h">
-      <div class="container">
-        <div data-nf-reveal>
-          <h2 id="me-flow-h" class="sec-h2" style="color:var(--champagne);">Как рождается ваша подарочная открытка</h2>
-          <p style="margin:0.75rem 0 0;color:#EEDEE3;max-width:56ch;">Четыре быстрых шага с телефона — чтобы подарить ощущение парижского бутика даже за 5 минут до боя курантов.</p>
-        </div>
-        <div class="nf-story-grid">
-          <div class="nf-steps-list">
-            <button type="button" class="nf-step-item is-active" data-status="ШАГ 01 · КОЛЛЕКЦИЯ" data-title="Выбираете издание карты и цвет бархатного конверта" data-desc="Жемчуг, шампанское золото, королевский рубин или императорский оникс — комбинируйте карту и конверт с сургучной печатью MÉ.">
-              <span class="nf-step-num">01</span>
-              <div><strong>Подбор коллекции</strong><span>Программа, подарочный бокс или свободный номинал.</span></div>
-            </button>
-            <button type="button" class="nf-step-item" data-status="ШАГ 02 · ПОДПИСЬ ПЕРОМ" data-title="Подписываете открытку и настраиваете час сюрприза" data-desc="Поздравление красиво ложится каллиграфией внутрь открытки. Можно отправить сразу себе или ровно 31 декабря в 23:55.">
-              <span class="nf-step-num">02</span>
-              <div><strong>Каллиграфия и доставка</strong><span>Отправка на почту или курьер со свечой по Москве за 3 часа.</span></div>
-            </button>
-            <button type="button" class="nf-step-item" data-status="ШАГ 03 · ОПЛАТА СБП" data-title="Мгновенная оплата СБП, Т-Pay или картой" data-desc="Фискальный чек по 54-ФЗ и номер сертификата фиксируются автоматически — без звонков в бутик.">
-              <span class="nf-step-num">03</span>
-              <div><strong>Оплата в один клик</strong><span>Работает круглосуточно, включая 31 декабря.</span></div>
-            </button>
-            <button type="button" class="nf-step-item" data-status="ГОТОВО · PDF A5 ОТПРАВЛЕН" data-title="Именная открытка с QR-кодом и печатью уже у вас" data-desc="Красиво смотрится в WhatsApp/Telegram и идеально печатается на формате A5.">
-              <span class="nf-step-num">04</span>
-              <div><strong>Готово к вручению</strong><span>Срок действия 6 месяцев · свободный обмен процедур.</span></div>
-            </button>
-          </div>
-          <aside class="nf-live-monitor" aria-live="polite">
-            <div class="nf-mon-head">
-              <span class="nf-mono" style="font-size:0.72rem;color:var(--gold-200);">АТЕЛЬЕ MAISON ÉCLAT · LIVE</span>
-              <span class="nf-mon-badge" id="nf-mon-badge">ШАГ 01 · КОЛЛЕКЦИЯ</span>
-            </div>
-            <div>
-              <h3 class="nf-mon-title" id="nf-mon-title" style="font-family:var(--font-display);font-weight:400;font-size:1.45rem;">Выбираете издание карты и цвет бархатного конверта</h3>
-              <p class="nf-mon-desc" id="nf-mon-desc">Жемчуг, шампанское золото, королевский рубин или императорский оникс — комбинируйте карту и конверт с сургучной печатью MÉ.</p>
-            </div>
-            <div class="nf-mon-log">
-              <div class="nf-log-line is-lit"><span>01 / CHAMPAGNE GOLD</span><span>9 500 ₽</span></div>
-              <div class="nf-log-line"><span>02 / РУБИНОВЫЙ КОНВЕРТ + СВЕЧА</span><span>+1 900 ₽</span></div>
-              <div class="nf-log-line"><span>03 / СБП · ЧЕК 54-ФЗ</span><span>ПОДТВЕРЖДЕНО</span></div>
-              <div class="nf-log-line"><span>04 / PDF A5 + СЮРПРИЗ 31.12</span><span>ОТПРАВЛЕНО</span></div>
-            </div>
-            <div class="nf-mon-counters">
-              <div class="nf-cnt"><strong class="tabular">90 сек</strong><span>выдача PDF</span></div>
-              <div class="nf-cnt"><strong class="tabular">16</strong><span>комбинаций карт</span></div>
-              <div class="nf-cnt"><strong class="tabular">5.0 ★</strong><span>524 отзыва</span></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
     <section id="envelope-studio" class="envelope-section" aria-labelledby="env-h">
       <div class="container">
         <h2 id="env-h" class="sec-h2" style="color:var(--ruby-900);">Ателье подарочной упаковки</h2>
@@ -1171,20 +1125,37 @@
     </div>
   </footer>
 
+  <script src="../shared/personalize.js"></script>
   <script>
-    const PKGS = [
-      { title: 'Экспресс-сияние и уход', meta: 'Уход лица на люксовой косметике и укладка', desc: 'Деликатный уход для кожи лица на премиальной косметике, лёгкий вечерний образ и ароматный кофе в лаунже.', price: 5000, ed: 'pearl', badge: 'EDITION PERLE · 2026', rib: 'champagne' },
-      { title: 'Зимнее преображение + уход', meta: 'Массаж лица, сияющая маска, укладка и игристое', desc: 'Скульптурирующий массаж лица, сияющая маска, укладка и бокал игристого. Именной PDF без цены на открытке.', price: 9500, ed: 'gold', badge: 'CHAMPAGNE GOLD · 2026', rib: 'ruby' },
-      { title: 'Подарочный бокс + сертификат', meta: 'Бархатный бокс, диффузор, свеча и визит на уход', desc: 'Фирменный парфюмерный диффузор, соевая свеча с нотами мандарина и кедра плюс визит на уход в студию.', price: 15000, ed: 'ruby', badge: 'ROYAL RUBY BOX', rib: 'pine' },
-      { title: 'VIP-день красоты и фотосессия', meta: 'Полный образ, SPA-уход, шампанское и съёмка', desc: 'Полный образ от топ-стилистов, SPA-уход для лица и рук, шампанское и 45-минутная портретная съёмка.', price: 22000, ed: 'imperial', badge: 'PRIVÉ · VIP DAY', rib: 'obsidian' },
-      { title: 'Свободный номинал', meta: 'На любые процедуры, укладки и косметику бутика', desc: 'Выберите комфортную сумму от 3 000 до 100 000 ₽ — получатель сам подберёт уход или подарочный сет.', price: 12000, isNominal: true, ed: 'gold', badge: 'CUSTOM EDITION · 2026', rib: 'ruby' }
-    ];
+    const DEFAULT_CFG = {
+      brand: 'MAISON ÉCLAT',
+      mono: 'MÉ',
+      city: 'Москва',
+      addr: 'Малая Бронная, 16',
+      phone: '+7 (495) 718-44-20',
+      hours: 'Ежедневно 10:00–22:00 · 31 декабря до 20:00',
+      rating: '5.0',
+      reviews: '524',
+      rec: 'Дорогая Мария',
+      snd: 'С любовью, Артём',
+      wish: 'Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.',
+      services: [
+        { title: 'Экспресс-сияние и уход', meta: 'Уход лица на люксовой косметике и укладка', desc: 'Деликатный уход для кожи лица на премиальной косметике, лёгкий вечерний образ и ароматный кофе в лаунже.', price: 5000, ed: 'pearl', badge: 'EDITION PERLE · 2026', rib: 'champagne' },
+        { title: 'Зимнее преображение + уход', meta: 'Массаж лица, сияющая маска, укладка и игристое', desc: 'Скульптурирующий массаж лица, сияющая маска, укладка и бокал игристого. Именной PDF без цены на открытке.', price: 9500, ed: 'gold', badge: 'CHAMPAGNE GOLD · 2026', rib: 'ruby' },
+        { title: 'Подарочный бокс + сертификат', meta: 'Бархатный бокс, диффузор, свеча и визит на уход', desc: 'Фирменный парфюмерный диффузор, соевая свеча с нотами мандарина и кедра плюс визит на уход в студию.', price: 15000, ed: 'ruby', badge: 'ROYAL RUBY BOX', rib: 'pine' },
+        { title: 'VIP-день красоты и фотосессия', meta: 'Полный образ, SPA-уход, шампанское и съёмка', desc: 'Полный образ от топ-стилистов, SPA-уход для лица и рук, шампанское и 45-минутная портретная съёмка.', price: 22000, ed: 'imperial', badge: 'PRIVÉ · VIP DAY', rib: 'obsidian' },
+        { title: 'Свободный номинал', meta: 'На любые процедуры, укладки и косметику бутика', desc: 'Выберите комфортную сумму от 3 000 до 100 000 ₽ — получатель сам подберёт уход или подарочный сет.', price: 12000, isNominal: true, ed: 'gold', badge: 'CUSTOM EDITION · 2026', rib: 'ruby' }
+      ]
+    };
+
+    let BRAND_CFG = DEFAULT_CFG;
+    let PKGS = DEFAULT_CFG.services;
 
     const BUMP_PRICE = 1900;
     const s = {
       idx: 1, customSum: 12000, bump: false, ed: 'gold', manualEd: false, rib: 'ruby', isOpen: true,
-      rec: 'Дорогая Мария', snd: 'С любовью, Артём',
-      wish: 'Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.',
+      rec: DEFAULT_CFG.rec, snd: DEFAULT_CFG.snd,
+      wish: DEFAULT_CFG.wish,
       code: `№ ME-26-${Math.floor(1000 + Math.random() * 8999)}`
     };
     document.getElementById('hc-code').textContent = s.code;
@@ -1199,10 +1170,11 @@
       return { ...base, total: base.price + (s.bump ? BUMP_PRICE : 0) };
     }
 
-    // 3D Tilt on Hero Branded Certificate
+    // 3D Tilt on Hero Branded Certificate (disabled on touch and reduced motion)
     (function initTilt() {
       const card = document.getElementById('hero-maison-card');
-      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+      if (!card || isCoarse || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width;
@@ -1220,6 +1192,115 @@
       setTimeout(() => hc.classList.remove('switching'), 170);
     }
 
+    function applyBrandConfig(cfg) {
+      BRAND_CFG = cfg;
+      PKGS = cfg.services;
+      s.rec = cfg.rec || DEFAULT_CFG.rec;
+      s.snd = cfg.snd || DEFAULT_CFG.snd;
+      s.wish = cfg.wish || DEFAULT_CFG.wish;
+
+      document.title = `${cfg.brand} — Новогодние подарочные сертификаты и боксы`;
+      const brandEl = document.querySelector('.site-header .brand');
+      if (brandEl) brandEl.textContent = cfg.brand;
+      const telEl = document.querySelector('.header-tel');
+      if (telEl) {
+        telEl.textContent = cfg.phone;
+        const href = window.GiftPersonalizer && window.GiftPersonalizer.cleanTelHref(cfg.phone);
+        if (href) telEl.href = href;
+      }
+
+      const telemetryLeft = document.querySelector('.nf-telemetry-bar > span:first-child');
+      if (telemetryLeft && cfg.isPersonalized) {
+        telemetryLeft.textContent = '';
+        const dot = document.createElement('i');
+        dot.className = 'nf-status-dot';
+        dot.style.cssText = 'background:var(--ruby-800);box-shadow:0 0 8px rgba(108,19,38,0.5);';
+        telemetryLeft.append(dot, `${cfg.city.toUpperCase()} · ${cfg.addr.toUpperCase()}`);
+      }
+
+      document.querySelectorAll('.mcard-logo').forEach((el) => { el.textContent = cfg.brand; });
+      document.querySelectorAll('.mc-crest, .wax-seal').forEach((el) => { el.textContent = cfg.mono; });
+
+      // Update Hero budget pills
+      document.querySelectorAll('[data-bidx]').forEach((btn) => {
+        const i = Number(btn.dataset.bidx);
+        const p = PKGS[i];
+        if (!p) return;
+        const strong = btn.querySelector('.bp-lbl strong');
+        if (strong) strong.textContent = rub(p.price);
+      });
+
+      // Update Ruby Showcase photo cards
+      document.querySelectorAll('.ruby-photo-card').forEach((card, i) => {
+        const p = PKGS[i];
+        if (!p) return;
+        const h3 = card.querySelector('h3');
+        const desc = card.querySelector('.rpc-content p');
+        const pr = card.querySelector('.ruby-price');
+        if (h3) h3.textContent = p.title;
+        if (desc && cfg.isPersonalized) desc.textContent = p.desc || p.meta;
+        if (pr) pr.textContent = rub(p.price);
+      });
+
+      // Update Workshop radio buttons
+      for (let i = 0; i < 4; i++) {
+        const lbl = document.querySelector(`label[for="mp-${i}"]`);
+        const p = PKGS[i];
+        if (!lbl || !p) continue;
+        const strong = lbl.querySelector('strong');
+        const span = lbl.querySelector('span');
+        if (strong) strong.textContent = p.title;
+        if (span) span.textContent = rub(p.price);
+      }
+
+      // Update signal chip & live monitor header
+      const firstChip = document.querySelector('.nf-signal-chip span:first-child');
+      if (firstChip && PKGS[2]) {
+        firstChip.textContent = `+${rub(PKGS[2].price)} · Рубиновый бокс оформлен`;
+      }
+      const monBrand = document.querySelector('.nf-mon-head .nf-mono');
+      if (monBrand && cfg.isPersonalized) {
+        monBrand.textContent = `АТЕЛЬЕ ${cfg.brand.toUpperCase()} · LIVE`;
+      }
+
+      const bumpSpan = document.querySelector('.order-bump .ob-text span');
+      if (bumpSpan && cfg.city !== DEFAULT_CFG.city) {
+        bumpSpan.textContent = `Доставим напечатанную открытку в конверте с сургучной печатью и аромасвечу (${cfg.city}) за 3 часа.`;
+      }
+      const tfLead = document.querySelector('.tf-split p');
+      if (tfLead && cfg.isPersonalized) {
+        tfLead.textContent = `Электронная открытка приходит на почту за 2 минуты, а по адресу ${cfg.addr} мы бесплатно упакуем печатную версию в бархатный конверт с атласной лентой и сургучной печатью.`;
+      }
+
+      const metrics = document.querySelectorAll('.mt-metrics span');
+      if (metrics[0]) {
+        metrics[0].textContent = '';
+        const stEl = document.createElement('strong');
+        stEl.textContent = `${cfg.rating} на Яндекс Картах`;
+        metrics[0].append(stEl, ` · ${cfg.reviews} отзывов`);
+      }
+      if (metrics[1] && cfg.isPersonalized) {
+        metrics[1].textContent = `${cfg.city}, ${cfg.addr}`;
+      }
+
+      const printP = document.querySelector('.print-sheet p');
+      if (printP) printP.textContent = `${cfg.brand} · ${cfg.city}, ${cfg.addr} · ${cfg.phone} · Действует 6 месяцев`;
+
+      const footDivs = document.querySelectorAll('.maison-footer .mf-inner > div');
+      if (footDivs[0]) {
+        footDivs[0].textContent = '';
+        const strong = document.createElement('strong');
+        strong.style.cssText = 'color:var(--gold-200);font-family:var(--font-display);letter-spacing:0.1em;';
+        strong.textContent = cfg.brand;
+        footDivs[0].append(strong, ` · ${cfg.city}, ${cfg.addr}`);
+      }
+      if (footDivs[1]) footDivs[1].textContent = `${cfg.hours} · ${cfg.phone}`;
+
+      if (window.GiftPersonalizer) window.GiftPersonalizer.mountPitchBar(cfg);
+      sync();
+      window.__giftReady = true;
+    }
+
     function sync() {
       const p = currentPkg();
       ['hero-maison-card', 'env-maison-card'].forEach((id) => {
@@ -1230,7 +1311,7 @@
       document.getElementById('hc-meta').textContent = p.meta;
       document.getElementById('hc-rec').textContent = s.rec;
       document.getElementById('hc-wish').textContent = s.wish;
-      document.getElementById('hc-from').textContent = s.snd || 'MAISON ÉCLAT';
+      document.getElementById('hc-from').textContent = s.snd || BRAND_CFG.brand;
 
       document.getElementById('bg-title').textContent = p.title;
       document.getElementById('bg-desc').textContent = p.desc;
@@ -1238,7 +1319,7 @@
       document.getElementById('ec-offer').textContent = p.title;
       document.getElementById('ec-rec').textContent = s.rec;
       document.getElementById('ec-wish').textContent = s.wish;
-      document.getElementById('ec-from').textContent = s.snd || 'MAISON ÉCLAT';
+      document.getElementById('ec-from').textContent = s.snd || BRAND_CFG.brand;
 
       const rad = document.getElementById(`mp-${s.idx}`);
       if (rad) rad.checked = true;
@@ -1268,7 +1349,11 @@
       s.isOpen = true;
       pulseCard();
       sync();
-      if (scrollToStudio) document.getElementById('envelope-studio').scrollIntoView({ behavior: 'smooth' });
+      if (scrollToStudio) {
+        const target = document.getElementById('envelope-studio');
+        if (window.__nimbusScrollTo) window.__nimbusScrollTo(target);
+        else target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
 
     document.querySelectorAll('[data-bidx]').forEach((b) => b.addEventListener('click', () => choosePkg(Number(b.dataset.bidx), false, true)));
@@ -1335,7 +1420,7 @@
         ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
       });
       ctx.globalAlpha = 1; ctx.fillStyle = pal.fg; ctx.font = '400 48px "Prata", Georgia, serif';
-      ctx.fillText('MAISON ÉCLAT', 118, 164);
+      ctx.fillText(BRAND_CFG.brand, 118, 164, 1000);
       ctx.textAlign = 'right'; ctx.font = '500 26px "Commissioner", sans-serif'; ctx.fillText(s.code, 1482, 160);
       ctx.textAlign = 'left'; ctx.fillStyle = pal.fg; ctx.font = '400 74px "Prata", Georgia, serif';
       ctx.fillText(p.title, 118, 405, 1280);
@@ -1343,19 +1428,23 @@
       ctx.fillText(s.rec, 118, 580, 1120);
       ctx.fillStyle = pal.fg; ctx.globalAlpha = 0.85; ctx.font = '400 30px "Commissioner", sans-serif';
       ctx.fillText(s.wish.slice(0, 88), 118, 672, 1100);
-      ctx.globalAlpha = 0.78; ctx.fillText(s.snd || 'MAISON ÉCLAT', 118, 875);
-      ctx.textAlign = 'right'; ctx.fillText('Действует 6 месяцев · Москва', 1150, 875);
+      ctx.globalAlpha = 0.78; ctx.fillText(s.snd || BRAND_CFG.brand, 118, 875);
+      ctx.textAlign = 'right'; ctx.fillText(`Действует 6 месяцев · ${BRAND_CFG.city}`, 1150, 875);
       drawMiniQr(ctx, 1190, 748, 132, '#2A0B13', '#FFFDF9');
       ctx.globalAlpha = 1; ctx.fillStyle = pal.sealBg;
       ctx.beginPath(); ctx.arc(1418, 814, 64, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = pal.sealFg; ctx.lineWidth = 3; ctx.stroke();
       ctx.fillStyle = pal.sealFg; ctx.textAlign = 'center'; ctx.font = '400 34px "Prata", Georgia, serif';
-      ctx.fillText('MÉ', 1418, 826);
+      ctx.fillText(BRAND_CFG.mono, 1418, 826);
       return c.toDataURL('image/png');
     }
 
     function downloadPng() {
-      const a = document.createElement('a'); a.download = 'maison-eclat-gift.png'; a.href = buildCardDataUrl(); a.click();
+      const a = document.createElement('a');
+      const slug = (BRAND_CFG.slug || 'beauty').replace(/[^a-z0-9_-]/gi, '').toLowerCase() || 'beauty';
+      a.download = `${slug}-gift.png`;
+      a.href = buildCardDataUrl();
+      a.click();
     }
     document.getElementById('maison-png-btn').addEventListener('click', downloadPng);
 
@@ -1409,12 +1498,15 @@
 
     const form = document.getElementById('maison-form');
     const touched = new WeakSet();
-    const syncF = (el) => {
+    const syncF = (el, force = false) => {
       if (!el?.matches?.('input, textarea')) return;
-      const inv = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : (touched.has(el) && !el.validity.valid);
+      const inv = force
+        ? !el.validity.valid
+        : (CSS.supports('selector(:user-invalid)') ? (el.matches(':user-invalid') || (touched.has(el) && !el.validity.valid)) : (touched.has(el) && !el.validity.valid));
       el.classList.toggle('user-invalid-fallback', inv);
       el.setAttribute('aria-invalid', inv ? 'true' : 'false');
     };
+    form.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]), textarea').forEach((el) => el.setAttribute('aria-invalid', 'false'));
     form.addEventListener('blur', (e) => { touched.add(e.target); syncF(e.target); }, true);
     form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncF(e.target); });
     form.addEventListener('submit', (e) => {
@@ -1423,7 +1515,7 @@
       for (const el of form.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]):not([hidden]), textarea')) {
         if (el.closest('[hidden]')) continue;
         touched.add(el);
-        if (!el.validity.valid) { syncF(el); if (!bad) bad = el; }
+        if (!el.validity.valid) { syncF(el, true); if (!bad) bad = el; }
       }
       if (bad) { bad.focus(); return; }
       const p = currentPkg();
@@ -1443,12 +1535,34 @@
 
       document.getElementById('pay-dlg-title').textContent = 'Оплата подарочной открытки';
       document.getElementById('dlg-confirm-pay').textContent = `Подтвердить оплату · ${rub(p.total)}`;
+      const existingMsgBtn = document.getElementById('dlg-messenger-btn');
+      if (existingMsgBtn) existingMsgBtn.remove();
+      const msgOrder = window.GiftPersonalizer && window.GiftPersonalizer.buildMessengerOrderUrl(
+        BRAND_CFG,
+        `Заказ открытки ${BRAND_CFG.brand} (${s.code})\nПодарок: ${p.title}\nКому: ${s.rec}\nСумма: ${rub(p.total)}\nТелефон: ${document.getElementById('m-phone').value.trim()}`
+      );
+      if (msgOrder) {
+        const a = document.createElement('a');
+        a.id = 'dlg-messenger-btn';
+        a.className = 'btn btn-outline-ruby btn-sm';
+        a.style.width = '100%';
+        a.href = msgOrder.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = msgOrder.label;
+        document.getElementById('dlg-step-pay').appendChild(a);
+      }
       document.getElementById('dlg-step-pay').hidden = false;
       document.getElementById('dlg-step-done').hidden = true;
       payDialog.showModal();
     });
 
-    sync();
+    if (window.GiftPersonalizer) {
+      window.GiftPersonalizer.resolveConfig(DEFAULT_CFG).then(applyBrandConfig);
+    } else {
+      sync();
+      window.__giftReady = true;
+    }
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

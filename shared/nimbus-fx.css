@@ -7,6 +7,14 @@
   --nf-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Prevent native smooth-scroll from fighting Lenis wheel interpolation */
+html.lenis, html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
 /* Top Thin Scroll Progress Indicator */
 .nf-scroll-progress {
   position: fixed;
@@ -120,15 +128,22 @@ header, main, footer, .holiday-ribbon {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  max-width: 100%;
   padding: 0.36rem 0.78rem;
   border-radius: 999px;
   font-family: var(--nf-font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
+  line-height: 1.25;
+  white-space: nowrap;
   border: 1px solid var(--nf-chip-border, rgba(230, 199, 137, 0.28));
   background: var(--nf-chip-bg, rgba(255, 255, 255, 0.04));
   color: var(--nf-chip-color, #E6C789);
   transition: border-color 320ms ease, box-shadow 320ms ease, transform 320ms ease;
+}
+.nf-signal-chip > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .nf-signal-chip.is-absorbing {
   border-color: var(--nf-accent-warm, #F2B56B);
@@ -136,10 +151,16 @@ header, main, footer, .holiday-ribbon {
   transform: translateX(4px);
 }
 .nf-signal-line {
+  display: inline-block;
+  flex-shrink: 0;
   width: 18px;
   height: 1px;
   background: linear-gradient(90deg, currentColor, transparent);
   opacity: 0.65;
+}
+@media (max-width: 520px) {
+  .nf-signal-chip { white-space: normal; }
+  .nf-signal-line { display: none; }
 }
 
 /* Cursor-Spotlight Button & Card Micro-Interactions */
@@ -328,5 +349,49 @@ header, main, footer, .holiday-ribbon {
 }
 @media (prefers-reduced-motion: reduce) {
   .nf-status-dot { animation: none; }
-  .nf-step-item.is-active { transform: none; }
+  .nf-step-item.is-active,
+  .nf-signal-chip.is-absorbing { transform: none; }
+}
+
+/* Optional subtle pitch badge when demo is opened with ?pitch=1 */
+.gs-pitch-bar {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(242, 181, 107, 0.45);
+  color: #F4F6F8;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.7);
+}
+.gs-pitch-bar a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  background: #F2B56B;
+  color: #090C11;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gs-pitch-bar a:hover { filter: brightness(1.06); }
+@media (max-width: 768px) {
+  .gs-pitch-bar {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 5.2rem;
+    justify-content: space-between;
+  }
+}
+@media print {
+  .gs-pitch-bar { display: none !important; }
 }

@@ -175,11 +175,22 @@
     .p-list { margin: 0.9rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem; color: var(--muted); }
     .p-list li::before { content: "— "; color: var(--warm); }
 
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .p-actions { display: flex; flex-direction: column; gap: 0.55rem; }
+    .p-alt-link {
+      text-align: center; font-size: 0.8rem; color: var(--muted);
+      text-decoration: none; transition: color 180ms ease;
+    }
+    .p-alt-link:hover { color: var(--warm); }
+    .foot-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1.25rem; }
+    .foot-contacts a { color: var(--warm); text-decoration: none; font-weight: 600; }
+    .foot-contacts a:hover { text-decoration: underline; }
+
     footer {
       border-top: 1px solid var(--line); padding-block: 2rem;
       font-size: 0.84rem; color: var(--muted);
     }
-    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
 
     @media (max-width: 960px) {
       .demo-grid, .price-grid { grid-template-columns: minmax(0, 1fr); }
@@ -187,6 +198,7 @@
     }
     @media (max-width: 640px) {
       .hero-title { font-size: clamp(2rem, 9.6vw, 2.8rem); }
+      .nav-actions .btn-ghost { display: none; }
     }
   </style>
 </head>
@@ -203,7 +215,10 @@
         <a href="#how">Как работает</a>
         <a href="#pricing">Форматы запуска</a>
       </nav>
-      <a href="#demos" class="btn btn-warm btn-sm" data-spotlight>Смотреть демо</a>
+      <div class="nav-actions">
+        <a href="#demos" class="btn btn-ghost btn-sm" data-spotlight>Живые демо</a>
+        <a href="https://t.me/DesAlexG" target="_blank" rel="noopener" class="btn btn-warm btn-sm" data-spotlight>Написать в Telegram</a>
+      </div>
     </div>
   </header>
 
@@ -221,9 +236,9 @@
 
           <div class="hero-actions">
             <a href="#demos" class="btn btn-warm" data-spotlight>Открыть 3 живых демо</a>
-            <a href="#how" class="btn btn-ghost" data-spotlight>Как устроена продажа</a>
+            <a href="https://t.me/DesAlexG?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D0%B2%20%D0%BF%D0%BE%D0%B4%20%D0%BD%D0%B0%D1%88%20%D1%81%D0%B0%D0%BB%D0%BE%D0%BD." target="_blank" rel="noopener" class="btn btn-ghost" data-spotlight>Заказать в Telegram</a>
           </div>
-          <div class="hero-subnote">Спрос на электронные сертификаты вырос в 3,7× (Flowwow / Giftery) · чек «Мой налог» · окупаемость с 2–3 продаж</div>
+          <div class="hero-subnote">Запуск под ваш бренд за 24 часа · от 3 900 ₽ · окупаемость с 1–2 продаж</div>
 
           <div class="nf-signals-row" aria-hidden="true">
             <span class="nf-signal-chip"><span>+14 500 ₽ · СБП подтверждён</span><span class="nf-signal-line"></span></span>
@@ -360,30 +375,33 @@
       <div class="container">
         <div class="sec-head" data-nf-reveal>
           <h2 class="sec-title">Форматы запуска под ваш салон</h2>
-          <p class="sec-sub">Предоплата 50%, официальный чек самозанятого («Мой налог»), 1 круг правок в течение 24 часов.</p>
+          <p class="sec-sub">Предоплата 50%, доплата после запуска, 1 круг правок в течение 24 часов. Быстрая связь в Telegram или WhatsApp.</p>
         </div>
 
         <div class="price-grid">
           <article class="p-card" data-spotlight data-nf-reveal>
             <div>
               <h3 class="p-name">Экспресс</h3>
-              <div class="p-price tabular">9 900 ₽</div>
+              <div class="p-price tabular">3 900 ₽</div>
               <span class="p-term">ЗАПУСК ЗА 24 ЧАСА</span>
               <ul class="p-list">
                 <li>Адаптация выбранного концепта под ваш бренд</li>
                 <li>Ваш прайс, адрес, 3D-карта и монограмма</li>
-                <li>Скачивание открытки PNG + печать PDF A5</li>
-                <li>Мгновенные заявки в Telegram администратору</li>
+                <li>Скачивание именной открытки PNG + печать PDF A5</li>
+                <li>Кнопка моментальной заявки в ваш Telegram или WhatsApp</li>
               </ul>
             </div>
-            <a href="#demos" class="btn btn-ghost" data-spotlight>Выбрать концепт</a>
+            <div class="p-actions">
+              <a href="https://t.me/DesAlexG?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%AD%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81%20(3%20900%20%E2%82%BD)%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D0%B2." target="_blank" rel="noopener" class="btn btn-ghost" data-spotlight>Заказать в Telegram</a>
+              <a href="https://wa.me/79930834582?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%AD%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81%20(3%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="p-alt-link">или написать в WhatsApp</a>
+            </div>
           </article>
 
           <article class="p-card is-featured" data-spotlight data-nf-reveal>
             <div>
               <span class="p-badge">ВЫБОР САЛОНОВ К НОВОМУ ГОДУ</span>
               <h3 class="p-name" style="margin-top:0.7rem;">Стандарт · СБП</h3>
-              <div class="p-price tabular">15 000 ₽</div>
+              <div class="p-price tabular">6 900 ₽</div>
               <span class="p-term">ЗАПУСК ЗА 24–36 ЧАСОВ</span>
               <ul class="p-list">
                 <li>Всё из тарифа «Экспресс»</li>
@@ -393,22 +411,28 @@
                 <li>Размещение на вашем домене или поддомене</li>
               </ul>
             </div>
-            <a href="#demos" class="btn btn-warm" data-spotlight>Открыть демо и выбрать</a>
+            <div class="p-actions">
+              <a href="https://t.me/DesAlexG?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%20%D0%A1%D0%91%D0%9F%20(6%20900%20%E2%82%BD)%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D0%B2." target="_blank" rel="noopener" class="btn btn-warm" data-spotlight>Заказать в Telegram</a>
+              <a href="https://wa.me/79930834582?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%20%D0%A1%D0%91%D0%9F%20(6%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="p-alt-link">или написать в WhatsApp</a>
+            </div>
           </article>
 
           <article class="p-card" data-spotlight data-nf-reveal>
             <div>
               <h3 class="p-name">Максимум</h3>
-              <div class="p-price tabular">25 000 ₽</div>
+              <div class="p-price tabular">11 900 ₽</div>
               <span class="p-term">ЗАПУСК ЗА 48 ЧАСОВ</span>
               <ul class="p-list">
                 <li>Всё из тарифа «Стандарт»</li>
                 <li>Индивидуальная визуальная подгонка и фото-сет</li>
                 <li>5 готовых новогодних постов и сторис для запуска трафика</li>
-                <li>Пакет «Итоги года» для рассылки по вашей клиентской базе</li>
+                <li>Готовые тексты для рассылки по вашей клиентской базе</li>
               </ul>
             </div>
-            <a href="#demos" class="btn btn-ghost" data-spotlight>Смотреть примеры</a>
+            <div class="p-actions">
+              <a href="https://t.me/DesAlexG?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D1%83%D0%BC%20(11%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="btn btn-ghost" data-spotlight>Заказать в Telegram</a>
+              <a href="https://wa.me/79930834582?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D1%83%D0%BC%20(11%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="p-alt-link">или написать в WhatsApp</a>
+            </div>
           </article>
         </div>
       </div>
@@ -418,7 +442,10 @@
   <footer>
     <div class="container foot-row">
       <span><strong style="color:var(--head);font-family:'Unbounded',sans-serif;">GIFT.STUDIO</strong> · Новогодние витрины электронных сертификатов</span>
-      <span class="nf-mono">Работаем официально · чек «Мой налог» · запуск за 24–48 ч</span>
+      <div class="foot-contacts">
+        <a href="https://t.me/DesAlexG" target="_blank" rel="noopener">Telegram @DesAlexG</a>
+        <a href="https://wa.me/79930834582" target="_blank" rel="noopener">WhatsApp +7 993 083-45-82</a>
+      </div>
     </div>
   </footer>
 
