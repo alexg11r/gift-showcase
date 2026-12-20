@@ -537,6 +537,7 @@
       border: 1px dashed rgba(108, 19, 38, 0.35);
       background: rgba(200, 155, 77, 0.08);
     }
+    .order-bump[hidden] { display: none; }
     .order-bump:has(input:checked) { border-style: solid; border-color: var(--ruby-800); background: rgba(108, 19, 38, 0.08); }
     .order-bump input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ruby-800); flex-shrink: 0; }
     .ob-text strong { display: block; font-size: 0.87rem; color: var(--ruby-900); font-weight: 600; }
@@ -1283,13 +1284,29 @@
         monBrand.textContent = `АТЕЛЬЕ ${cfg.brand.toUpperCase()} · LIVE`;
       }
 
+      const bumpLabel = document.querySelector('.order-bump');
+      if (bumpLabel && cfg.hideBump) {
+        bumpLabel.hidden = true;
+        s.bump = false;
+        const telemRight = document.querySelector('.nf-telemetry-bar > span:last-child');
+        if (telemRight) telemRight.textContent = 'ИМЕННОЙ PDF A5 · 24/7';
+        const rev2 = document.querySelectorAll('.mt-rev')[1];
+        if (rev2) {
+          const rp = rev2.querySelector('p');
+          const rmeta = rev2.querySelector('.mt-rev-meta span:first-child');
+          if (rp) rp.textContent = '«Подруга прислала именной сертификат прямо в мессенджер — выглядит как настоящая дизайнерская открытка, а записаться получилось в два клика».';
+          if (rmeta && PKGS[1]) rmeta.textContent = `Анна Д. · ${PKGS[1].title}`;
+        }
+      }
       const bumpSpan = document.querySelector('.order-bump .ob-text span');
       if (bumpSpan && cfg.city !== DEFAULT_CFG.city) {
         bumpSpan.textContent = `Доставим напечатанную открытку в конверте с сургучной печатью и аромасвечу (${cfg.city}) за 3 часа.`;
       }
       const tfLead = document.querySelector('.tf-split p');
       if (tfLead && cfg.isPersonalized) {
-        tfLead.textContent = `Электронная открытка приходит на почту за 2 минуты, а по адресу ${cfg.addr} мы бесплатно упакуем печатную версию в бархатный конверт с атласной лентой и сургучной печатью.`;
+        tfLead.textContent = cfg.hideBump
+          ? `Электронная открытка приходит за пару минут — её удобно переслать в мессенджере или распечатать к празднику. Принимаем по записи по адресу ${cfg.addr}.`
+          : `Электронная открытка приходит на почту за 2 минуты, а по адресу ${cfg.addr} мы бесплатно упакуем печатную версию в бархатный конверт с атласной лентой и сургучной печатью.`;
       }
 
       const metrics = document.querySelectorAll('.mt-metrics span');
