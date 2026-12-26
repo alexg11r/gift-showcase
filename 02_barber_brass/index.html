@@ -3,578 +3,882 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>КОДЕКС. — Мужские подарочные карты · Новогоднее издание</title>
+  <title>КОДЕКС. — Мужские подарочные карты клуба</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/nimbus-fx.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --nf-accent-cool: #7EB7D8;
-      --nf-accent-warm: #E3BC74;
-      --nf-story-bg: rgba(10, 11, 13, 0.84);
-      --nf-story-fg: #F5F0E7;
-      --nf-story-border: rgba(204, 157, 78, 0.24);
-      --nf-monitor-bg: rgba(20, 22, 26, 0.85);
-      --nf-log-bg: rgba(7, 8, 10, 0.65);
-      --nf-chip-border: rgba(227, 188, 116, 0.3);
-      --nf-chip-bg: rgba(20, 22, 26, 0.7);
-      --nf-chip-color: #F2D8A2;
-      --obsidian: #0A0B0D;
-      --walnut: #16120F;
-      --slate: #14161A;
-      --brass-200: #F2D8A2;
-      --brass-300: #E3BC74;
-      --brass-400: #CC9D4E;
-      --brass-600: #936826;
-      --ivory: #F5F0E7;
-      --muted: #A4AAB5;
-      --line: rgba(204, 157, 78, 0.25);
-      --danger: #F97066;
-      --font-display: "Unbounded", system-ui, sans-serif;
-      --font-body: "Golos Text", system-ui, sans-serif;
+      --obs-950: #111113;
+      --obs-900: #18181B;
+      --obs-850: #202024;
+      --obs-line: rgba(242, 238, 230, 0.14);
+      --obs-line-strong: rgba(242, 238, 230, 0.28);
+
+      --concrete-bg: #F1EFEA;
+      --concrete-surface: #FFFFFF;
+      --concrete-line: #D8D5CD;
+      --concrete-line-strong: #BDB9AF;
+
+      --brass: #C99A49;
+      --brass-light: #E8C57B;
+      --brass-hover: #D9AA57;
+
+      --ink-dark: #131315;
+      --ink-muted: #52535A;
+      --ivory: #F5F2EB;
+      --ivory-muted: #A6A7B0;
+      --danger: #DC4C4C;
+
+      --font-display: "Geologica", system-ui, -apple-system, sans-serif;
+      --font-body: "Golos Text", system-ui, -apple-system, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 4.5rem;
-      background: var(--obsidian);
+      scroll-padding-top: 68px;
+      background: var(--obs-950);
       color: var(--ivory);
       font-family: var(--font-body);
+      font-size: 16px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      accent-color: var(--brass-400);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .metal-card-3d, .metal-card-3d.switching, .flip-card { transition: none; transform: none; }
-      .flip-card.is-flipped { transform: rotateY(180deg); }
+      accent-color: var(--brass);
+      scrollbar-color: #36363C var(--obs-950);
     }
 
     body { margin: 0; overflow-x: clip; }
     [hidden] { display: none !important; }
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-underline-offset: 0.24em; }
-    ::selection { background: var(--brass-400); color: var(--obsidian); }
-    :focus-visible { outline: 2.5px solid var(--brass-200); outline-offset: 3px; }
+    ::selection { background: var(--brass); color: var(--obs-950); }
+    :focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .visually-hidden:where(:not(:focus-within, :active)) {
-      position: absolute !important; clip-path: inset(50%) !important;
-      overflow: hidden !important; width: 1px !important; height: 1px !important;
-      margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+
+    .container {
+      width: min(1240px, 100% - clamp(1.5rem, 4.5vw, 3.5rem));
+      margin-inline: auto;
     }
 
-    .container { width: min(100% - 2.25rem, 1280px); margin-inline: auto; }
-
-    /* Top Bar */
+    /* =====================================================================
+       Compact 60px Architectural Topbar
+       ===================================================================== */
     .topbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(10, 11, 13, 0.84);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(204, 157, 78, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      background: rgba(17, 17, 19, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--obs-line);
     }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
-    .logo { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.15em; text-decoration: none; color: var(--ivory); white-space: nowrap; }
-    .logo span { color: var(--brass-300); }
-    .topbar-mid { font-size: 0.82rem; color: var(--brass-200); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar-right { display: flex; align-items: center; gap: 1.15rem; flex-shrink: 0; }
-    .topbar-right .btn { white-space: nowrap; }
-    .top-phone { font-size: 0.9rem; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
-    .top-phone:hover { color: var(--brass-200); }
 
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: var(--ivory);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-size: 0.86rem;
+      color: var(--ivory-muted);
+    }
+    .top-nav a { text-decoration: none; transition: color 160ms ease; }
+    .top-nav a:hover { color: var(--ivory); }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .top-phone {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ivory-muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .top-phone:hover { color: var(--brass-light); }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
-      min-height: 50px; padding: 0.8rem 1.65rem; border-radius: 6px;
-      border: 1px solid transparent; font-family: inherit; font-size: 0.94rem; font-weight: 600;
-      text-decoration: none; cursor: pointer;
-      transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease, box-shadow 200ms ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.1;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 150ms ease;
     }
     .btn:active { transform: translateY(1px); }
+
     .btn-brass {
-      background: linear-gradient(135deg, #F0D49B 0%, #CC9D4E 55%, #B08032 100%);
-      color: #0D0E10;
-      box-shadow: 0 14px 36px -10px rgba(204, 157, 78, 0.45);
+      background: var(--brass);
+      color: var(--obs-950);
+      border-color: var(--brass);
     }
-    .btn-brass:hover { background: linear-gradient(135deg, #F7E1B4 0%, #DAB063 55%, #BF8E3D 100%); }
+    .btn-brass:hover { background: var(--brass-hover); border-color: var(--brass-hover); }
+
     .btn-outline {
-      background: rgba(255, 255, 255, 0.04); color: var(--brass-200);
-      border-color: rgba(204, 157, 78, 0.45);
+      background: transparent;
+      color: var(--ivory);
+      border-color: var(--obs-line-strong);
     }
-    .btn-outline:hover { background: rgba(204, 157, 78, 0.14); }
-    .btn-sm { min-height: 40px; padding: 0.5rem 1.05rem; font-size: 0.84rem; }
+    .btn-outline:hover { border-color: var(--brass-light); color: var(--brass-light); }
 
-    /* High-Converting Cinematic Hero with Interactive 3D Metal Card */
+    .btn-dark {
+      background: var(--ink-dark);
+      color: var(--ivory);
+      border-color: var(--ink-dark);
+    }
+    .btn-dark:hover { background: #26262B; }
+
+    .btn-sm { min-height: 38px; padding: 0.48rem 1rem; font-size: 0.84rem; }
+
+    /* =====================================================================
+       Section 1: Hero — Tailored Metal Foundry (Strict 1366x768)
+       ===================================================================== */
     .poster-hero {
-      position: relative;
-      min-height: min(96dvh, 960px);
-      padding-top: 6.25rem; padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
-      display: flex; align-items: center;
-      background:
-        radial-gradient(ellipse 52% 52% at 74% 48%, rgba(204, 157, 78, 0.22) 0%, transparent 62%),
-        linear-gradient(180deg, rgba(10, 11, 13, 0.72) 0%, rgba(10, 11, 13, 0.52) 42%, rgba(10, 11, 13, 0.96) 92%, #0A0B0D 100%),
-        linear-gradient(90deg, rgba(10, 11, 13, 0.9) 0%, rgba(10, 11, 13, 0.56) 54%, rgba(10, 11, 13, 0.76) 100%),
-        url("../assets/barber_hero.jpg") center 42% / cover no-repeat;
+      padding-top: clamp(1.35rem, 2.2vw, 2rem);
+      padding-bottom: clamp(2.25rem, 4vw, 3.5rem);
+      background: var(--obs-950);
     }
 
-    .poster-grid {
-      display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-      gap: clamp(2.2rem, 4.8vw, 4.5rem); align-items: center;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+      gap: clamp(1.75rem, 4vw, 3.75rem);
+      align-items: start;
     }
 
-    .poster-title {
-      margin: 0; font-family: var(--font-display);
-      font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.85rem);
-      font-weight: 600; line-height: 1.06; letter-spacing: -0.025em;
-      color: var(--ivory); text-wrap: balance;
+    .hero-copy { padding-top: 0.4rem; }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.15rem, 3.55vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+      text-wrap: balance;
     }
 
     .poster-lead {
-      margin: 1.35rem 0 0; max-width: 48ch;
-      font-size: 1.05rem; color: #D8D2C8; line-height: 1.62;
+      margin: 1rem 0 0;
+      max-width: 48ch;
+      font-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.04rem);
+      line-height: 1.54;
+      color: var(--ivory-muted);
     }
 
-    .hero-cta-stack {
-      margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem;
+    /* Swiss Watch-Spec 4-Row Metal Selector */
+    .set-selector {
+      margin-top: 1.35rem;
+      border-top: 1px solid var(--obs-line);
     }
 
-    .hero-guarantees {
-      margin: 2.25rem 0 0; padding: 1.35rem 0 0;
-      border-top: 1px solid rgba(204, 157, 78, 0.28);
-      list-style: none;
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+    .set-row-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--obs-line);
+      padding: 0.72rem 0.75rem;
+      color: var(--ivory);
+      font-family: var(--font-body);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 12px minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+      transition: background-color 160ms ease;
     }
-    .hero-guarantees li strong { display: block; font-size: 0.92rem; color: var(--brass-200); }
-    .hero-guarantees li span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.18rem; line-height: 1.38; }
-
-    /* Hero 3D Interactive Metallic Card + Tactile Selector */
-    .hero-card-stage {
-      display: flex; flex-direction: column; gap: 1rem;
-      perspective: 1200px;
+    .set-row-btn:hover { background: rgba(255, 255, 255, 0.04); }
+    .set-row-btn[aria-pressed="true"] {
+      background: rgba(201, 154, 73, 0.13);
+      border-bottom-color: rgba(201, 154, 73, 0.45);
     }
 
-    .metal-card-3d {
+    .metal-chip {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+    }
+    .metal-chip.brass { background: linear-gradient(135deg, #F0D49B, #9A6E28); }
+    .metal-chip.titanium { background: linear-gradient(135deg, #4B505C, #14161B); }
+    .metal-chip.walnut { background: linear-gradient(135deg, #62412A, #23150C); }
+    .metal-chip.vip { background: linear-gradient(135deg, #E8C57B, #1D1812); border: 1px solid #E8C57B; }
+
+    .set-row-btn b {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .set-row-btn small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+    }
+    .hcs-price {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--brass-light);
+      white-space: nowrap;
+    }
+
+    .hero-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.25rem;
+    }
+    .hero-note { font-size: 0.82rem; color: var(--ivory-muted); }
+
+    /* Hero Right Stage */
+    .metal-stage {
       position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 16px;
-      padding: clamp(1.55rem, 5cqi, 2.35rem) clamp(1.7rem, 5.6cqi, 2.6rem);
-      display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--obs-line);
+      background: var(--obs-900);
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.4vw, 1.85rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      min-height: 412px;
+    }
+
+    .metal-stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .metal-stage-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(17, 17, 19, 0.22) 0%, rgba(17, 17, 19, 0.84) 100%);
+      pointer-events: none;
+    }
+
+    .card-persp {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 455px);
+      perspective: 1100px;
+    }
+
+    /* Heavy Brushed Metal Club Card */
+    .metal-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.6 / 1;
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
       transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), background 380ms ease, border-color 280ms ease;
-      container-type: inline-size;
-      cursor: pointer;
+      transition: transform 260ms var(--ease-out), opacity 160ms ease, background 280ms ease;
+      box-shadow: 0 28px 56px -20px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
+    .metal-card.switching { opacity: 0.7; transform: scale(0.985); }
 
-    .metal-card-3d.switching { transform: scale(0.975) rotateY(7deg); }
-
-    /* 4 Luxury Card Editions for KODEX */
-    .metal-card-3d[data-finish="titanium"] {
-      background:
-        radial-gradient(circle at 82% 16%, rgba(235, 198, 128, 0.28) 0%, transparent 48%),
-        repeating-linear-gradient(125deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px),
-        linear-gradient(142deg, #252831 0%, #121419 54%, #090A0D 100%);
-      color: var(--ivory);
-      border: 1.5px solid rgba(227, 188, 116, 0.65);
-      box-shadow: 0 36px 75px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(242, 216, 162, 0.48);
-    }
-
-    .metal-card-3d[data-finish="brass"] {
-      background:
-        radial-gradient(circle at 18% 14%, rgba(255, 248, 224, 0.65) 0%, transparent 44%),
-        repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px),
-        linear-gradient(138deg, #EED296 0%, #CC9D4E 48%, #9B6E28 100%);
-      color: #13110D;
-      border: 1.5px solid rgba(255, 246, 216, 0.85);
-      box-shadow: 0 36px 75px -20px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.8);
-    }
-
-    .metal-card-3d[data-finish="walnut"] {
-      background:
-        radial-gradient(circle at 80% 18%, rgba(227, 188, 116, 0.26) 0%, transparent 48%),
-        repeating-linear-gradient(96deg, rgba(255,220,170,0.03) 0 2px, transparent 2px 7px),
-        linear-gradient(142deg, #352418 0%, #1C120B 56%, #110A06 100%);
-      color: #F6EFE4;
-      border: 1.5px solid rgba(227, 188, 116, 0.58);
-      box-shadow: 0 36px 75px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(242, 216, 162, 0.35);
-    }
-
-    .metal-card-3d[data-finish="vip"] {
-      background:
-        radial-gradient(circle at 86% 14%, rgba(242, 216, 162, 0.36) 0%, transparent 45%),
-        radial-gradient(circle at 14% 86%, rgba(168, 120, 42, 0.25) 0%, transparent 50%),
-        linear-gradient(145deg, #171410 0%, #09090B 60%, #16110B 100%);
-      color: #FBF4E5;
-      border: 1.5px solid #E8C57B;
-      box-shadow: 0 38px 80px -18px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(232, 197, 123, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.55);
-    }
-
-    .metal-sheen {
-      position: absolute; inset: 0; pointer-events: none; z-index: 4;
-      background: radial-gradient(circle at var(--mx, 74%) var(--my, 22%), rgba(255, 244, 214, 0.35) 0%, transparent 50%);
-      mix-blend-mode: soft-light;
-    }
-    .metal-card-3d[data-finish="brass"] .metal-sheen {
-      background: radial-gradient(circle at var(--mx, 74%) var(--my, 22%), rgba(255, 255, 255, 0.72) 0%, transparent 48%);
+    .metal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 30%) var(--my, 24%), rgba(255, 255, 255, 0.24), transparent 58%);
       mix-blend-mode: overlay;
     }
-
-    .metal-frame-svg {
-      position: absolute; inset: 11px; width: calc(100% - 22px); height: calc(100% - 22px);
-      pointer-events: none; z-index: 1;
+    .metal-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 6px;
+      border: 1px solid currentColor;
+      opacity: 0.24;
+      pointer-events: none;
     }
+
+    .metal-card[data-finish="brass"] {
+      background: linear-gradient(135deg, #EDD194 0%, #C79647 52%, #976A24 100%);
+      color: #13110D;
+      border: 1px solid rgba(255, 240, 200, 0.55);
+    }
+    .metal-card[data-finish="titanium"] {
+      background: linear-gradient(135deg, #282B34 0%, #15171D 52%, #0B0C10 100%);
+      color: #F5F1E8;
+      border: 1px solid rgba(227, 188, 116, 0.38);
+    }
+    .metal-card[data-finish="walnut"] {
+      background: linear-gradient(135deg, #392619 0%, #22150D 54%, #120B07 100%);
+      color: #F5EFE4;
+      border: 1px solid rgba(227, 188, 116, 0.42);
+    }
+    .metal-card[data-finish="vip"] {
+      background: linear-gradient(135deg, #1E1912 0%, #0E0D0C 52%, #241C11 100%);
+      color: #FBF4E5;
+      border: 1px solid rgba(232, 197, 123, 0.65);
+    }
+
+    .mc-top, .mc-bot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .mc-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+    }
+    .mc-ed {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      opacity: 0.76;
+    }
+
+    .mc-mid { position: relative; z-index: 1; padding-block: 0.35rem; }
+    .mc-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      line-height: 1.15;
+    }
+    .mc-sub { margin-top: 0.25rem; font-size: 0.78rem; opacity: 0.78; }
+    .mc-owner { margin-top: 0.7rem; font-size: 0.86rem; font-weight: 600; }
+
+    .mc-bot { font-size: 0.72rem; opacity: 0.8; }
 
     .club-crest {
-      position: absolute; right: clamp(14px, 4.5cqi, 34px); bottom: clamp(16px, 6cqi, 44px);
-      width: clamp(38px, 11cqi, 64px); height: clamp(38px, 11cqi, 64px);
-      border-radius: 50%; z-index: 3; pointer-events: none;
-      display: grid; place-items: center;
-      font-family: var(--font-display); font-size: clamp(0.74rem, 2.5cqi, 1.15rem); font-weight: 600;
-      background: radial-gradient(circle at 32% 28%, #F6DFAB 0%, #C69542 66%, #81591B 100%);
-      color: #141008;
-      border: 2px solid rgba(255, 248, 224, 0.65);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      position: absolute;
+      right: 1.3rem;
+      bottom: 2.3rem;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.86rem;
+      background: #121317;
+      color: var(--brass-light);
+      border: 1.5px solid var(--brass-light);
     }
-    .metal-card-3d[data-finish="brass"] .club-crest {
-      background: radial-gradient(circle at 32% 28%, #282B33 0%, #101216 70%, #07080A 100%);
-      color: #F0D49B; border-color: rgba(240, 212, 155, 0.6);
-    }
-
-    .mc-top, .mc-mid, .mc-bot { position: relative; z-index: 3; }
-    .mc-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .mc-logo { font-family: var(--font-display); font-size: clamp(0.82rem, 3.2cqi, 1.32rem); letter-spacing: 0.14em; }
-    .metal-card-3d:not([data-finish="brass"]) .mc-logo { color: var(--brass-200); }
-    .mc-edition { font-size: clamp(0.5rem, 1.55cqi, 0.7rem); font-weight: 600; letter-spacing: 0.06em; opacity: 0.78; padding: 0.18rem 0.5rem; border: 1px solid currentColor; border-radius: 4px; white-space: nowrap; }
-
-    .mc-title {
-      margin: 0; font-family: var(--font-display);
-      font-size: clamp(1rem, 4.2cqi, 2rem); font-weight: 500; line-height: 1.12;
-      max-width: 84%;
-    }
-    .mc-sub { margin: 0.28rem 0 0; font-size: clamp(0.68rem, 2cqi, 0.9rem); line-height: 1.32; opacity: 0.85; max-width: 82%; }
-    .metal-card-3d:not([data-finish="brass"]) .mc-sub { color: var(--brass-200); opacity: 1; }
-    .mc-owner {
-      margin: 0.6rem 0 0; padding-top: 0.5rem; max-width: 78%;
-      border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-      font-size: clamp(0.76rem, 2.3cqi, 1.02rem); font-weight: 600;
+    .metal-card[data-finish="titanium"] .club-crest,
+    .metal-card[data-finish="walnut"] .club-crest,
+    .metal-card[data-finish="vip"] .club-crest {
+      background: var(--brass);
+      color: #111113;
+      border-color: #F4E0B5;
     }
 
-    .mc-bot {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 0.65rem;
-      padding-right: clamp(3.1rem, 12cqi, 4.5rem);
-      font-size: clamp(0.58rem, 1.65cqi, 0.75rem); opacity: 0.8;
+    .stage-caption {
+      position: relative;
+      z-index: 2;
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+      text-align: center;
     }
 
-    /* Compact 4-Option Selector directly beneath 3D Card in Hero */
-    .hero-card-switcher {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem;
-    }
-    .hcs-btn {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.65rem;
-      padding: 0.72rem 0.9rem; border-radius: 8px; text-align: left;
-      background: rgba(16, 17, 21, 0.82); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14); color: var(--ivory);
-      font-family: inherit; cursor: pointer; transition: all 170ms ease;
-    }
-    .hcs-btn:hover { border-color: rgba(227, 188, 116, 0.6); }
-    .hcs-btn[aria-pressed="true"] {
-      border-color: var(--brass-300);
-      background: rgba(204, 157, 78, 0.18);
-      box-shadow: 0 10px 24px -12px rgba(204, 157, 78, 0.45);
-    }
-    .hcs-btn b { display: block; font-size: 0.82rem; font-weight: 600; line-height: 1.2; }
-    .hcs-btn small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-    .hcs-price { font-family: var(--font-display); font-size: 0.78rem; color: var(--brass-200); white-space: nowrap; }
+    /* =====================================================================
+       Section 2: Concrete Light — Craft Spread + Full Pricing Table
+       ===================================================================== */
+    .section { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+    .section-light { background: var(--concrete-bg); color: var(--ink-dark); }
+    .section-dark { background: var(--obs-950); color: var(--ivory); }
 
-    /* Act 2: Craft Spread */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem 2.5rem;
+      margin-bottom: clamp(1.85rem, 3.4vw, 2.75rem);
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 2.8vw, 2.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+    .sec-sub {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+    .section-dark .sec-sub { color: var(--ivory-muted); }
+
     .craft-spread {
-      padding-block: clamp(3.5rem, 7vw, 6.25rem);
-      background: linear-gradient(180deg, #0A0B0D 0%, #15110E 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .spread-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: clamp(2rem, 5vw, 4.75rem); align-items: center; }
-    .spread-photo { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.85); }
-    .spread-photo img { width: 100%; height: 100%; object-fit: cover; }
-
-    .sec-h2 {
-      margin: 0; font-family: var(--font-display);
-      font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.75rem);
-      font-weight: 500; line-height: 1.12; letter-spacing: -0.02em;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: start;
     }
 
-    .fact-rows { margin-top: 2rem; border-top: 1px solid var(--line); }
-    .fact-row {
-      padding-block: 1.15rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 1rem; align-items: baseline;
+    .craft-photo {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--concrete-line);
     }
-    .fact-row strong { font-size: 0.9rem; color: var(--brass-200); font-weight: 600; }
-    .fact-row span { font-size: 0.94rem; color: #CFC9BF; line-height: 1.55; }
 
-    /* Act 3: 3D Flip Metallic Card Studio */
-    .studio-section {
-      padding-block: clamp(3.5rem, 7vw, 6.5rem);
-      background:
-        radial-gradient(ellipse 55% 45% at 22% 45%, rgba(204, 157, 78, 0.14) 0%, transparent 65%),
-        #0D0F12;
-      border-top: 1px solid var(--line);
+    .club-numbers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--ink-dark);
     }
+    .club-numbers strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-dark);
+    }
+    .club-numbers span {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .sets-table {
+      margin-top: 0.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .sets-tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 1rem;
+      align-items: center;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--concrete-line-strong);
+    }
+    .sets-tr strong { display: block; font-size: 0.98rem; color: var(--ink-dark); }
+    .sets-tr small { display: block; margin-top: 0.15rem; font-size: 0.82rem; color: var(--ink-muted); }
+    .sets-tr-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       Section 3: Interactive 180° Flip Card Atelier (Dark Obsidian)
+       ===================================================================== */
     .studio-grid {
-      margin-top: clamp(2rem, 4vw, 3.25rem);
-      display: grid; grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
-      gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(1.75rem, 4vw, 3.75rem);
+      align-items: start;
     }
-    .flip-column { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1.25rem; }
-    .flip-scene { perspective: 1200px; cursor: pointer; }
+
+    .studio-preview {
+      position: sticky;
+      top: 84px;
+      background: var(--obs-900);
+      border: 1px solid var(--obs-line);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .flip-scene {
+      width: 100%;
+      aspect-ratio: 1.6 / 1;
+      perspective: 1200px;
+      cursor: pointer;
+    }
     .flip-card {
-      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      position: relative;
+      width: 100%;
+      height: 100%;
       transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 560ms var(--ease-out);
     }
     .flip-card.is-flipped { transform: rotateY(180deg); }
 
-    .card-face { position: absolute; inset: 0; backface-visibility: hidden; }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
     .card-face-back {
       transform: rotateY(180deg);
-      border-radius: 16px; padding: clamp(1.55rem, 5cqi, 2.35rem) clamp(1.7rem, 5.6cqi, 2.6rem);
-      display: flex; flex-direction: column; justify-content: space-between;
-      background:
-        radial-gradient(circle at 15% 85%, rgba(204, 157, 78, 0.2) 0%, transparent 50%),
-        linear-gradient(145deg, #171920 0%, #0B0C0F 100%);
-      border: 1.5px solid rgba(227, 188, 116, 0.58);
-      box-shadow: 0 34px 68px -20px rgba(0, 0, 0, 0.88);
-      container-type: inline-size;
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      background: linear-gradient(135deg, #1E1D21 0%, #111113 100%);
+      color: var(--ivory);
+      border: 1px solid rgba(201, 154, 73, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.8);
     }
 
-    .back-body { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 1.25rem; align-items: center; position: relative; z-index: 2; }
-    .back-wish { margin: 0; font-size: clamp(0.84rem, 2.5cqi, 1.02rem); color: var(--ivory); line-height: 1.52; }
-    .back-from { margin: 0.65rem 0 0; font-size: clamp(0.75rem, 2cqi, 0.86rem); color: var(--brass-200); }
-    .qr-box { width: 88px; height: 88px; padding: 8px; border-radius: 6px; background: #F5F0E7; color: #0A0B0D; }
-
-    .flip-controls {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
-      padding: 0.85rem 1rem; border-radius: 10px;
-      background: var(--slate); border: 1px solid rgba(255, 255, 255, 0.1);
+    .back-wish {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ivory);
+      max-width: 32ch;
+    }
+    .back-from {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--brass-light);
+    }
+    .back-qr {
+      width: 58px;
+      height: 58px;
+      padding: 4px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #111113;
+      flex-shrink: 0;
     }
 
-    /* Club Checkout Form */
-    .club-form {
-      background: var(--slate); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px; padding: clamp(1.4rem, 3vw, 2.25rem);
-      display: flex; flex-direction: column; gap: 1.55rem;
-    }
-    .cf-set { border: 0; padding: 0; margin: 0; min-width: 0; }
-    .cf-set + .cf-set { padding-top: 1.35rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-    .cf-set > legend {
-      font-family: var(--font-display); font-size: 0.98rem; font-weight: 500;
-      color: var(--brass-200); padding: 0; margin-bottom: 1rem; width: 100%;
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--obs-line);
     }
 
-    .set-radio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-    .sr-item { position: relative; }
-    .sr-lbl {
-      display: flex; flex-direction: column; gap: 0.2rem;
-      padding: 0.8rem 0.9rem; border-radius: 8px; min-height: 68px;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: var(--obsidian); cursor: pointer;
+    /* Form */
+    .studio-form {
+      background: var(--obs-900);
+      border: 1px solid var(--obs-line);
+      border-radius: 10px;
+      padding: clamp(1.35rem, 3vw, 2.15rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
     }
-    .sr-lbl strong { font-size: 0.85rem; color: var(--ivory); }
-    .sr-lbl span { font-size: 0.8rem; color: var(--brass-200); }
-    .sr-item input:checked + .sr-lbl { border-color: var(--brass-300); background: rgba(204, 157, 78, 0.16); }
-    .sr-item input:focus-visible + .sr-lbl { outline: 2.5px solid var(--brass-200); outline-offset: 2px; }
 
-    .f-stack { display: flex; flex-direction: column; gap: 1rem; }
-    .f-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .form-heading {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--brass-light);
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .radio-card { position: relative; }
+    .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-card label {
+      display: block;
+      padding: 0.78rem 0.92rem;
+      border-radius: 6px;
+      border: 1px solid var(--obs-line);
+      background: var(--obs-950);
+      cursor: pointer;
+    }
+    .radio-card input:checked + label {
+      border-color: var(--brass);
+      background: rgba(201, 154, 73, 0.14);
+    }
+    .radio-card strong { display: block; font-size: 0.88rem; }
+    .radio-card span { display: block; margin-top: 0.16rem; font-size: 0.78rem; color: var(--ivory-muted); }
+
+    .fields-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
     .field { display: flex; flex-direction: column; gap: 0.35rem; }
-    .field label { font-size: 0.84rem; font-weight: 500; color: var(--ivory); }
+    .field label { font-size: 0.8125rem; color: var(--ivory-muted); }
     .field input, .field textarea {
-      width: 100%; font: inherit; font-size: max(1rem, 1em); min-height: 48px;
-      padding: 0.7rem 0.9rem; border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.16); background: var(--obsidian); color: var(--ivory);
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--obs-line-strong);
+      background: var(--obs-950);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
     }
-    .field textarea { min-height: 82px; resize: vertical; }
-    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) { border-color: var(--danger); background: rgba(180, 35, 24, 0.15); }
-    .error-msg { display: none; font-size: 0.8rem; color: var(--danger); }
-    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--brass-light); }
+    .field input.user-invalid-fallback { border-color: var(--danger); }
 
-    .confirm-panel { padding: 1.2rem; border-radius: 8px; background: rgba(204, 157, 78, 0.12); border: 1px solid var(--brass-400); }
-    .confirm-panel h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1rem; color: var(--brass-200); }
-    .confirm-panel p { margin: 0.3rem 0; font-size: 0.9rem; color: #D7D1C6; }
-
-    .faq-band { padding-block: clamp(3rem, 6vw, 5rem); background: var(--walnut); border-top: 1px solid var(--line); }
-    .faq-grid { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 2.5rem; align-items: start; }
-    .faq-items { border-top: 1px solid rgba(255, 255, 255, 0.12); }
-    .faq-items details { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-    .faq-items summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; font-weight: 600; cursor: pointer; }
-    .faq-items summary::-webkit-details-marker { display: none; }
-    .faq-items p { margin: 0 0 1.1rem; font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
-
-    .club-footer { padding-block: 2.25rem; background: var(--obsidian); border-top: 1px solid rgba(255, 255, 255, 0.08); }
-    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: 0.88rem; color: var(--muted); }
-
-    .sr-item-wide { grid-column: 1 / -1; }
-    .wish-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.25rem; }
+    .wish-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
     .wish-chip {
-      min-height: 36px; padding: 0.3rem 0.72rem; border-radius: 6px;
-      border: 1px solid rgba(227, 188, 116, 0.28); background: rgba(255, 255, 255, 0.04);
-      color: var(--brass-200); font-family: inherit; font-size: 0.78rem; cursor: pointer;
+      appearance: none;
+      border: 1px solid var(--obs-line);
+      background: transparent;
+      color: var(--ivory-muted);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
     }
-    .wish-chip:hover { background: rgba(204, 157, 78, 0.16); }
+    .wish-chip:hover { border-color: var(--brass-light); color: var(--ivory); }
 
-    .seg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-    .seg-opt { position: relative; }
-    .seg-lbl {
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      min-height: 46px; padding: 0.55rem 0.75rem; border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: var(--obsidian);
-      font-size: 0.84rem; font-weight: 500; color: var(--ivory); cursor: pointer;
+    .seg-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .seg-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg-toggle label {
+      text-align: center;
+      padding: 0.68rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--obs-line);
+      background: var(--obs-950);
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-    .seg-opt input:checked + .seg-lbl { border-color: var(--brass-300); background: rgba(204, 157, 78, 0.18); color: var(--brass-200); }
-    .seg-opt input:focus-visible + .seg-lbl { outline: 2px solid var(--brass-200); outline-offset: 2px; }
+    .seg-toggle input:checked + label {
+      border-color: var(--brass);
+      background: rgba(201, 154, 73, 0.14);
+      color: var(--brass-light);
+    }
 
     .order-bump {
-      display: flex; align-items: flex-start; gap: 0.75rem;
-      padding: 0.9rem 1rem; border-radius: 8px; cursor: pointer;
-      border: 1px dashed rgba(227, 188, 116, 0.45);
-      background: rgba(204, 157, 78, 0.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1rem 1.1rem;
+      border-radius: 6px;
+      border: 1px solid rgba(201, 154, 73, 0.45);
+      background: rgba(201, 154, 73, 0.08);
+      cursor: pointer;
     }
-    .order-bump:has(input:checked) { border-style: solid; border-color: var(--brass-300); background: rgba(204, 157, 78, 0.16); }
-    .order-bump input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brass-300); flex-shrink: 0; }
-    .ob-text strong { display: block; font-size: 0.86rem; color: var(--ivory); font-weight: 600; }
-    .ob-text span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .order-bump input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+    .ob-text strong { display: block; font-size: 0.9rem; color: var(--brass-light); }
+    .ob-text span { display: block; margin-top: 0.2rem; font-size: 0.82rem; color: var(--ivory-muted); line-height: 1.45; }
 
-    .pay-trust { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; margin-top: -0.35rem; text-align: center; }
-    .pay-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
-    .pay-badge {
-      padding: 0.22rem 0.6rem; border-radius: 4px;
-      border: 1px solid rgba(227, 188, 116, 0.28); background: rgba(255, 255, 255, 0.04);
-      font-size: 0.72rem; font-weight: 600; color: var(--brass-200); letter-spacing: 0.04em;
-    }
-    .pay-note { font-size: 0.76rem; color: var(--muted); }
-
-    /* Trust & Reviews in FAQ Band */
-    .club-trust-wrap { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    /* Section 4: Proof & FAQ */
     .club-metrics {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.9rem 1.8rem;
-      padding: 0.95rem 1.25rem; border-radius: 10px;
-      background: rgba(10, 11, 13, 0.65); border: 1px solid rgba(227, 188, 116, 0.25);
-      font-size: 0.86rem; color: #D7D1C6;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--ink-dark);
+      border-bottom: 1px solid var(--concrete-line-strong);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 2.25rem;
     }
-    .club-metrics strong { color: var(--brass-200); }
-    .club-reviews { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .club-rev {
-      padding: 1.2rem 1.25rem; border-radius: 10px;
-      background: rgba(10, 11, 13, 0.55); border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem;
-    }
-    .club-rev p { margin: 0; font-size: 0.88rem; color: var(--ivory); line-height: 1.55; }
-    .club-rev-meta { font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; gap: 0.5rem; }
+    .club-metrics strong { color: var(--ink-dark); }
 
-    /* Native Modal Checkout Dialog */
+    .faq-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(1.75rem, 4vw, 3.75rem);
+      align-items: start;
+    }
+
+    .quote-stack {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--concrete-line-strong);
+    }
+    .quote-row {
+      padding-block: 1.15rem;
+      border-bottom: 1px solid var(--concrete-line-strong);
+    }
+    .quote-row p { margin: 0; font-size: 0.93rem; line-height: 1.55; color: var(--ink-dark); }
+    .quote-row small { display: block; margin-top: 0.5rem; font-size: 0.8rem; color: var(--ink-muted); }
+
+    .faq-list { border-top: 1px solid var(--concrete-line-strong); }
+    .faq-item { border-bottom: 1px solid var(--concrete-line-strong); }
+    .faq-item summary {
+      list-style: none;
+      padding: 1.1rem 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 0 0 1.1rem; font-size: 0.9rem; line-height: 1.58; color: var(--ink-muted); }
+
+    /* Footer */
+    .club-footer {
+      background: var(--obs-950);
+      border-top: 1px solid var(--obs-line);
+      padding-block: 1.85rem;
+      font-size: 0.85rem;
+      color: var(--ivory-muted);
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem 1.5rem;
+    }
+
+    /* Dialog */
     dialog.pay-dialog {
-      padding: 0; border: 1px solid rgba(227, 188, 116, 0.45);
-      border-radius: 14px; max-width: 520px; width: calc(100% - 2rem);
-      background: linear-gradient(160deg, #171920 0%, #0A0B0D 100%);
-      color: var(--ivory); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.82);
+      width: min(520px, calc(100% - 1.5rem));
+      padding: 0;
+      border: 1px solid var(--obs-line-strong);
+      border-radius: 10px;
+      background: var(--obs-900);
+      color: var(--ivory);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.78);
     }
-    dialog.pay-dialog:modal { overscroll-behavior: contain; }
-    dialog.pay-dialog::backdrop { background: rgba(4, 5, 7, 0.8); backdrop-filter: blur(6px); overflow: hidden; overscroll-behavior: contain; }
-    .dlg-inner { padding: 1.5rem 1.65rem 1.65rem; display: flex; flex-direction: column; gap: 1.1rem; }
-    .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-    .dlg-title { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--brass-200); line-height: 1.2; }
+    dialog.pay-dialog::backdrop { background: rgba(8, 8, 10, 0.78); backdrop-filter: blur(6px); }
+    .dlg-inner { padding: 1.5rem; }
+    .dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
+    .dlg-title { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--brass-light); }
     .dlg-close {
-      width: 36px; height: 36px; border-radius: 6px; flex-shrink: 0;
-      border: 1px solid rgba(227, 188, 116, 0.3); background: transparent;
-      color: var(--ivory); font-size: 1.25rem; cursor: pointer; display: grid; place-items: center;
+      appearance: none; width: 34px; height: 34px; border-radius: 6px;
+      border: 1px solid var(--obs-line); background: transparent; color: var(--ivory); font-size: 1.35rem; cursor: pointer;
     }
-    .dlg-close:hover { background: rgba(204, 157, 78, 0.16); }
     .dlg-summary {
-      padding: 0.9rem 1rem; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.86rem;
+      padding: 0.9rem 1rem; border-radius: 6px; background: var(--obs-950); border: 1px solid var(--obs-line);
+      display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;
     }
-    .dlg-sum-row { display: flex; justify-content: space-between; gap: 0.75rem; color: var(--muted); }
-    .dlg-sum-row strong { color: var(--ivory); font-weight: 600; }
-    .dlg-sum-total { padding-top: 0.55rem; margin-top: 0.25rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.98rem; color: var(--brass-200); }
-    .dlg-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .dlg-sum-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--ivory-muted); }
+    .dlg-sum-row strong { color: var(--ivory); }
+    .dlg-sum-total { padding-top: 0.55rem; border-top: 1px solid var(--obs-line); font-size: 1rem; }
+    .dlg-sum-total strong { color: var(--brass-light); }
+    .dlg-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
     .dlg-mbtn {
-      min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.16); background: var(--obsidian);
-      color: var(--ivory); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      appearance: none; padding: 0.65rem 0.75rem; border-radius: 6px; border: 1px solid var(--obs-line);
+      background: var(--obs-950); color: var(--ivory-muted); font-family: var(--font-body); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
-    .dlg-mbtn[aria-pressed="true"] { border-color: var(--brass-300); background: rgba(204, 157, 78, 0.2); color: var(--brass-200); }
+    .dlg-mbtn[aria-pressed="true"] { border-color: var(--brass); background: rgba(201, 154, 73, 0.14); color: var(--brass-light); }
     .dlg-qr-panel {
-      display: flex; align-items: center; gap: 1rem; padding: 0.9rem; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1rem;
+      border-radius: 6px; background: var(--obs-950); border: 1px solid var(--obs-line);
     }
-    .dlg-qr-box { width: 88px; height: 88px; padding: 7px; border-radius: 6px; background: #F5F0E7; color: #0A0B0D; flex-shrink: 0; }
-    .dlg-qr-text { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .dlg-qr-box { width: 68px; height: 68px; padding: 5px; border-radius: 6px; background: #FFFFFF; color: #111113; flex-shrink: 0; }
+    .dlg-qr-text { font-size: 0.82rem; line-height: 1.45; color: var(--ivory-muted); }
     .dlg-qr-text strong { display: block; color: var(--ivory); margin-bottom: 0.2rem; }
-    .dlg-preview-img { width: 100%; border-radius: 10px; border: 1px solid rgba(227, 188, 116, 0.45); display: block; }
-    .dlg-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .dlg-preview-img { width: 100%; border-radius: 8px; border: 1px solid var(--obs-line-strong); }
+    .dlg-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 
-    /* Mobile Sticky CTA */
+    /* Mobile Sticky & Pitch Bar */
     .mobile-sticky {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
-      background: rgba(10, 11, 13, 0.94); backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(227, 188, 116, 0.35);
-      display: none; align-items: center; justify-content: space-between; gap: 0.75rem;
-      transform: translateY(110%); transition: transform 240ms ease;
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      padding: 0.75rem 1rem; background: rgba(17, 17, 19, 0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--obs-line-strong); align-items: center; justify-content: space-between; gap: 0.85rem;
+      transform: translateY(110%); transition: transform 240ms var(--ease-out);
     }
     .mobile-sticky.is-visible { transform: translateY(0); }
-    .ms-info strong { display: block; font-size: 0.82rem; color: var(--ivory); line-height: 1.2; }
-    .ms-info span { display: block; font-size: 0.76rem; color: var(--brass-200); }
+    .ms-info strong { display: block; font-size: 0.86rem; }
+    .ms-info span { display: block; font-size: 0.76rem; color: var(--brass-light); }
+
+    .gs-pitch-bar {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 80; display: inline-flex; align-items: center; gap: 0.65rem;
+      padding: 0.5rem 0.65rem 0.5rem 0.95rem; border-radius: 999px; background: rgba(17, 17, 19, 0.94);
+      border: 1px solid rgba(201, 154, 73, 0.45); color: var(--ivory); font-size: 0.8rem;
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7);
+    }
+    .gs-pitch-bar a {
+      padding: 0.36rem 0.82rem; border-radius: 999px; background: var(--brass); color: var(--obs-950);
+      font-weight: 700; text-decoration: none; white-space: nowrap;
+    }
 
     .print-sheet { display: none; }
     @media print {
+      @page { size: A5 landscape; margin: 10mm; }
       body > *:not(.print-sheet) { display: none !important; }
-      .print-sheet { display: flex !important; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 12mm; background: #FFF; color: #111; }
-      .print-sheet img { width: 100%; max-width: 190mm; border-radius: 6mm; }
-      .print-sheet p { margin-top: 8mm; font-size: 11pt; color: #333; text-align: center; }
+      .print-sheet { display: flex !important; flex-direction: column; align-items: center; gap: 6mm; background: #FFFFFF; color: #111; }
+      .print-sheet img { width: 100%; border-radius: 4mm; }
+      .print-sheet p { margin: 0; font-size: 9pt; text-align: center; }
     }
 
-    @media (max-width: 960px) {
-      .poster-grid, .spread-grid, .studio-grid, .faq-grid, .club-reviews { grid-template-columns: minmax(0, 1fr); }
-      .flip-column { position: static; }
-      .topbar-mid { display: none; }
+    @media (max-width: 1024px) {
+      .hero-grid, .craft-spread, .studio-grid, .faq-split { grid-template-columns: minmax(0, 1fr); }
+      .studio-preview { position: static; }
+      .club-metrics { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 768px) {
+      .top-nav, .top-phone { display: none; }
       .mobile-sticky { display: flex; }
-      body { padding-bottom: 72px; }
+      .radio-grid, .fields-row, .dlg-actions { grid-template-columns: minmax(0, 1fr); }
+      .sets-tr { grid-template-columns: minmax(0, 1fr) auto; }
+      .sets-tr .btn { grid-column: 1 / -1; }
+      .gs-pitch-bar { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; justify-content: space-between; }
+      body:has(.mobile-sticky.is-visible) .gs-pitch-bar { bottom: 4.85rem; }
     }
-    @media (max-width: 640px) {
-      .top-phone { display: none; }
-      .hero-guarantees, .hero-card-switcher, .set-radio-grid, .f-row2, .fact-row, .seg-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
-      #hero-metal-card {
-        aspect-ratio: auto;
-        min-height: 222px;
-        gap: 0.65rem;
-        padding: 1.35rem 1.45rem 1.4rem;
-      }
-      .metal-frame-svg { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
-      .flip-card { aspect-ratio: 16 / 12.2; }
-      .flip-card .metal-card-3d,
-      .card-face-back { padding: 1.3rem 1.4rem 1.35rem; }
-      .mc-title, .mc-sub { max-width: 100%; }
-      .mc-owner { margin-top: 0.45rem; padding-top: 0.4rem; max-width: 78%; }
-      .back-body { grid-template-columns: minmax(0, 1fr) 70px; gap: 0.85rem; }
-      .qr-box { width: 70px; height: 70px; padding: 6px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .metal-card, .flip-card { transition: none; }
     }
-    .nf-webgl-host { z-index: 1; }
-    .studio-section { background: radial-gradient(ellipse 55% 45% at 22% 45%, rgba(204, 157, 78, 0.14) 0%, transparent 65%), rgba(13, 15, 18, 0.8) !important; }
-    .craft-spread { background: linear-gradient(180deg, rgba(10, 11, 13, 0.82) 0%, rgba(21, 17, 14, 0.88) 100%) !important; }
   </style>
 </head>
 <body>
-  <div class="nf-scroll-progress" aria-hidden="true"><div class="nf-scroll-progress-bar"></div></div>
-  <div class="nf-webgl-host" aria-hidden="true"><div class="nf-webgl-fallback"></div></div>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="logo">КОДЕКС<span>.</span></a>
-      <div class="topbar-mid">Новогодняя серия карт · выдача PDF за 2 минуты до 31 декабря</div>
-      <div class="topbar-right">
+      <a href="#top" class="logo">КОДЕКС.</a>
+
+      <nav class="top-nav" aria-label="Навигация">
+        <a href="#sets">Сеты и номинал</a>
+        <a href="#studio">Ателье карты 180°</a>
+        <a href="#faq">Условия</a>
+      </nav>
+
+      <div class="top-right">
         <a href="tel:+78126047715" class="top-phone tabular">+7 (812) 604-77-15</a>
         <a href="#studio" class="btn btn-brass btn-sm">Оформить карту</a>
       </div>
@@ -582,342 +886,320 @@
   </header>
 
   <main id="top">
+    <!-- SECTION 1: HERO -->
     <section class="poster-hero">
-      <div class="container poster-grid">
-        <div>
-          <div class="nf-telemetry-bar nf-mono" style="color:var(--brass-200);">
-            <span><i class="nf-status-dot"></i>КЛУБНАЯ СЕРИЯ · 2026</span>
-            <span>ВЫДАЧА PDF + QR: 90 СЕК</span>
-          </div>
-          <h1 class="poster-title">Подарок, который он точно использует. За 2 минуты.</h1>
-          <p class="poster-lead">Именная клубная карта «КОДЕКС.» на стрижку, королевское бритьё, уход или мужскую косметику. Не нужно гадать с размером или ехать по декабрьским пробкам — PDF приходит на почту сразу после оплаты.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Клубная карта, которой он воспользуется</h1>
+          <p class="poster-lead">Именной сертификат в мужской клуб «КОДЕКС.» на стрижку, бритьё, уход или косметику. Оплата по СБП и готовый PDF A5 на почте через 2 минуты.</p>
 
-          <div class="hero-cta-stack">
-            <a href="#studio" id="hero-cta-btn" class="btn btn-brass tabular" data-spotlight>Подписать и оформить · 4 900 ₽</a>
-            <a href="#studio" class="btn btn-outline" data-spotlight>Посмотреть оборот с QR</a>
-          </div>
-
-          <div class="nf-signals-row" aria-hidden="true">
-            <span class="nf-signal-chip"><span>+13 500 ₽ · VIP-слиток оформлен</span><span class="nf-signal-line"></span></span>
-            <span class="nf-signal-chip"><span>QR-карта доставлена за 37 сек</span><span class="nf-signal-line"></span></span>
-          </div>
-
-          <ul class="hero-guarantees">
-            <li><strong>12 месяцев срока</strong><span>Спокойно запишется в любой день года</span></li>
-            <li><strong>Без цены на карте</strong><span>На подарке только статус и сет</span></li>
-            <li><strong>Чёрный конверт</strong><span>С сургучной печатью в клубе бесплатно</span></li>
-          </ul>
-        </div>
-
-        <div class="hero-card-stage">
-          <article class="metal-card-3d" id="hero-metal-card" data-finish="brass" aria-label="Интерактивная 3D-карта КОДЕКС">
-            <div class="metal-sheen" aria-hidden="true"></div>
-            <svg class="metal-frame-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
-              <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
-              <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.45" stroke-opacity="0.24"/>
-              <path d="M11 22V11h11M378 11h11v11M11 228v11h11M378 239h11v-11" stroke-width="1.4" stroke-opacity="0.72"/>
-            </svg>
-            <div class="club-crest" aria-hidden="true">К.</div>
-            <div class="mc-top">
-              <div class="mc-logo">КОДЕКС.</div>
-              <div class="mc-edition tabular" id="hc-edition">BRASS EDITION · 2026</div>
-            </div>
-            <div class="mc-mid">
-              <p class="mc-title" id="hc-title">Стрижка + оформление бороды</p>
-              <p class="mc-sub" id="hc-sub">90 мин · старший мастер · напиток в баре</p>
-              <p class="mc-owner" id="hc-owner">Владелец карты: Дмитрий</p>
-            </div>
-            <div class="mc-bot">
-              <span class="tabular" id="hc-code">KDX-2026-7314</span>
-              <span>Санкт-Петербург · Рубинштейна, 18</span>
-            </div>
-          </article>
-
-          <div class="hero-card-switcher" role="group" aria-label="Выберите мужскую карту">
-            <button type="button" class="hcs-btn" data-set="0" aria-pressed="true">
-              <span><b>Стрижка + борода</b><small>Латунь · 90 мин</small></span>
+          <div class="set-selector" role="group" aria-label="Выбор клубного сета">
+            <button type="button" class="set-row-btn" data-set="0" aria-pressed="true">
+              <span class="metal-chip brass" aria-hidden="true"></span>
+              <span><b>Стрижка + борода</b><small>Латунь · 90 мин · бар</small></span>
               <span class="hcs-price tabular">4 900 ₽</span>
             </button>
-            <button type="button" class="hcs-btn" data-set="1" aria-pressed="false">
-              <span><b>Королевское бритьё</b><small>Чёрный титан · 75 мин</small></span>
+            <button type="button" class="set-row-btn" data-set="1" aria-pressed="false">
+              <span class="metal-chip titanium" aria-hidden="true"></span>
+              <span><b>Королевское бритьё</b><small>Чёрный титан · 75 мин · уход</small></span>
               <span class="hcs-price tabular">4 200 ₽</span>
             </button>
-            <button type="button" class="hcs-btn" data-set="2" aria-pressed="false">
+            <button type="button" class="set-row-btn" data-set="2" aria-pressed="false">
+              <span class="metal-chip walnut" aria-hidden="true"></span>
               <span><b>Сет + косметика</b><small>Тёмный орех · набор с собой</small></span>
               <span class="hcs-price tabular">8 900 ₽</span>
             </button>
-            <button type="button" class="hcs-btn" data-set="3" aria-pressed="false">
-              <span><b>VIP · 3 визита</b><small>Клубный слиток · 12 мес</small></span>
+            <button type="button" class="set-row-btn" data-set="3" aria-pressed="false">
+              <span class="metal-chip vip" aria-hidden="true"></span>
+              <span><b>VIP · 3 визита</b><small>Клубный слиток · 12 месяцев</small></span>
               <span class="hcs-price tabular">13 500 ₽</span>
             </button>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="craft-spread">
-      <div class="container spread-grid">
-        <div class="spread-photo">
-          <img src="../assets/barber_card.jpg" alt="Чёрная хлопковая подарочная карта КОДЕКС рядом с латунными ножницами" width="1200" height="900">
+          <div class="hero-actions">
+            <a href="#studio" id="hero-cta-btn" class="btn btn-brass tabular">Подписать и оформить · 4 900 ₽</a>
+            <span class="hero-note">Действует 12 месяцев · без цены на карте</span>
+          </div>
         </div>
-        <div>
-          <h2 class="sec-h2">Подарок, который не убирают в дальний ящик</h2>
-          <div class="fact-rows">
-            <div class="fact-row">
-              <strong>В последний момент</strong>
-              <span>Оплата картой или СБП занимает минуту — именной PDF с номером и QR-кодом записи сразу приходит на почту, даже 31 декабря в 23:55.</span>
-            </div>
-            <div class="fact-row">
-              <strong>Чёрный конверт</strong>
-              <span>В любое время до 31 декабря 19:00 можно забрать напечатанную карту на чёрном хлопке в конверте с золотой сургучной печатью.</span>
-            </div>
-            <div class="fact-row">
-              <strong>Свобода выбора</strong>
-              <span>Обладатель карты может потратить сумму на любые услуги клуба или мужской парфюм и стайлинг с витрины.</span>
+
+        <div class="metal-stage">
+          <img class="metal-stage-bg" src="../assets/barber_hero.jpg" width="1152" height="864" alt="">
+          <div class="metal-stage-scrim" aria-hidden="true"></div>
+
+          <div class="card-persp">
+            <div class="metal-card" id="hero-metal-card" data-finish="brass">
+              <div class="mc-top">
+                <span class="mc-logo">КОДЕКС.</span>
+                <span class="mc-ed" id="hc-edition">BRASS EDITION · 2026</span>
+              </div>
+              <div class="mc-mid">
+                <div class="mc-title" id="hc-title">Стрижка + оформление бороды</div>
+                <div class="mc-sub" id="hc-sub">90 мин · старший мастер · напиток в баре</div>
+                <div class="mc-owner" id="hc-owner">Владелец карты: Дмитрий</div>
+              </div>
+              <div class="mc-bot">
+                <span class="tabular" id="hc-code">KDX-2026-4108</span>
+                <span>Санкт-Петербург · ул. Рубинштейна, 18</span>
+              </div>
+              <div class="club-crest" aria-hidden="true">К.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="studio" class="studio-section" aria-labelledby="studio-h">
+    <!-- SECTION 2: CRAFT SPREAD & FULL TABLE (CONCRETE LIGHT) -->
+    <section id="sets" class="section section-light">
       <div class="container">
-        <h2 id="studio-h" class="sec-h2">Подпишите карту и проверьте обе стороны</h2>
-        <p style="margin:0.8rem 0 0;color:var(--muted);max-width:54ch;">Нажмите на карту или кнопку переворота — с обратной стороны сразу появится ваше личное поздравление и QR-код быстрой записи.</p>
+        <div class="sec-head">
+          <h2 class="sec-title">Четыре издания и свободный номинал</h2>
+          <p class="sec-sub">Сумма на карте скрыта. Владелец сможет записаться к любому мастеру или обменять часть номинала на мужскую косметику.</p>
+        </div>
+
+        <div class="craft-spread">
+          <div class="craft-photo">
+            <img src="../assets/barber_card.jpg" width="1248" height="832" alt="Чёрные плотные карты клуба и латунные ножницы на тёмном сланце" loading="lazy">
+          </div>
+
+          <div>
+            <div class="club-numbers">
+              <div>
+                <strong class="tabular">12 мес</strong>
+                <span>срок действия карты</span>
+              </div>
+              <div>
+                <strong class="tabular">2 мин</strong>
+                <span>выдача PDF A5 после СБП</span>
+              </div>
+              <div>
+                <strong class="tabular">5.0 ★</strong>
+                <span>рейтинг клуба на картах</span>
+              </div>
+            </div>
+
+            <div class="sets-table">
+              <div class="sets-tr">
+                <div><strong>Стрижка + оформление бороды</strong><small>90 мин · старший мастер · напиток в баре</small></div>
+                <span class="sets-tr-price tabular">4 900 ₽</span>
+                <button type="button" class="btn btn-dark btn-sm" data-jump-set="0">Выбрать</button>
+              </div>
+              <div class="sets-tr">
+                <div><strong>Королевское бритьё + уход лица</strong><small>75 мин · опасная бритва · горячие полотенца</small></div>
+                <span class="sets-tr-price tabular">4 200 ₽</span>
+                <button type="button" class="btn btn-dark btn-sm" data-jump-set="1">Выбрать</button>
+              </div>
+              <div class="sets-tr">
+                <div><strong>Полный сет + мужская косметика</strong><small>105 мин + подарочный набор глины и масла</small></div>
+                <span class="sets-tr-price tabular">8 900 ₽</span>
+                <button type="button" class="btn btn-dark btn-sm" data-jump-set="2">Выбрать</button>
+              </div>
+              <div class="sets-tr">
+                <div><strong>Клубный абонемент · 3 визита</strong><small>На 12 месяцев к любому мастеру клуба</small></div>
+                <span class="sets-tr-price tabular">13 500 ₽</span>
+                <button type="button" class="btn btn-dark btn-sm" data-jump-set="3">Выбрать</button>
+              </div>
+              <div class="sets-tr">
+                <div><strong>Свободный номинал</strong><small>От 3 000 до 50 000 ₽ на любые услуги и косметику</small></div>
+                <span class="sets-tr-price tabular">от 3 000 ₽</span>
+                <button type="button" class="btn btn-dark btn-sm" data-jump-set="4">Выбрать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 180° FLIP STUDIO (OBSIDIAN DARK) -->
+    <section id="studio" class="section section-dark">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title">Именная гравировка и оборот 180°</h2>
+          <p class="sec-sub">Впишите имя и поздравление — оборот карты с QR-кодом и подписью сформируется автоматически.</p>
+        </div>
 
         <div class="studio-grid">
-          <div class="flip-column">
-            <div class="flip-scene" id="flip-scene" title="Нажмите, чтобы перевернуть карту">
+          <div class="studio-preview">
+            <div class="flip-scene" id="flip-scene" role="button" tabindex="0" aria-label="Перевернуть карту">
               <div class="flip-card" id="flip-card">
-                <article class="card-face metal-card-3d" id="studio-front-card" data-finish="brass" aria-label="Лицевая сторона карты">
-                  <div class="metal-sheen" aria-hidden="true"></div>
-                  <svg class="metal-frame-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
-                    <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
-                    <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.45" stroke-opacity="0.24"/>
-                    <path d="M11 22V11h11M378 11h11v11M11 228v11h11M378 239h11v-11" stroke-width="1.4" stroke-opacity="0.72"/>
-                  </svg>
-                  <div class="club-crest" aria-hidden="true">К.</div>
-                  <div class="mc-top">
-                    <div class="mc-logo">КОДЕКС.</div>
-                    <div class="mc-edition tabular" id="f-edition">BRASS EDITION · 2026</div>
+                <div class="card-face">
+                  <div class="metal-card" id="studio-front-card" data-finish="brass" style="height:100%;">
+                    <div class="mc-top">
+                      <span class="mc-logo">КОДЕКС.</span>
+                      <span class="mc-ed" id="f-edition">BRASS EDITION · 2026</span>
+                    </div>
+                    <div class="mc-mid">
+                      <div class="mc-title" id="f-title">Стрижка + оформление бороды</div>
+                      <div class="mc-sub" id="f-sub">90 мин · старший мастер · напиток в баре</div>
+                      <div class="mc-owner" id="f-owner">Владелец карты: Дмитрий</div>
+                    </div>
+                    <div class="mc-bot">
+                      <span class="tabular" id="f-code">KDX-2026-4108</span>
+                      <span>Санкт-Петербург · ул. Рубинштейна, 18</span>
+                    </div>
+                    <div class="club-crest" aria-hidden="true">К.</div>
                   </div>
-                  <div class="mc-mid">
-                    <p class="mc-title" id="f-title">Стрижка + оформление бороды</p>
-                    <p class="mc-sub" id="f-sub">90 мин · старший мастер · напиток в баре</p>
-                    <p class="mc-owner" id="f-owner">Владелец карты: Дмитрий</p>
-                  </div>
-                  <div class="mc-bot">
-                    <span class="tabular" id="f-code">KDX-2026-7314</span>
-                    <span>Санкт-Петербург · Рубинштейна, 18</span>
-                  </div>
-                </article>
+                </div>
 
-                <article class="card-face card-face-back" aria-label="Оборотная сторона карты">
-                  <svg class="metal-frame-svg" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="#CC9D4E" aria-hidden="true">
-                    <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.4"/>
-                  </svg>
+                <div class="card-face card-face-back">
                   <div class="mc-top">
-                    <div class="mc-logo" style="color:var(--brass-200);">КОДЕКС.</div>
-                    <div class="mc-edition" style="color:var(--muted);">ЛИЧНОЕ ПОЗДРАВЛЕНИЕ</div>
+                    <span class="mc-logo">КОДЕКС.</span>
+                    <span class="mc-ed">ПЕРСОНАЛЬНОЕ ПОЗДРАВЛЕНИЕ</span>
                   </div>
-                  <div class="back-body">
-                    <div>
-                      <p class="back-wish" id="b-wish">С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.</p>
-                      <p class="back-from" id="b-from">От Екатерины</p>
-                    </div>
-                    <div class="qr-box" aria-hidden="true">
-                      <svg viewBox="0 0 36 36" width="100%" height="100%" fill="currentColor">
-                        <path d="M2 2h10v10H2zM4 4v6h6V4zM6 6h2v2H6zM24 2h10v10H24zM26 4v6h6V4zM28 6h2v2h-2zM2 24h10v10H2zM4 26v6h6v-6zM6 28h2v2H6zM15 3h3v3h-3zM19 7h3v3h-3zM15 11h3v4h-3zM21 14h4v3h-4zM14 18h5v3h-5zM26 16h3v5h-3zM31 15h3v4h-3zM16 23h4v4h-4zM22 22h5v3h-5zM29 24h5v3h-5zM15 30h6v4h-6zM24 28h4v6h-4zM30 30h4v4h-4z"/>
-                      </svg>
-                    </div>
+                  <div>
+                    <p class="back-wish" id="b-wish">С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.</p>
+                    <div class="back-from" id="b-from">От Екатерины</div>
                   </div>
-                  <div class="mc-bot" style="padding-right:0;">
+                  <div class="mc-bot" style="align-items:flex-end;">
                     <span>Запись по QR или +7 (812) 604-77-15</span>
-                    <span>Действует 12 месяцев</span>
+                    <svg class="back-qr" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+                      <path d="M2 2h10v10H2zM4 4v6h6V4zM6 6h2v2H6zM24 2h10v10H24zM26 4v6h6V4zM28 6h2v2h-2zM2 24h10v10H2zM4 26v6h6v-6zM6 28h2v2H6zM15 3h3v3h-3zM19 7h3v3h-3zM15 11h3v4h-3zM21 14h4v3h-4zM14 18h5v3h-5zM26 16h3v5h-3zM31 15h3v4h-3zM16 23h4v4h-4zM22 22h5v3h-5zM29 24h5v3h-5zM15 30h6v4h-6zM24 28h4v6h-4zM30 30h4v4h-4z"/>
+                    </svg>
                   </div>
-                </article>
+                </div>
               </div>
             </div>
 
-            <div class="flip-controls">
+            <div class="preview-actions">
               <button type="button" id="flip-btn" class="btn btn-outline btn-sm">Перевернуть карту (оборот)</button>
-              <button type="button" id="barber-png-btn" class="btn btn-outline btn-sm">Скачать карту (PNG)</button>
+              <button type="button" id="barber-png-btn" class="btn btn-outline btn-sm">Скачать образец PNG</button>
             </div>
           </div>
 
-          <form id="barber-form" class="club-form" method="post" action="#studio" novalidate aria-labelledby="studio-h">
-            <fieldset class="cf-set">
-              <legend>Подарок и металл карты</legend>
-              <div class="f-stack">
-                <div class="set-radio-grid">
-                  <div class="sr-item">
-                    <input class="visually-hidden" type="radio" name="b_set" id="bs-0" value="0" checked>
-                    <label class="sr-lbl" for="bs-0"><strong>Стрижка + борода</strong><span class="tabular">4 900 ₽ · Латунь</span></label>
-                  </div>
-                  <div class="sr-item">
-                    <input class="visually-hidden" type="radio" name="b_set" id="bs-1" value="1">
-                    <label class="sr-lbl" for="bs-1"><strong>Королевское бритьё</strong><span class="tabular">4 200 ₽ · Титан</span></label>
-                  </div>
-                  <div class="sr-item">
-                    <input class="visually-hidden" type="radio" name="b_set" id="bs-2" value="2">
-                    <label class="sr-lbl" for="bs-2"><strong>Сет + косметика</strong><span class="tabular">8 900 ₽ · Тёмный орех</span></label>
-                  </div>
-                  <div class="sr-item">
-                    <input class="visually-hidden" type="radio" name="b_set" id="bs-3" value="3">
-                    <label class="sr-lbl" for="bs-3"><strong>VIP · 3 визита</strong><span class="tabular">13 500 ₽ · VIP-слиток</span></label>
-                  </div>
-                  <div class="sr-item sr-item-wide">
-                    <input class="visually-hidden" type="radio" name="b_set" id="bs-4" value="4">
-                    <label class="sr-lbl" for="bs-4"><strong>Свободный номинал (на любые услуги и парфюм)</strong><span>Указать свою сумму от 3 000 до 50 000 ₽</span></label>
-                  </div>
-                </div>
-                <div class="field" id="b-custom-wrap" hidden>
-                  <label for="b-custom-sum">Сумма сертификата (₽)</label>
-                  <input type="text" id="b-custom-sum" name="custom_sum" inputmode="numeric" value="10000" pattern="[0-9\s]{4,6}">
-                  <div class="error-msg">Укажите сумму цифрами от 3 000 до 50 000 ₽.</div>
-                </div>
+          <form class="studio-form" id="barber-form" novalidate>
+            <div>
+              <h3 class="form-heading">1. Программа или номинал</h3>
+              <div class="radio-grid">
+                <div class="radio-card"><input type="radio" name="b_set" id="bs-0" value="0" checked><label for="bs-0"><strong>Стрижка + борода</strong><span class="tabular">4 900 ₽ · Латунь</span></label></div>
+                <div class="radio-card"><input type="radio" name="b_set" id="bs-1" value="1"><label for="bs-1"><strong>Королевское бритьё</strong><span class="tabular">4 200 ₽ · Титан</span></label></div>
+                <div class="radio-card"><input type="radio" name="b_set" id="bs-2" value="2"><label for="bs-2"><strong>Сет + косметика</strong><span class="tabular">8 900 ₽ · Тёмный орех</span></label></div>
+                <div class="radio-card"><input type="radio" name="b_set" id="bs-3" value="3"><label for="bs-3"><strong>VIP · 3 визита</strong><span class="tabular">13 500 ₽ · VIP-слиток</span></label></div>
+                <div class="radio-card" style="grid-column:1/-1;"><input type="radio" name="b_set" id="bs-4" value="4"><label for="bs-4"><strong>Свободный номинал</strong><span>Любая сумма от 3 000 до 50 000 ₽</span></label></div>
               </div>
-            </fieldset>
 
-            <fieldset class="cf-set">
-              <legend>Гравировка и поздравление</legend>
-              <div class="f-stack">
-                <div class="f-row2">
-                  <div class="field">
-                    <label for="b-rec">Имя получателя</label>
-                    <input type="text" id="b-rec" name="rec" placeholder="Дмитрий" maxlength="36" required enterkeyhint="next">
-                    <div class="error-msg">Укажите имя получателя для карты.</div>
-                  </div>
-                  <div class="field">
-                    <label for="b-snd">От кого</label>
-                    <input type="text" id="b-snd" name="snd" placeholder="От Екатерины" maxlength="36" enterkeyhint="next">
-                  </div>
+              <div class="field" id="b-custom-wrap" style="margin-top:0.85rem;" hidden>
+                <label for="b-custom-sum">Сумма сертификата (₽)</label>
+                <input type="number" id="b-custom-sum" min="3000" max="50000" step="500" value="10000">
+              </div>
+            </div>
+
+            <div>
+              <h3 class="form-heading">2. Подпись на карте</h3>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="b-rec">Имя владельца карты</label>
+                  <input type="text" id="b-rec" placeholder="Дмитрий" maxlength="38">
                 </div>
                 <div class="field">
-                  <label for="b-wish-in">Текст на обороте карты</label>
-                  <textarea id="b-wish-in" name="wish" maxlength="130" placeholder="С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя."></textarea>
-                  <div class="wish-chips">
-                    <button type="button" class="wish-chip" data-bw="С Новым годом! Сильного года, крутых проектов и времени на перезагрузку.">Сильный год</button>
-                    <button type="button" class="wish-chip" data-bw="Отличный повод зайти в КОДЕКС за безупречной стрижкой и стаканом виски.">Повод зайти</button>
-                    <button type="button" class="wish-chip" data-bw="С праздником! Пусть 2027-й будет на твоих условиях.">На твоих условиях</button>
-                  </div>
+                  <label for="b-snd">От кого</label>
+                  <input type="text" id="b-snd" placeholder="От Екатерины" maxlength="38">
                 </div>
               </div>
-            </fieldset>
-
-            <fieldset class="cf-set">
-              <legend>Куда прислать PDF</legend>
-              <div class="f-stack">
-                <div class="seg-grid">
-                  <div class="seg-opt">
-                    <input class="visually-hidden" type="radio" name="b_del" id="bd-me" value="me" checked>
-                    <label class="seg-lbl" for="bd-me">Прислать мне сразу</label>
-                  </div>
-                  <div class="seg-opt">
-                    <input class="visually-hidden" type="radio" name="b_del" id="bd-him" value="him">
-                    <label class="seg-lbl" for="bd-him">Сюрприз 31.12 в 23:55</label>
-                  </div>
-                </div>
-                <div id="b-sched-row" class="f-row2" hidden>
-                  <div class="field">
-                    <label for="b-rec-email">Email получателя</label>
-                    <input type="email" id="b-rec-email" name="rec_email" autocorrect="off" autocapitalize="none" spellcheck="false">
-                    <div class="error-msg">Укажите email получателя.</div>
-                  </div>
-                  <div class="field">
-                    <label for="b-send-at">Дата и время (МСК)</label>
-                    <input type="datetime-local" id="b-send-at" name="send_at" value="2026-12-31T23:55">
-                  </div>
-                </div>
-                <div class="f-row2">
-                  <div class="field">
-                    <label for="b-email">Email для сертификата и чека</label>
-                    <input type="email" id="b-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next">
-                    <div class="error-msg">Введите корректный email.</div>
-                  </div>
-                  <div class="field">
-                    <label for="b-phone">Телефон / WhatsApp</label>
-                    <input type="tel" id="b-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+7 999 000-00-00" pattern="[\+\d\s\-\(\)]{10,20}" enterkeyhint="done">
-                    <div class="error-msg">Введите номер телефона.</div>
-                  </div>
+              <div class="field" style="margin-top:0.75rem;">
+                <label for="b-wish-in">Поздравление на обороте</label>
+                <textarea id="b-wish-in" maxlength="160" placeholder="С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя."></textarea>
+                <div class="wish-chips">
+                  <button type="button" class="wish-chip" data-bw="С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.">Сильный год</button>
+                  <button type="button" class="wish-chip" data-bw="Отличный повод зайти в КОДЕКС. за безупречной стрижкой и отдыхом.">Повод зайти в клуб</button>
+                  <button type="button" class="wish-chip" data-bw="Спасибо за всё, что ты делаешь. Отдохни и перезагрузись.">С благодарностью</button>
                 </div>
               </div>
-            </fieldset>
-
-            <label class="order-bump" for="b-bump">
-              <input type="checkbox" id="b-bump" name="bump">
-              <span class="ob-text">
-                <strong>+ Доставка чёрного конверта с золотой печатью сегодня (+900 ₽)</strong>
-                <span>Курьер доставит напечатанную карту на чёрном хлопке по СПб за 3 часа (плюс PDF сразу на почту).</span>
-              </span>
-            </label>
-
-            <button type="submit" id="b-submit" class="btn btn-brass tabular" style="width:100%;min-height:56px;font-size:1rem;">Оплатить и получить карту · 4 900 ₽</button>
-            <div class="pay-trust">
-              <div class="pay-badges">
-                <span class="pay-badge">СБП · QR</span>
-                <span class="pay-badge">Мир / Visa / MC</span>
-                <span class="pay-badge">Т-Pay · SberPay</span>
-              </div>
-              <span class="pay-note">Фискальный чек 54-ФЗ и именной PDF с QR-кодом приходят через 1–2 минуты</span>
             </div>
-            <div id="b-confirm" class="confirm-panel" role="status" aria-live="polite" hidden></div>
+
+            <div>
+              <h3 class="form-heading">3. Доставка и оплата</h3>
+              <div class="seg-toggle">
+                <div><input type="radio" name="b_del" id="bd-me" value="me" checked><label for="bd-me">Прислать мне сразу</label></div>
+                <div><input type="radio" name="b_del" id="bd-him" value="him"><label for="bd-him">Сюрприз к дате 31.12</label></div>
+              </div>
+
+              <div class="fields-row" id="b-sched-row" style="margin-top:0.75rem;" hidden>
+                <div class="field">
+                  <label for="b-rec-email">Email получателя</label>
+                  <input type="email" id="b-rec-email" placeholder="dmitry@example.com">
+                </div>
+                <div class="field">
+                  <label for="b-send-at">Дата и время</label>
+                  <input type="datetime-local" id="b-send-at" value="2026-12-31T23:55">
+                </div>
+              </div>
+
+              <div class="fields-row" style="margin-top:0.75rem;">
+                <div class="field">
+                  <label for="b-email">Ваш email для PDF и чека</label>
+                  <input type="email" id="b-email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="b-phone">Телефон или WhatsApp</label>
+                  <input type="tel" id="b-phone" required placeholder="+7 (999) 000-00-00" autocomplete="tel" minlength="10">
+                </div>
+              </div>
+
+              <label class="order-bump" style="margin-top:0.85rem;">
+                <input type="checkbox" id="b-bump">
+                <span class="ob-text">
+                  <strong class="tabular">+ Чёрный хлопковый конверт с латунной печатью и курьер (+900 ₽)</strong>
+                  <span>Курьер доставит напечатанную карту на чёрном хлопке по Санкт-Петербургу за 3 часа, плюс PDF сразу на почту.</span>
+                </span>
+              </label>
+
+              <button type="submit" id="b-submit" class="btn btn-brass tabular" style="width:100%;min-height:52px;margin-top:1rem;">Оплатить и получить карту · 4 900 ₽</button>
+            </div>
           </form>
         </div>
       </div>
     </section>
 
-    <section class="faq-band">
-      <div class="container faq-grid">
-        <div>
-          <h2 class="sec-h2">Коротко по делу</h2>
-          <p style="color:var(--muted);margin-top:0.75rem;">Всё, что важно знать перед оплатой в канун Нового года.</p>
-        </div>
-        <div class="faq-items">
-          <details open>
-            <summary>Сколько времени идёт электронный сертификат? <span>+</span></summary>
-            <p>1–2 минуты в любое время суток. Оплата и выдача PDF автоматизированы и работают 31 декабря без перерыва.</p>
-          </details>
-          <details>
-            <summary>Можно ли оплатить сертификатом косметику или поменять услугу? <span>+</span></summary>
-            <p>Да, всю сумму можно распределить на любые стрижки, бритьё, уход за лицом или мужскую косметику в клубе.</p>
-          </details>
-          <details>
-            <summary>Нужно ли распечатывать файл? <span>+</span></summary>
-            <p>Не обязательно — достаточно показать PDF с телефона или продиктовать код при записи. Бумажный вариант в чёрном конверте выдадим бесплатно в клубе.</p>
-          </details>
-        </div>
-      </div>
-
-      <div class="container club-trust-wrap">
+    <!-- SECTION 4: METRICS, QUOTES & FAQ (CONCRETE LIGHT) -->
+    <section id="faq" class="section section-light">
+      <div class="container">
         <div class="club-metrics">
           <span><strong>5.0 на Яндекс Картах</strong> · 612 отзывов</span>
-          <span>ул. Рубинштейна, 18 · 4 мин от м. Владимирская</span>
-          <span>Выдача PDF 24/7 + чек по 54-ФЗ</span>
+          <span>Санкт-Петербург, ул. Рубинштейна, 18</span>
+          <span>Мгновенная выдача PDF A5 · чек 54-ФЗ</span>
         </div>
-        <div class="club-reviews">
-          <article class="club-rev">
-            <p>«Брала мужу VIP на 3 визита вечером 30-го. Прислали карту в PDF за минуту, а потом ещё заехала за чёрным конвертом — смотрится как банковский металл».</p>
-            <div class="club-rev-meta"><span>Екатерина С. · VIP · 3 визита</span><span>Яндекс Карты</span></div>
-          </article>
-          <article class="club-rev">
-            <p>«Подарили сет с косметикой — мастер подобрал глину под мои волосы и идеально оформил бороду. Лучше любых дежурных носков и ремней».</p>
-            <div class="club-rev-meta"><span>Дмитрий Р. · Гость клуба</span><span>2ГИС</span></div>
-          </article>
-          <article class="club-rev">
-            <p>«Брал 4 сертификата коллегам на свободный номинал, каждому подписал свой оборот карты. Удобно, что на лицевой стороне нет суммы».</p>
-            <div class="club-rev-meta"><span>Игорь Л. · Корпоративный заказ</span><span>Яндекс Карты</span></div>
-          </article>
+
+        <div class="faq-split">
+          <div>
+            <h2 class="sec-title" style="margin-bottom:1.35rem;">Отзывы гостей</h2>
+            <div class="quote-stack">
+              <div class="quote-row">
+                <p>«Жена подарила латунную карту на стрижку и бороду — прислала PNG прямо утром, в клубе приняли по QR без единого вопроса».</p>
+                <small>Дмитрий Р. · Яндекс Карты</small>
+              </div>
+              <div class="quote-row">
+                <p>«Заказывала курьером в чёрном конверте с печатью для руководителя. Выглядит строже и солиднее любых подарочных наборов».</p>
+                <small>Екатерина Л. · 2ГИС</small>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="sec-title" style="margin-bottom:1.35rem;">Частые вопросы</h2>
+            <div class="faq-list">
+              <details class="faq-item" name="barber-faq" open>
+                <summary><span>Как получатель записывается по карте?</span><span>+</span></summary>
+                <p>По телефону клуба, через онлайн-запись или просто назвав персональный код с карты. Цена на сертификате не отображается.</p>
+              </details>
+              <details class="faq-item" name="barber-faq">
+                <summary><span>Можно ли потратить карту на мужскую косметику?</span><span>+</span></summary>
+                <p>Да, номинал действует на все услуги мастеров и линейку мужской косметики клуба в течение 12 месяцев.</p>
+              </details>
+              <details class="faq-item" name="barber-faq">
+                <summary><span>Как быстро приходит PDF после оплаты по СБП?</span><span>+</span></summary>
+                <p>Автоматически за 1–2 минуты в любое время суток. Можно сразу переслать в мессенджер или распечатать на A5.</p>
+              </details>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <dialog id="pay-dialog" class="pay-dialog" closedby="any" aria-labelledby="pay-dlg-title">
+  <dialog class="pay-dialog" id="pay-dialog" closedby="any" aria-labelledby="pay-dlg-title">
     <div class="dlg-inner">
       <div class="dlg-head">
-        <h1 id="pay-dlg-title" class="dlg-title">Оплата клубной карты</h1>
-        <button type="button" class="dlg-close" id="dlg-close-btn" aria-label="Закрыть окно">&times;</button>
+        <h2 id="pay-dlg-title" class="dlg-title">Оплата клубной карты</h2>
+        <button type="button" class="dlg-close" id="dlg-close-btn" aria-label="Закрыть">&times;</button>
       </div>
       <div id="dlg-step-pay" style="display:flex;flex-direction:column;gap:0.95rem;">
         <div class="dlg-summary" id="dlg-summary"></div>
@@ -931,17 +1213,17 @@
           </div>
           <div class="dlg-qr-text">
             <strong>Отсканируйте камерой банка (СБП)</strong>
-            Демо-режим оплаты: нажмите кнопку ниже, чтобы увидеть выдачу готовой именной карты.
+            Демо-режим оплаты: подтвердите ниже, чтобы скачать готовую карту PNG и PDF A5.
           </div>
         </div>
-        <button type="button" id="dlg-confirm-pay" class="btn btn-brass tabular" style="width:100%;min-height:52px;" autofocus>Подтвердить оплату</button>
+        <button type="button" id="dlg-confirm-pay" class="btn btn-brass tabular" style="width:100%;min-height:50px;" autofocus>Подтвердить оплату</button>
       </div>
       <div id="dlg-step-done" style="display:flex;flex-direction:column;gap:0.9rem;" hidden>
-        <p id="dlg-done-text" style="margin:0;font-size:0.88rem;color:#D7D1C6;line-height:1.5;"></p>
-        <img id="dlg-cert-img" class="dlg-preview-img" alt="Готовая карта КОДЕКС">
+        <p id="dlg-done-text" style="margin:0;font-size:0.88rem;color:var(--ivory-muted);line-height:1.5;"></p>
+        <img id="dlg-cert-img" class="dlg-preview-img" alt="Готовая клубная карта">
         <div class="dlg-actions">
-          <button type="button" id="dlg-dl-png" class="btn btn-brass btn-sm">Скачать PNG (мессенджер)</button>
-          <button type="button" id="dlg-print-pdf" class="btn btn-outline btn-sm">Распечатать / PDF (A5)</button>
+          <button type="button" id="dlg-dl-png" class="btn btn-brass btn-sm">Скачать PNG</button>
+          <button type="button" id="dlg-print-pdf" class="btn btn-outline btn-sm">Печать / PDF (A5)</button>
         </div>
       </div>
     </div>
@@ -956,7 +1238,7 @@
   </div>
 
   <div class="print-sheet" aria-hidden="true">
-    <img id="print-cert-img" alt="Печатная версия карты КОДЕКС">
+    <img id="print-cert-img" alt="Печатная версия карты">
     <p>КОДЕКС. · Санкт-Петербург, ул. Рубинштейна, 18 · +7 (812) 604-77-15 · Действует 12 месяцев</p>
   </div>
 
@@ -982,10 +1264,10 @@
       snd: 'От Екатерины',
       wish: 'С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.',
       services: [
-        { title: 'Стрижка + оформление бороды', shortTitle: 'Стрижка + борода', shortSub: 'Латунь · 90 мин', sub: '90 мин · старший мастер · напиток в баре', price: 4900, finish: 'brass', ed: 'BRASS EDITION · 2026', metal: 'Латунь' },
-        { title: 'Королевское бритьё + уход лица', shortTitle: 'Королевское бритьё', shortSub: 'Чёрный титан · 75 мин', sub: '75 мин · опасная бритва · эвкалипт', price: 4200, finish: 'titanium', ed: 'BLACK TITANIUM · 2026', metal: 'Титан' },
+        { title: 'Стрижка + оформление бороды', shortTitle: 'Стрижка + борода', shortSub: 'Латунь · 90 мин · бар', sub: '90 мин · старший мастер · напиток в баре', price: 4900, finish: 'brass', ed: 'BRASS EDITION · 2026', metal: 'Латунь' },
+        { title: 'Королевское бритьё + уход лица', shortTitle: 'Королевское бритьё', shortSub: 'Чёрный титан · 75 мин · уход', sub: '75 мин · опасная бритва · эвкалипт', price: 4200, finish: 'titanium', ed: 'BLACK TITANIUM · 2026', metal: 'Титан' },
         { title: 'Полный сет + мужская косметика', shortTitle: 'Сет + косметика', shortSub: 'Тёмный орех · набор с собой', sub: '105 мин + подарочный набор глины и масла', price: 8900, finish: 'walnut', ed: 'DARK WALNUT · 2026', metal: 'Тёмный орех' },
-        { title: 'Клубный абонемент · 3 визита', shortTitle: 'VIP · 3 визита', shortSub: 'Клубный слиток · 12 мес', sub: 'На 12 месяцев к любому мастеру клуба', price: 13500, finish: 'vip', ed: 'VIP CLUB RESERVE', metal: 'VIP-слиток' },
+        { title: 'Клубный абонемент · 3 визита', shortTitle: 'VIP · 3 визита', shortSub: 'Клубный слиток · 12 месяцев', sub: 'На 12 месяцев к любому мастеру клуба', price: 13500, finish: 'vip', ed: 'VIP CLUB RESERVE', metal: 'VIP-слиток' },
         { title: 'Свободный номинал', sub: 'На любые услуги клуба и мужскую косметику', price: 10000, isNominal: true, finish: 'brass', ed: 'CUSTOM RESERVE · 2026' }
       ]
     };
@@ -1012,7 +1294,6 @@
       return { ...base, total: base.price + (state.bump ? BUMP_PRICE : 0) };
     }
 
-    // 3D metallic tilt on Hero Card (disabled on touch and reduced motion)
     (function initHeroTilt() {
       const card = document.getElementById('hero-metal-card');
       const isCoarse = window.matchMedia('(pointer: coarse)').matches;
@@ -1021,7 +1302,7 @@
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width;
         const py = (e.clientY - r.top) / r.height;
-        card.style.transform = `rotateX(${((0.5 - py) * 12).toFixed(1)}deg) rotateY(${((px - 0.5) * 15).toFixed(1)}deg)`;
+        card.style.transform = `rotateX(${((0.5 - py) * 11).toFixed(1)}deg) rotateY(${((px - 0.5) * 14).toFixed(1)}deg)`;
         card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
         card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
       });
@@ -1035,7 +1316,7 @@
       state.snd = cfg.snd || DEFAULT_CFG.snd;
       state.wish = cfg.wish || DEFAULT_CFG.wish;
 
-      document.title = `${cfg.brand} — Мужские подарочные карты · Новогоднее издание`;
+      document.title = `${cfg.brand} — Мужские подарочные карты`;
       const logo = document.querySelector('.topbar .logo');
       if (logo) logo.textContent = cfg.brand;
       const topPhone = document.querySelector('.top-phone');
@@ -1047,13 +1328,12 @@
 
       const heroLead = document.querySelector('.poster-lead');
       if (heroLead && cfg.isPersonalized) {
-        heroLead.textContent = `Именная клубная карта «${cfg.brand}» на стрижку, бритьё, уход или мужскую косметику. Не нужно гадать с размером или ехать по декабрьским пробкам — PDF приходит на почту сразу после оплаты.`;
+        heroLead.textContent = `Именная клубная карта «${cfg.brand}» на стрижку, бритьё, уход или косметику. Оплата по СБП и готовый PDF A5 на почте через 2 минуты.`;
       }
 
       document.querySelectorAll('.mc-logo').forEach((el) => { el.textContent = cfg.brand; });
       document.querySelectorAll('.club-crest').forEach((el) => { el.textContent = cfg.mono; });
 
-      // Update card bottom address lines & back phone line
       const locLine = `${cfg.city} · ${cfg.addr}`;
       const heroLoc = document.querySelector('#hero-metal-card .mc-bot span:last-child');
       if (heroLoc) heroLoc.textContent = locLine;
@@ -1062,13 +1342,11 @@
       const backPhone = document.querySelector('.card-face-back .mc-bot span:first-child');
       if (backPhone) backPhone.textContent = `Запись по QR или ${cfg.phone}`;
 
-      // Update wish chip mentioning brand
       const chipBrand = document.querySelector('[data-bw*="КОДЕКС"]');
       if (chipBrand && cfg.isPersonalized) {
         chipBrand.dataset.bw = `Отличный повод зайти в ${cfg.brand} за безупречной стрижкой и отдыхом.`;
       }
 
-      // Update Hero switcher buttons & workshop radio cards
       document.querySelectorAll('[data-set]').forEach((btn) => {
         const i = Number(btn.dataset.set);
         const item = SETS[i];
@@ -1081,6 +1359,17 @@
         if (pr) pr.textContent = rub(item.price);
       });
 
+      document.querySelectorAll('.sets-tr').forEach((row, i) => {
+        const item = SETS[i];
+        if (!item) return;
+        const stEl = row.querySelector('strong');
+        const sm = row.querySelector('small');
+        const pr = row.querySelector('.sets-tr-price');
+        if (stEl) stEl.textContent = item.title;
+        if (sm && cfg.isPersonalized) sm.textContent = item.sub;
+        if (pr) pr.textContent = item.isNominal ? 'от 3 000 ₽' : rub(item.price);
+      });
+
       for (let i = 0; i < 4; i++) {
         const lbl = document.querySelector(`label[for="bs-${i}"]`);
         const item = SETS[i];
@@ -1091,12 +1380,8 @@
         if (span) span.textContent = `${rub(item.price)} · ${item.metal || ''}`;
       }
 
-      // Update first signal chip
-      const firstChip = document.querySelector('.nf-signal-chip span:first-child');
-      if (firstChip && SETS[3]) {
-        firstChip.textContent = `+${rub(SETS[3].price)} · VIP-слиток оформлен`;
-      }
-
+      const bumpLabel = document.querySelector('.order-bump');
+      if (bumpLabel && cfg.hideBump) { bumpLabel.hidden = true; state.bump = false; }
       const bumpSpan = document.querySelector('.order-bump .ob-text span');
       if (bumpSpan && cfg.city !== DEFAULT_CFG.city) {
         bumpSpan.textContent = `Курьер доставит напечатанную карту на чёрном хлопке (${cfg.city}) за 3 часа, плюс PDF сразу на почту.`;
@@ -1109,9 +1394,7 @@
         stEl.textContent = `${cfg.rating} на Яндекс Картах`;
         metrics[0].append(stEl, ` · ${cfg.reviews} отзывов`);
       }
-      if (metrics[1] && cfg.isPersonalized) {
-        metrics[1].textContent = `${cfg.city}, ${cfg.addr}`;
-      }
+      if (metrics[1] && cfg.isPersonalized) metrics[1].textContent = `${cfg.city}, ${cfg.addr}`;
 
       const printP = document.querySelector('.print-sheet p');
       if (printP) printP.textContent = `${cfg.brand} · ${cfg.city}, ${cfg.addr} · ${cfg.phone} · Действует 12 месяцев`;
@@ -1161,12 +1444,13 @@
       });
     }
 
-    function pickSet(idx) {
+    function pickSet(idx, scrollToStudio = false) {
       state.idx = idx;
       const hc = document.getElementById('hero-metal-card');
       hc.classList.add('switching');
-      setTimeout(() => hc.classList.remove('switching'), 170);
+      setTimeout(() => hc.classList.remove('switching'), 160);
       render();
+      if (scrollToStudio) document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
     }
 
     function toggleFlip(force) {
@@ -1176,40 +1460,30 @@
     }
 
     document.getElementById('flip-scene').addEventListener('click', () => toggleFlip());
+    document.getElementById('flip-scene').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); } });
     document.getElementById('flip-btn').addEventListener('click', () => toggleFlip());
-    document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => pickSet(Number(b.dataset.set))));
-    document.querySelectorAll('input[name="b_set"]').forEach((r) => r.addEventListener('change', () => pickSet(Number(r.value))));
+    document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => pickSet(Number(b.dataset.set), false)));
+    document.querySelectorAll('[data-jump-set]').forEach((b) => b.addEventListener('click', () => pickSet(Number(b.dataset.jumpSet), true)));
+    document.querySelectorAll('input[name="b_set"]').forEach((r) => r.addEventListener('change', () => pickSet(Number(r.value), false)));
 
-    document.getElementById('b-rec').addEventListener('input', (e) => {
-      state.rec = e.target.value.trim() || 'Дмитрий';
-      if (state.flipped) toggleFlip(false);
-      render();
-    });
+    document.getElementById('b-rec').addEventListener('input', (e) => { state.rec = e.target.value.trim() || BRAND_CFG.rec; if (state.flipped) toggleFlip(false); render(); });
     document.getElementById('b-snd').addEventListener('input', (e) => { state.snd = e.target.value.trim(); render(); });
     document.getElementById('b-wish-in').addEventListener('focus', () => toggleFlip(true));
-    document.getElementById('b-wish-in').addEventListener('input', (e) => {
-      state.wish = e.target.value.trim() || 'С Новым годом! Пусть впереди будет сильный год, свежие идеи и время для себя.';
-      render();
-    });
-    document.querySelectorAll('[data-bw]').forEach((b) => {
-      b.addEventListener('click', () => {
-        document.getElementById('b-wish-in').value = b.dataset.bw;
-        state.wish = b.dataset.bw; toggleFlip(true); render();
-      });
-    });
+    document.getElementById('b-wish-in').addEventListener('input', (e) => { state.wish = e.target.value.trim() || BRAND_CFG.wish; render(); });
+    document.querySelectorAll('[data-bw]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('b-wish-in').value = b.dataset.bw; state.wish = b.dataset.bw; toggleFlip(true); render();
+    }));
     document.getElementById('b-custom-sum').addEventListener('input', (e) => {
       const n = Number(e.target.value.replace(/\D/g, ''));
       if (n >= 3000 && n <= 50000) { state.customSum = n; e.target.setCustomValidity(''); }
       else { e.target.setCustomValidity('Сумма от 3 000 до 50 000 ₽'); }
       render();
     });
-    document.querySelectorAll('input[name="b_del"]').forEach((r) => {
-      r.addEventListener('change', () => {
-        const toHim = r.value === 'him';
-        document.getElementById('b-sched-row').hidden = !toHim;
-        document.getElementById('b-rec-email').required = toHim;
-      });
-    });
+    document.querySelectorAll('input[name="b_del"]').forEach((r) => r.addEventListener('change', () => {
+      const toHim = r.value === 'him';
+      document.getElementById('b-sched-row').hidden = !toHim;
+      document.getElementById('b-rec-email').required = toHim;
+    }));
     document.getElementById('b-bump').addEventListener('change', (e) => { state.bump = e.target.checked; render(); });
 
     function drawMiniQr(ctx, x, y, size, fg, bg) {
@@ -1231,32 +1505,28 @@
       const c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
       const ctx = c.getContext('2d'); const o = currentSet();
       const pal = {
-        brass: { bg1: '#EED296', bg2: '#9B6E28', fg: '#13110D', acc: '#4A310B', crBg: '#121419', crFg: '#F0D49B' },
-        titanium: { bg1: '#252831', bg2: '#090A0D', fg: '#F5F0E7', acc: '#E3BC74', crBg: '#D4A552', crFg: '#141008' },
-        walnut: { bg1: '#352418', bg2: '#110A06', fg: '#F6EFE4', acc: '#E3BC74', crBg: '#D4A552', crFg: '#141008' },
-        vip: { bg1: '#171410', bg2: '#09090B', fg: '#FBF4E5', acc: '#E8C57B', crBg: '#D4A552', crFg: '#141008' }
+        brass: { bg1: '#EDD194', bg2: '#976A24', fg: '#13110D', acc: '#4A310B', crBg: '#121317', crFg: '#E8C57B' },
+        titanium: { bg1: '#282B34', bg2: '#0B0C10', fg: '#F5F1E8', acc: '#E8C57B', crBg: '#C99A49', crFg: '#111113' },
+        walnut: { bg1: '#392619', bg2: '#120B07', fg: '#F5EFE4', acc: '#E8C57B', crBg: '#C99A49', crFg: '#111113' },
+        vip: { bg1: '#1E1912', bg2: '#0E0D0C', fg: '#FBF4E5', acc: '#E8C57B', crBg: '#C99A49', crFg: '#111113' }
       }[o.finish];
       const g = ctx.createLinearGradient(0, 0, 1600, 1000); g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
       ctx.fillStyle = g; ctx.fillRect(0, 0, 1600, 1000);
       ctx.strokeStyle = pal.acc; ctx.globalAlpha = 0.5; ctx.lineWidth = 2.5; ctx.strokeRect(48, 48, 1504, 904);
       ctx.globalAlpha = 0.25; ctx.lineWidth = 1; ctx.strokeRect(66, 66, 1468, 868);
-      ctx.globalAlpha = 0.72; ctx.lineWidth = 3;
-      [[80,126,80,80,126,80],[1474,80,1520,80,1520,126],[80,874,80,920,126,920],[1474,920,1520,920,1520,874]].forEach(([x1,y1,x2,y2,x3,y3]) => {
-        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
-      });
-      ctx.globalAlpha = 1; ctx.fillStyle = pal.fg; ctx.font = '600 44px "Unbounded", sans-serif'; ctx.fillText(BRAND_CFG.brand, 116, 160, 960);
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.fg; ctx.font = '700 46px "Geologica", sans-serif'; ctx.fillText(BRAND_CFG.brand, 116, 160, 960);
       ctx.textAlign = 'right'; ctx.font = '600 24px "Golos Text", sans-serif'; ctx.fillText(o.ed, 1484, 156);
-      ctx.textAlign = 'left'; ctx.font = '500 66px "Unbounded", sans-serif'; ctx.fillText(o.title, 116, 412, 1280);
+      ctx.textAlign = 'left'; ctx.font = '700 68px "Geologica", sans-serif'; ctx.fillText(o.title, 116, 412, 1280);
       ctx.fillStyle = pal.acc; ctx.font = '500 32px "Golos Text", sans-serif'; ctx.fillText(o.sub, 116, 484, 1240);
       ctx.fillStyle = pal.fg; ctx.font = '600 38px "Golos Text", sans-serif'; ctx.fillText(`Владелец карты: ${state.rec}`, 116, 642, 1120);
       ctx.globalAlpha = 0.8; ctx.font = '400 28px "Golos Text", sans-serif'; ctx.fillText(state.wish.slice(0, 86), 116, 718, 1100);
       ctx.fillText(state.code, 116, 876);
       ctx.textAlign = 'right'; ctx.fillText(`12 месяцев · ${BRAND_CFG.addr}`, 1150, 876);
-      drawMiniQr(ctx, 1190, 748, 132, '#0A0B0D', '#F5F0E7');
+      drawMiniQr(ctx, 1190, 748, 132, '#0A0B0D', '#F5F1E8');
       ctx.globalAlpha = 1; ctx.fillStyle = pal.crBg;
       ctx.beginPath(); ctx.arc(1418, 814, 62, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = pal.crFg; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = pal.crFg; ctx.textAlign = 'center'; ctx.font = '600 38px "Unbounded", sans-serif';
+      ctx.fillStyle = pal.crFg; ctx.textAlign = 'center'; ctx.font = '700 38px "Geologica", sans-serif';
       ctx.fillText(BRAND_CFG.mono, 1420, 827);
       return c.toDataURL('image/png');
     }
@@ -1270,7 +1540,6 @@
     }
     document.getElementById('barber-png-btn').addEventListener('click', downloadCardPng);
 
-    // Native <dialog> Checkout + Safari closedby fallback
     const payDialog = document.getElementById('pay-dialog');
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
@@ -1279,7 +1548,6 @@
       payDialog.addEventListener('pointerup', (e) => { if (pressedOut && outside(e, payDialog)) payDialog.close(); });
     }
     document.getElementById('dlg-close-btn').addEventListener('click', () => payDialog.close());
-    payDialog.addEventListener('close', () => { payDialog.returnValue = ''; });
     document.querySelectorAll('[data-pm]').forEach((b) => {
       b.addEventListener('click', () => {
         document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -1297,10 +1565,10 @@
         document.getElementById('dlg-cert-img').src = url;
         document.getElementById('print-cert-img').src = url;
         document.getElementById('pay-dlg-title').textContent = `Оплачено · ${state.code}`;
-        document.getElementById('dlg-done-text').textContent = `Чек 54-ФЗ и именная карта отправлены на ${document.getElementById('b-email').value.trim()}. Скачайте PNG для мессенджера или распечатайте на формате A5.`;
+        document.getElementById('dlg-done-text').textContent = `Чек 54-ФЗ и именная карта отправлены на ${document.getElementById('b-email').value.trim()}. Скачайте PNG или распечатайте A5.`;
         document.getElementById('dlg-step-pay').hidden = true;
         document.getElementById('dlg-step-done').hidden = false;
-      }, 650);
+      }, 550);
     });
     document.getElementById('dlg-dl-png').addEventListener('click', downloadCardPng);
     document.getElementById('dlg-print-pdf').addEventListener('click', () => {
@@ -1309,7 +1577,6 @@
       setTimeout(() => window.print(), 180);
     });
 
-    // Mobile sticky CTA
     const stickyBar = document.getElementById('mobile-sticky');
     let heroOut = false, studioIn = false;
     const updSticky = () => stickyBar.classList.toggle('is-visible', heroOut && !studioIn);
@@ -1322,9 +1589,7 @@
     const touched = new WeakSet();
     const syncF = (el, force = false) => {
       if (!el?.matches?.('input, textarea')) return;
-      const inv = force
-        ? !el.validity.valid
-        : (CSS.supports('selector(:user-invalid)') ? (el.matches(':user-invalid') || (touched.has(el) && !el.validity.valid)) : (touched.has(el) && !el.validity.valid));
+      const inv = force ? !el.validity.valid : (touched.has(el) && !el.validity.valid);
       el.classList.toggle('user-invalid-fallback', inv);
       el.setAttribute('aria-invalid', inv ? 'true' : 'false');
     };
@@ -1351,7 +1616,7 @@
       };
       addRow('Клубная карта', o.title);
       addRow('Владелец', state.rec);
-      addRow('Номинал / сет', rub(o.price));
+      addRow('Сет / номинал', rub(o.price));
       if (state.bump) addRow('Курьер + чёрный конверт', rub(BUMP_PRICE));
       addRow('Итого к оплате', rub(o.total), 'dlg-sum-total');
 
@@ -1385,29 +1650,6 @@
       render();
       window.__giftReady = true;
     }
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script defer src="../shared/nimbus-engine.js"></script>
-  <script>
-    window.addEventListener('DOMContentLoaded', function () {
-      if (window.initNimbusEngine) {
-        window.initNimbusEngine({
-          seed: 202622,
-          palette: ['#F4F6F8', '#C7CDD4', '#8B949E', '#E3BC74', '#A8BCC9'],
-          baseOpacity: 0.22,
-          offsetX: 1.55,
-          states: [
-            { x: 1.55, scale: 1.0, rot: 0.08, wave: 0.055, opacity: 0.22, rings: 0.0 },
-            { x: 1.9, scale: 0.94, rot: 0.11, wave: 0.075, opacity: 0.18, rings: 0.25 },
-            { x: 1.15, scale: 1.08, rot: 0.06, wave: 0.04, opacity: 0.25, rings: 0.6 },
-            { x: 0.0, scale: 1.12, rot: 0.04, wave: 0.025, opacity: 0.2, rings: 0.9 }
-          ]
-        });
-      }
-    });
   </script>
 </body>
 </html>

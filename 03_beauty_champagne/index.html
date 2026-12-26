@@ -3,699 +3,790 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MAISON ÉCLAT — Новогодние подарочные сертификаты и боксы</title>
+  <title>MAISON ÉCLAT — Подарочные сертификаты и боксы</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Marck+Script&family=Prata&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/nimbus-fx.css">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Marck+Script&family=Prata&display=swap" rel="stylesheet">
   <style>
     :root {
-      --nf-accent-cool: #D6A5B1;
-      --nf-accent-warm: #E5C380;
-      --nf-story-bg: rgba(58, 7, 18, 0.9);
-      --nf-story-fg: #FBF5EC;
-      --nf-story-border: rgba(229, 195, 128, 0.28);
-      --nf-monitor-bg: rgba(76, 11, 25, 0.78);
-      --nf-log-bg: rgba(34, 4, 11, 0.52);
-      --nf-chip-border: rgba(108, 19, 38, 0.24);
-      --nf-chip-bg: rgba(255, 253, 249, 0.84);
-      --nf-chip-color: #6C1326;
-      --champagne: #FBF5EC;
-      --champagne-2: #F0E3D1;
-      --ruby-950: #3A0712;
-      --ruby-900: #4C0B19;
-      --ruby-800: #6C1326;
-      --ruby-700: #851A31;
+      --silk-bg: #FAF8F5;
+      --travertine: #F1ECE4;
+      --surface: #FFFFFF;
+      --line: #E2DBD0;
+      --line-strong: #C9BFB1;
+
+      --ruby-950: #290912;
+      --ruby-900: #3D0E1B;
+      --ruby-800: #6C1428;
+      --ruby-hover: #530E1E;
+      --ruby-line: rgba(244, 224, 181, 0.18);
+
       --gold-200: #F4E0B5;
-      --gold-300: #E5C380;
       --gold-400: #C89B4D;
-      --ink: #221116;
-      --ink-muted: #654C54;
-      --line: #E2D1BC;
-      --danger: #B42318;
+
+      --ink: #1F1216;
+      --ink-muted: #5F4E53;
+      --ink-light: #FAF5EE;
+      --ink-light-muted: #CBBAC0;
+      --danger: #C9303E;
+
       --font-display: "Prata", Georgia, serif;
-      --font-body: "Commissioner", system-ui, sans-serif;
+      --font-body: "Golos Text", system-ui, -apple-system, sans-serif;
       --font-script: "Marck Script", cursive;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 5rem;
-      background: var(--champagne);
+      scroll-padding-top: 68px;
+      background: var(--silk-bg);
       color: var(--ink);
       font-family: var(--font-body);
+      font-size: 16px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       accent-color: var(--ruby-800);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .maison-card, .maison-card.switching, .env-card-slot,
-      .ruby-photo-card:hover, .rpc-media img { transition: none; transform: none; }
-      .env-wrapper.is-open .env-card-slot { transform: translateY(-158px); }
+      scrollbar-color: #C7BCB0 var(--silk-bg);
     }
 
     body { margin: 0; overflow-x: clip; }
     [hidden] { display: none !important; }
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-underline-offset: 0.24em; }
-    ::selection { background: var(--ruby-800); color: var(--champagne); }
-    :focus-visible { outline: 2.5px solid var(--ruby-800); outline-offset: 3px; }
+    ::selection { background: var(--ruby-800); color: #FFFFFF; }
+    :focus-visible { outline: 2px solid var(--ruby-800); outline-offset: 3px; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .visually-hidden:where(:not(:focus-within, :active)) {
-      position: absolute !important; clip-path: inset(50%) !important;
-      overflow: hidden !important; width: 1px !important; height: 1px !important;
-      margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+
+    .container {
+      width: min(1240px, 100% - clamp(1.5rem, 4.5vw, 3.5rem));
+      margin-inline: auto;
     }
 
-    .container { width: min(100% - 2.25rem, 1260px); margin-inline: auto; }
-
-    /* Festive Holiday Top Ribbon */
-    .holiday-ribbon {
-      background: linear-gradient(90deg, #4C0B19 0%, #73162A 50%, #4C0B19 100%);
-      color: var(--champagne);
-      text-align: center; padding: 0.55rem 1rem;
-      font-size: 0.82rem; letter-spacing: 0.02em;
-    }
-    .holiday-ribbon strong { color: var(--gold-200); font-weight: 500; }
-
+    /* =====================================================================
+       Compact 60px Parisian Boutique Header
+       ===================================================================== */
     .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(251, 245, 236, 0.92);
-      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
-    .brand { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem); letter-spacing: 0.1em; text-decoration: none; color: var(--ruby-900); white-space: nowrap; }
-    .header-actions { display: flex; align-items: center; gap: 1.15rem; flex-shrink: 0; }
-    .header-actions .btn { white-space: nowrap; }
-    .header-tel { font-size: 0.92rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; white-space: nowrap; }
 
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1rem + 0.45vw, 1.38rem);
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .header-nav a { text-decoration: none; transition: color 160ms ease; }
+    .header-nav a:hover { color: var(--ruby-800); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .header-tel {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-tel:hover { color: var(--ruby-800); }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
-      min-height: 48px; padding: 0.78rem 1.65rem; border-radius: 999px;
-      border: 1px solid transparent; font-family: inherit; font-size: 0.94rem; font-weight: 500;
-      text-decoration: none; cursor: pointer;
-      transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease, box-shadow 200ms ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.1;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 150ms ease;
     }
     .btn:active { transform: translateY(1px); }
+
     .btn-ruby {
-      background: linear-gradient(135deg, #831A31 0%, #5B0F20 100%);
-      color: var(--champagne);
-      box-shadow: 0 14px 32px -12px rgba(108, 19, 38, 0.55);
+      background: var(--ruby-800);
+      color: #FFFFFF;
+      border-color: var(--ruby-800);
     }
-    .btn-ruby:hover { background: linear-gradient(135deg, #961F39 0%, #6E1427 100%); }
-    .btn-gold {
-      background: linear-gradient(135deg, #F0D8A6 0%, #C89B4D 100%);
-      color: var(--ruby-950); font-weight: 600;
-    }
-    .btn-gold:hover { background: linear-gradient(135deg, #F7E5BF 0%, #D8AC5D 100%); }
-    .btn-outline-ruby { background: transparent; color: var(--ruby-800); border-color: rgba(108, 19, 38, 0.42); }
-    .btn-outline-ruby:hover { background: rgba(108, 19, 38, 0.07); }
-    .btn-sm { min-height: 40px; padding: 0.5rem 1.15rem; font-size: 0.84rem; }
+    .btn-ruby:hover { background: var(--ruby-hover); border-color: var(--ruby-hover); }
 
-    /* Act 1: Editorial Hero without emoji/pill clutter + Live Branded Luxury Certificate */
+    .btn-outline-ruby {
+      background: transparent;
+      color: var(--ruby-800);
+      border-color: rgba(108, 20, 40, 0.35);
+    }
+    .btn-outline-ruby:hover { border-color: var(--ruby-800); background: rgba(108, 20, 40, 0.05); }
+
+    .btn-champagne {
+      background: var(--gold-200);
+      color: var(--ruby-950);
+      border-color: var(--gold-200);
+    }
+    .btn-champagne:hover { background: #FBF0D6; }
+
+    .btn-sm { min-height: 38px; padding: 0.48rem 1rem; font-size: 0.84rem; }
+
+    /* =====================================================================
+       Section 1: Editorial Hero (Bright Ivory Silk — Strict 1366x768)
+       ===================================================================== */
     .editorial-hero {
-      padding-block: clamp(2.4rem, 4.8vw, 4.4rem) clamp(3.25rem, 6vw, 5.25rem);
-      background:
-        radial-gradient(ellipse 60% 55% at 18% 20%, rgba(229, 195, 128, 0.22) 0%, transparent 62%),
-        var(--champagne);
+      padding-top: clamp(1.35rem, 2.2vw, 2rem);
+      padding-bottom: clamp(2.25rem, 4vw, 3.5rem);
+      background: var(--silk-bg);
     }
 
-    .cover-headline {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(1.75rem, 4vw, 3.75rem);
+      align-items: start;
+    }
+
+    .hero-copy { padding-top: 0.4rem; }
+
+    .hero-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2.3rem, 1.45rem + 3vw, 4.55rem);
-      font-weight: 400; line-height: 1.07; letter-spacing: -0.02em;
-      color: var(--ruby-900); max-width: 24ch; text-wrap: balance;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 3.6vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: balance;
     }
 
-    .hero-lower {
-      margin-top: clamp(2rem, 3.8vw, 3.25rem);
-      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: clamp(2rem, 4.5vw, 4.25rem); align-items: center;
+    .hero-lead {
+      margin: 1rem 0 0;
+      max-width: 48ch;
+      font-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.04rem);
+      line-height: 1.54;
+      color: var(--ink-muted);
     }
 
-    /* Branded Luxury Certificate Stage in Hero */
-    .hero-cert-stage {
-      position: relative; border-radius: 26px; padding: clamp(1.25rem, 2.8vw, 2.25rem);
-      background:
-        linear-gradient(155deg, rgba(251, 245, 236, 0.56), rgba(76, 11, 25, 0.26)),
-        url("../assets/beauty_marble.jpg") center / cover no-repeat;
-      border: 1px solid var(--line);
-      box-shadow: 0 34px 75px -28px rgba(76, 11, 25, 0.34);
-      perspective: 1200px;
+    /* 4 Budget Swatches */
+    .budget-tabs {
+      margin-top: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
     }
 
-    .maison-card {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 16px;
-      padding: clamp(1.5rem, 5cqi, 2.3rem) clamp(1.65rem, 5.5cqi, 2.55rem);
-      display: flex; flex-direction: column; justify-content: space-between;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background 400ms ease, border-color 300ms ease;
-      container-type: inline-size;
-    }
-    .maison-card.switching { transform: scale(0.975) rotateY(-6deg); }
-
-    /* 4 Branded Luxury Certificate Editions */
-    .maison-card[data-edition="gold"] {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 252, 240, 0.8) 0%, transparent 45%),
-        repeating-linear-gradient(116deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 4px),
-        linear-gradient(135deg, #F6E4BC 0%, #E0BE7B 42%, #C49449 82%, #DEC082 100%);
-      color: #2A0B13;
-      border: 1.5px solid rgba(255, 250, 234, 0.9);
-      box-shadow: 0 30px 60px -18px rgba(58, 7, 18, 0.48), inset 0 1px 1px rgba(255,255,255,0.9);
-    }
-
-    .maison-card[data-edition="pearl"] {
-      background:
-        radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
-        linear-gradient(148deg, #FFFDF9 0%, #F4E9DA 100%);
-      color: #360A15;
-      border: 1.5px solid #D5B375;
-      box-shadow: 0 28px 56px -18px rgba(58, 7, 18, 0.35), inset 0 1px 0 #FFFFFF;
-    }
-
-    .maison-card[data-edition="ruby"] {
-      background:
-        radial-gradient(circle at 84% 16%, rgba(244, 214, 152, 0.28) 0%, transparent 48%),
-        repeating-linear-gradient(125deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 5px),
-        linear-gradient(142deg, #871B32 0%, #590D1F 54%, #380612 100%);
-      color: #FBF4EA;
-      border: 1.5px solid rgba(240, 210, 150, 0.72);
-      box-shadow: 0 32px 62px -18px rgba(58, 7, 18, 0.62), inset 0 1px 0 rgba(244, 224, 181, 0.45);
-    }
-
-    .maison-card[data-edition="imperial"] {
-      background:
-        radial-gradient(circle at 80% 14%, rgba(235, 198, 128, 0.32) 0%, transparent 46%),
-        radial-gradient(circle at 18% 86%, rgba(133, 26, 49, 0.45) 0%, transparent 55%),
-        linear-gradient(145deg, #211218 0%, #10080C 62%, #1D0B12 100%);
-      color: #FBF4EA;
-      border: 1.5px solid #E5C380;
-      box-shadow: 0 34px 66px -18px rgba(20, 5, 10, 0.72), inset 0 1px 0 rgba(244, 224, 181, 0.5);
-    }
-
-    .mc-sheen {
-      position: absolute; inset: 0; pointer-events: none; z-index: 4;
-      background: radial-gradient(circle at var(--mx, 74%) var(--my, 24%), rgba(255, 252, 238, 0.5) 0%, transparent 50%);
-      mix-blend-mode: soft-light;
-    }
-
-    .mc-ornament {
-      position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px);
-      pointer-events: none; z-index: 1;
-    }
-
-    .mc-crest {
-      position: absolute; right: clamp(14px, 4.5cqi, 32px); bottom: clamp(16px, 5.8cqi, 42px);
-      width: clamp(38px, 11.5cqi, 64px); height: clamp(38px, 11.5cqi, 64px);
-      border-radius: 50%; z-index: 3; pointer-events: none;
-      display: grid; place-items: center;
-      font-family: var(--font-display); font-size: clamp(0.72rem, 2.5cqi, 1.05rem);
-      background: radial-gradient(circle at 32% 28%, #8F1E37 0%, #580D1F 68%, #360611 100%);
-      color: #F5E1B8; border: 2px solid rgba(245, 225, 184, 0.65);
-      box-shadow: 0 10px 20px rgba(34, 17, 22, 0.36);
-    }
-    .maison-card[data-edition="ruby"] .mc-crest,
-    .maison-card[data-edition="imperial"] .mc-crest {
-      background: radial-gradient(circle at 32% 28%, #F8E8C1 0%, #C89B4D 68%, #8B601E 100%);
-      color: #2A0B13; border-color: rgba(255, 248, 224, 0.7);
-    }
-
-    #env-maison-card .mc-crest { display: none; }
-    #env-maison-card .mcard-bot { padding-right: 0; }
-
-    .mcard-top, .mcard-mid, .mcard-bot { position: relative; z-index: 3; }
-    .mcard-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .mcard-logo { font-family: var(--font-display); font-size: clamp(0.84rem, 3.6cqi, 1.48rem); letter-spacing: 0.1em; }
-    .maison-card[data-edition="ruby"] .mcard-logo,
-    .maison-card[data-edition="imperial"] .mcard-logo { color: var(--gold-200); }
-    .mcard-badge {
-      padding: 0.18rem 0.55rem; border-radius: 999px;
-      font-size: clamp(0.5rem, 1.55cqi, 0.68rem); font-weight: 600; letter-spacing: 0.05em;
-      border: 1px solid currentColor; opacity: 0.8; white-space: nowrap;
-    }
-
-    .mcard-offer {
-      margin: 0.1rem 0 0; font-family: var(--font-display);
-      font-size: clamp(1.02rem, 4.5cqi, 2.1rem); line-height: 1.1; max-width: 84%;
-    }
-    .mcard-meta { margin: 0.22rem 0 0; font-size: clamp(0.68rem, 2cqi, 0.88rem); line-height: 1.32; opacity: 0.85; max-width: 82%; }
-    .maison-card[data-edition="ruby"] .mcard-meta,
-    .maison-card[data-edition="imperial"] .mcard-meta { color: var(--gold-200); opacity: 1; }
-    .maison-card[data-edition="gold"] .mcard-meta { color: #5B0F20; font-weight: 500; opacity: 1; }
-
-    .mcard-personal {
-      margin-top: 0.5rem; padding-top: 0.45rem; max-width: 78%;
-      border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-    }
-    .mcard-script {
-      margin: 0; font-family: var(--font-script);
-      font-size: clamp(1.1rem, 4.4cqi, 2.05rem); line-height: 1.08;
-    }
-    .maison-card[data-edition="ruby"] .mcard-script,
-    .maison-card[data-edition="imperial"] .mcard-script { color: var(--gold-200); }
-    .mcard-wish {
-      margin: 0.14rem 0 0; font-size: clamp(0.64rem, 1.85cqi, 0.8rem); line-height: 1.34; opacity: 0.84;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .mcard-bot {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 0.65rem;
-      padding-right: clamp(3.1rem, 12cqi, 4.4rem);
-      font-size: clamp(0.58rem, 1.65cqi, 0.74rem); opacity: 0.82;
-    }
-
-    /* Interactive Budget & Edition Guide */
-    .budget-guide {
-      background: #FFFFFF; border: 1px solid var(--line);
-      border-radius: 24px; padding: clamp(1.45rem, 3vw, 2.25rem);
-      box-shadow: 0 26px 60px -28px rgba(76, 11, 25, 0.18);
-    }
-    .guide-title { margin: 0; font-family: var(--font-display); font-size: 1.65rem; color: var(--ruby-900); font-weight: 400; }
-    .guide-sub { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--ink-muted); }
-
-    .budget-pills { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
     .budget-pill {
-      display: flex; align-items: center; gap: 0.6rem; text-align: left;
-      min-height: 56px; padding: 0.6rem 0.9rem; border-radius: 14px;
-      border: 1px solid var(--line); background: var(--champagne);
-      color: var(--ink); font-family: inherit; cursor: pointer; transition: all 180ms ease;
+      appearance: none;
+      text-align: left;
+      padding: 0.72rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
     }
     .budget-pill:hover { border-color: var(--ruby-800); }
     .budget-pill[aria-pressed="true"] {
-      background: var(--ruby-800); border-color: var(--ruby-800); color: var(--champagne);
-      box-shadow: 0 12px 26px -12px rgba(108, 19, 38, 0.55);
+      background: var(--ruby-800);
+      border-color: var(--ruby-800);
+      color: #FFFFFF;
     }
-    .bp-dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.65); }
-    .bp-lbl strong { display: block; font-size: 0.94rem; font-weight: 600; line-height: 1.15; }
-    .bp-lbl span { display: block; font-size: 0.74rem; opacity: 0.78; margin-top: 2px; }
-
-    .budget-preview {
-      margin-top: 1.2rem; padding: 1.15rem 1.25rem; border-radius: 14px;
-      background: var(--champagne); border: 1px solid var(--line);
+    .bp-lbl strong {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
     }
-    .budget-preview h3 { margin: 0; font-family: var(--font-display); font-size: 1.32rem; color: var(--ruby-900); font-weight: 400; }
-    .budget-preview p { margin: 0.45rem 0 0; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.55; }
-
-    /* Act 2: Drenched Ruby Photo Gallery of Holiday Programs */
-    .ruby-showcase {
-      background:
-        radial-gradient(ellipse 60% 55% at 85% 18%, rgba(200, 155, 77, 0.24) 0%, transparent 62%),
-        linear-gradient(155deg, #6E1326 0%, #440815 100%);
-      color: var(--champagne);
-      padding-block: clamp(3.5rem, 7vw, 6.25rem);
+    .bp-lbl small {
+      display: block;
+      margin-top: 0.14rem;
+      font-size: 0.72rem;
+      opacity: 0.76;
     }
 
-    .sec-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 2.2vw, 3.45rem); font-weight: 400; line-height: 1.06; }
+    .budget-detail {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1.05rem;
+      border-radius: 8px;
+      background: var(--travertine);
+      border: 1px solid var(--line);
+    }
+    .budget-detail strong { display: block; font-size: 0.94rem; color: var(--ink); }
+    .budget-detail p { margin: 0.25rem 0 0; font-size: 0.84rem; line-height: 1.48; color: var(--ink-muted); }
 
-    .ruby-cards-grid {
-      margin-top: clamp(2.2rem, 4vw, 3.25rem);
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    .hero-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+    .hero-meta { font-size: 0.82rem; color: var(--ink-muted); }
+
+    /* Hero Right Stage (Marble Photo + 3D Maison Card) */
+    .maison-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--travertine);
+      padding: clamp(1.5rem, 3vw, 2.35rem) clamp(1rem, 2.4vw, 1.85rem) 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+    }
+    .maison-stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+      pointer-events: none;
+    }
+    .maison-stage-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(250, 248, 245, 0.25) 0%, rgba(241, 236, 228, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .card-persp {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 455px);
+      perspective: 1100px;
+    }
+
+    /* Maison Branded Certificate Card */
+    .maison-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.6 / 1;
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 260ms var(--ease-out), opacity 160ms ease, background 280ms ease;
+      box-shadow: 0 26px 50px -20px rgba(41, 9, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .maison-card.switching { opacity: 0.7; transform: scale(0.985); }
+    .maison-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 30%) var(--my, 24%), rgba(255, 255, 255, 0.28), transparent 58%);
+      mix-blend-mode: overlay;
+    }
+    .maison-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 7px;
+      border: 1px solid currentColor;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .maison-card[data-edition="gold"] {
+      background: linear-gradient(135deg, #F7E5BD 0%, #DFBC77 54%, #C49449 100%);
+      color: #290A13;
+      border: 1px solid rgba(255, 248, 226, 0.65);
+    }
+    .maison-card[data-edition="pearl"] {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F5ECE0 56%, #ECDEC9 100%);
+      color: #2C0B15;
+      border: 1px solid rgba(108, 20, 40, 0.22);
+    }
+    .maison-card[data-edition="ruby"] {
+      background: linear-gradient(135deg, #871B32 0%, #5B0F20 56%, #360712 100%);
+      color: #FBF4EA;
+      border: 1px solid rgba(244, 224, 181, 0.42);
+    }
+    .maison-card[data-edition="imperial"] {
+      background: linear-gradient(135deg, #25131A 0%, #14090E 56%, #0D0609 100%);
+      color: #FBF4EA;
+      border: 1px solid rgba(229, 195, 128, 0.48);
+    }
+
+    .mc-top, .mc-bot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .mcard-logo { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.12em; }
+    .mc-badge { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; opacity: 0.76; }
+    .mc-mid { position: relative; z-index: 1; padding-block: 0.2rem; }
+    .mc-offer { font-family: var(--font-display); font-size: clamp(1.12rem, 1.7vw, 1.42rem); line-height: 1.15; }
+    .mc-meta { margin-top: 0.18rem; font-size: 0.75rem; opacity: 0.78; }
+    .mc-rec { margin-top: 0.55rem; font-family: var(--font-script); font-size: clamp(1.42rem, 2vw, 1.72rem); line-height: 1; }
+    .mc-wish {
+      margin-top: 0.14rem; font-size: 0.73rem; opacity: 0.82; line-height: 1.32;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 34ch;
+    }
+    .mc-bot { font-size: 0.72rem; opacity: 0.82; }
+
+    .mc-crest {
+      position: absolute; right: 1.25rem; bottom: 2.35rem; z-index: 2;
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 0.84rem;
+      background: var(--ruby-800); color: var(--gold-200); border: 1.5px solid rgba(244, 224, 181, 0.75);
+    }
+    .maison-card[data-edition="ruby"] .mc-crest,
+    .maison-card[data-edition="imperial"] .mc-crest {
+      background: var(--gold-400); color: #260A12; border-color: #FBF0D6;
+    }
+
+    .ed-bar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(41, 9, 18, 0.12);
+    }
+    .ed-chip {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.36rem 0.72rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .ed-chip[aria-pressed="true"] {
+      background: var(--ruby-800);
+      border-color: var(--ruby-800);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       Section 2: Deep Bordeaux Lookbook (2x2 Editorial Spread)
+       ===================================================================== */
+    .section { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+    .section-ruby { background: var(--ruby-950); color: var(--ink-light); }
+    .section-travertine { background: var(--travertine); color: var(--ink); border-top: 1px solid var(--line); }
+
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 1rem 2.5rem; margin-bottom: clamp(1.85rem, 3.4vw, 2.75rem);
+    }
+    .sec-title {
+      margin: 0; font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(1.8rem, 3vw, 2.85rem); line-height: 1.08;
+    }
+    .sec-sub { margin: 0; max-width: 44ch; font-size: 0.95rem; color: var(--ink-muted); }
+    .section-ruby .sec-sub { color: var(--ink-light-muted); }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
     }
 
     .ruby-photo-card {
-      background: rgba(34, 7, 14, 0.56);
-      border: 1px solid rgba(229, 195, 128, 0.3);
-      border-radius: 22px; overflow: hidden;
-      display: flex; flex-direction: column;
-      box-shadow: 0 28px 60px -24px rgba(24, 3, 8, 0.65);
-      transition: transform 220ms ease, border-color 220ms ease;
+      background: var(--ruby-900);
+      border: 1px solid var(--ruby-line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .ruby-photo-card:hover { transform: translateY(-3px); border-color: var(--gold-200); }
-
-    .rpc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-    .rpc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 550ms ease; }
-    .ruby-photo-card:hover .rpc-media img { transform: scale(1.04); }
-    .rpc-media::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 50%, rgba(34, 7, 14, 0.72) 100%);
+    .rpc-media { aspect-ratio: 16 / 10; overflow: hidden; }
+    .rpc-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 500ms var(--ease-out);
     }
-    .rpc-edition-chip {
-      position: absolute; top: 1rem; left: 1rem; z-index: 2;
-      padding: 0.34rem 0.85rem; border-radius: 999px;
-      background: rgba(34, 7, 14, 0.82); backdrop-filter: blur(8px);
-      border: 1px solid rgba(244, 224, 181, 0.42);
-      color: var(--gold-200); font-size: 0.76rem; font-weight: 500;
-    }
+    .ruby-photo-card:hover .rpc-media img { transform: scale(1.03); }
 
     .rpc-content {
-      padding: 1.45rem 1.6rem 1.6rem;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; flex: 1;
+      padding: 1.4rem 1.5rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
     }
-    .rpc-content h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.38rem, 1.15rem + 0.7vw, 1.78rem); font-weight: 400; color: var(--champagne); }
-    .rpc-content p { margin: 0.5rem 0 0; font-size: 0.92rem; color: #EEDEE3; line-height: 1.56; }
-    .rpc-foot {
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-      padding-top: 1rem; border-top: 1px solid rgba(229, 195, 128, 0.22);
-    }
-    .ruby-price { font-family: var(--font-display); font-size: 1.65rem; color: var(--gold-200); }
+    .rpc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .rpc-head h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.42rem; color: var(--ink-light); }
+    .ruby-price { font-family: var(--font-body); font-weight: 700; font-size: 1.08rem; color: var(--gold-200); white-space: nowrap; }
+    .rpc-content p { margin: 0.5rem 0 0; font-size: 0.9rem; line-height: 1.55; color: var(--ink-light-muted); }
 
-    /* Act 3: Couture Interactive Envelope & Certificate Constructor */
-    .envelope-section {
-      padding-block: clamp(3.75rem, 7vw, 6.5rem);
-      background:
-        radial-gradient(ellipse 55% 45% at 18% 32%, rgba(200, 155, 77, 0.18) 0%, transparent 65%),
-        var(--champagne);
+    /* =====================================================================
+       Section 3: Interactive Envelope & Wax Seal Atelier
+       ===================================================================== */
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(1.75rem, 4vw, 3.75rem);
+      align-items: start;
     }
-    .envelope-grid {
-      margin-top: clamp(2.25rem, 4vw, 3.5rem);
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(2rem, 4.5vw, 4.25rem); align-items: start;
-    }
-    .envelope-column { position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
 
-    .env-stage {
-      position: relative;
-      padding: 7.5rem 1.35rem 1.65rem;
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 50% 24%, rgba(235, 200, 130, 0.3) 0%, transparent 58%),
-        linear-gradient(160deg, #F4E7D5 0%, #E7D2B9 100%);
+    .envelope-panel {
+      position: sticky;
+      top: 84px;
+      background: var(--travertine);
       border: 1px solid var(--line);
-      overflow: hidden; min-height: 495px;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      box-shadow: 0 28px 60px -28px rgba(76, 11, 25, 0.24);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Animated Tactile Velvet Envelope + Sliding Card */
+    .env-stage {
+      padding-top: 3.25rem;
+      padding-bottom: 0.5rem;
+      display: flex;
+      justify-content: center;
     }
 
     .env-wrapper {
-      position: relative; width: min(100%, 470px); height: 295px;
-      perspective: 1100px;
+      position: relative;
+      width: min(100%, 420px);
+      padding-top: 22%;
     }
-
-    .env-back {
-      position: absolute; inset: 0; border-radius: 16px;
-      background: #470A17;
-      box-shadow: 0 30px 58px -20px rgba(58, 7, 18, 0.52);
-      transition: background-color 280ms ease;
-    }
-    .env-wrapper[data-ribbon="champagne"] .env-back { background: #96723B; }
-    .env-wrapper[data-ribbon="pine"] .env-back { background: #0C281E; }
-    .env-wrapper[data-ribbon="obsidian"] .env-back { background: #141216; }
 
     .env-card-slot {
-      position: absolute; left: 16px; right: 16px; bottom: 18px;
-      transform: translateY(-30px);
-      transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
       z-index: 2;
+      width: 92%;
+      margin-inline: auto;
+      transform: translateY(-38%);
+      transition: transform 480ms var(--ease-out);
     }
-    .env-wrapper.is-open .env-card-slot { transform: translateY(-158px); }
+    .env-wrapper:not(.is-open) .env-card-slot {
+      transform: translateY(10%);
+    }
 
-    .env-front {
-      position: absolute; inset: 0; border-radius: 16px; z-index: 3; pointer-events: none;
-      background: linear-gradient(180deg, transparent 38%, #6C1326 38%);
-      overflow: hidden;
-    }
-    .env-front::before {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 68%;
-      background: linear-gradient(160deg, #7C182D 0%, #580D1E 100%);
-      clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+    .env-pocket {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      z-index: 3;
+      border-radius: 0 0 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 44px -18px rgba(41, 9, 18, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
       transition: background 280ms ease;
     }
-    /* Satin Ribbon Strip on Envelope */
-    .env-front::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 56px; height: 22px;
-      background: linear-gradient(180deg, rgba(244, 224, 181, 0.78), rgba(188, 138, 60, 0.85));
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .env-wrapper[data-ribbon="champagne"] .env-front { background: linear-gradient(180deg, transparent 38%, #BC9454 38%); }
-    .env-wrapper[data-ribbon="champagne"] .env-front::before { background: linear-gradient(160deg, #CBA362 0%, #A47C3D 100%); }
-    .env-wrapper[data-ribbon="champagne"] .env-front::after { background: linear-gradient(180deg, #7C182D, #560C1C); }
-    .env-wrapper[data-ribbon="pine"] .env-front { background: linear-gradient(180deg, transparent 38%, #133B2D 38%); }
-    .env-wrapper[data-ribbon="pine"] .env-front::before { background: linear-gradient(160deg, #174636 0%, #0C261D 100%); }
-    .env-wrapper[data-ribbon="obsidian"] .env-front { background: linear-gradient(180deg, transparent 38%, #1D1A20 38%); }
-    .env-wrapper[data-ribbon="obsidian"] .env-front::before { background: linear-gradient(160deg, #26222B 0%, #121015 100%); }
+    .env-wrapper[data-ribbon="ruby"] .env-pocket { background: linear-gradient(145deg, #74162B, #460B18); }
+    .env-wrapper[data-ribbon="pine"] .env-pocket { background: linear-gradient(145deg, #134433, #082018); }
+    .env-wrapper[data-ribbon="champagne"] .env-pocket { background: linear-gradient(145deg, #E8DAC3, #CBB799); }
+    .env-wrapper[data-ribbon="obsidian"] .env-pocket { background: linear-gradient(145deg, #222024, #111012); }
 
     .wax-seal {
-      position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%);
-      width: 58px; height: 58px; border-radius: 50%; z-index: 4;
-      background: radial-gradient(circle at 35% 30%, #F7E5B8 0%, #C89744 62%, #8A5E1D 100%);
-      border: 2px solid rgba(255, 248, 224, 0.65);
-      box-shadow: 0 10px 22px rgba(34, 17, 22, 0.45);
-      display: grid; place-items: center;
-      font-family: var(--font-display); font-size: 0.92rem; color: #3A0712;
-      pointer-events: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      background: radial-gradient(circle at 35% 30%, #F1D396, #B78436);
+      color: #290A13;
+      border: 2px solid rgba(255, 246, 224, 0.7);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
     }
 
-    /* Multi-Layer Studio Controls */
-    .studio-panel-controls {
-      background: #FFFFFF; border: 1px solid var(--line);
-      border-radius: 18px; padding: 1.05rem 1.15rem;
-      display: flex; flex-direction: column; gap: 0.95rem;
+    .env-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--line-strong);
     }
-    .spc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
-    .spc-label { font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); min-width: 112px; }
-    .swatch-row { display: flex; flex-wrap: wrap; gap: 0.42rem; flex: 1; }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .ctrl-label { font-size: 0.78rem; color: var(--ink-muted); font-weight: 500; }
+    .ctrl-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 
-    .rib-btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      min-height: 38px; padding: 0.32rem 0.78rem; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--champagne); color: var(--ink);
-      font-family: inherit; font-size: 0.8rem; cursor: pointer;
-    }
-    .rib-btn[aria-pressed="true"] { border-color: var(--ruby-800); background: #FFFFFF; font-weight: 600; box-shadow: 0 3px 10px rgba(108, 19, 38, 0.14); }
-    .rib-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
-
-    /* Couture Form */
-    .boutique-form {
-      background: #FFFFFF; border: 1px solid var(--line);
-      border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.35rem);
-      display: flex; flex-direction: column; gap: 1.55rem;
-      box-shadow: 0 26px 58px -28px rgba(76, 11, 25, 0.16);
-    }
-    .bf-set { border: 0; padding: 0; margin: 0; min-width: 0; }
-    .bf-set + .bf-set { padding-top: 1.35rem; border-top: 1px solid var(--line); }
-    .bf-set > legend {
-      font-family: var(--font-display); font-size: 1.38rem; color: var(--ruby-900);
-      padding: 0; margin-bottom: 0.95rem; width: 100%;
+    /* Form */
+    .atelier-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(1.35rem, 3vw, 2.15rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
     }
 
-    .pkg-radio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-    .pr-item { position: relative; }
-    .pr-lbl {
-      display: flex; flex-direction: column; gap: 0.18rem;
-      padding: 0.78rem 0.9rem; border-radius: 12px; min-height: 68px;
-      border: 1px solid var(--line); background: var(--champagne); cursor: pointer;
+    .form-h {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.32rem;
+      color: var(--ink);
     }
-    .pr-lbl strong { font-size: 0.85rem; color: var(--ink); }
-    .pr-lbl span { font-size: 0.8rem; color: var(--ruby-800); font-weight: 600; }
-    .pr-item input:checked + .pr-lbl { border-color: var(--ruby-800); background: rgba(108, 19, 38, 0.08); }
-    .pr-item input:focus-visible + .pr-lbl { outline: 2.5px solid var(--ruby-800); outline-offset: 2px; }
 
-    .f-col { display: flex; flex-direction: column; gap: 1rem; }
-    .f-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .radio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .radio-card { position: relative; }
+    .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-card label {
+      display: block; padding: 0.78rem 0.92rem; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: var(--silk-bg); cursor: pointer;
+    }
+    .radio-card input:checked + label {
+      border-color: var(--ruby-800);
+      background: rgba(108, 20, 40, 0.06);
+    }
+    .radio-card strong { display: block; font-size: 0.87rem; color: var(--ink); }
+    .radio-card span { display: block; margin-top: 0.16rem; font-size: 0.78rem; color: var(--ink-muted); }
+
+    .fields-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
     .field { display: flex; flex-direction: column; gap: 0.35rem; }
-    .field label { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+    .field label { font-size: 0.8125rem; color: var(--ink-muted); }
     .field input, .field textarea {
-      width: 100%; font: inherit; font-size: max(1rem, 1em); min-height: 48px;
-      padding: 0.7rem 0.95rem; border-radius: 12px;
-      border: 1px solid #CDB8A0; background: var(--champagne); color: var(--ink);
+      width: 100%; padding: 0.7rem 0.85rem; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: var(--silk-bg); color: var(--ink);
+      font-family: var(--font-body); font-size: 0.92rem;
     }
-    .field textarea { min-height: 80px; resize: vertical; }
-    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) { border-color: var(--danger); background: #FEF3F2; }
-    .error-msg { display: none; font-size: 0.81rem; color: var(--danger); }
-    .field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--ruby-800); background: #FFFFFF; }
+    .field input.user-invalid-fallback { border-color: var(--danger); }
 
-    .wish-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.2rem; }
+    .wish-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
     .wish-chip {
-      min-height: 36px; padding: 0.3rem 0.75rem; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--champagne); color: var(--ruby-900);
-      font-family: inherit; font-size: 0.8rem; cursor: pointer;
+      appearance: none; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-muted);
+      font-family: var(--font-body); font-size: 0.76rem; padding: 0.32rem 0.65rem; border-radius: 6px; cursor: pointer;
     }
-    .wish-chip:hover { border-color: var(--ruby-800); background: #FFFFFF; }
+    .wish-chip:hover { border-color: var(--ruby-800); color: var(--ruby-800); }
 
-    .del-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-    .del-opt { position: relative; }
-    .del-lbl {
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      min-height: 46px; padding: 0.5rem 0.85rem; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--champagne); color: var(--ink-muted);
-      font-size: 0.86rem; font-weight: 500; cursor: pointer;
+    .seg-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .seg-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg-toggle label {
+      text-align: center; padding: 0.68rem 0.75rem; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: var(--silk-bg); font-size: 0.85rem; cursor: pointer;
     }
-    .del-opt input:checked + .del-lbl { background: var(--ruby-800); border-color: var(--ruby-800); color: var(--champagne); }
+    .seg-toggle input:checked + label {
+      border-color: var(--ruby-800); background: var(--ruby-800); color: #FFFFFF;
+    }
 
-    .ok-box { padding: 1.2rem; border-radius: 14px; background: var(--champagne); border: 1.5px solid var(--ruby-800); }
-    .ok-box h3 { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: 1.3rem; color: var(--ruby-900); }
-    .ok-box p { margin: 0.3rem 0; font-size: 0.9rem; color: var(--ink-muted); }
-
-    .maison-footer { background: var(--ruby-950); color: var(--champagne); padding-block: 2.5rem; }
-    .mf-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2rem; font-size: 0.9rem; color: #DFC8CF; }
-
-    .pr-item-wide { grid-column: 1 / -1; }
     .order-bump {
-      display: flex; align-items: flex-start; gap: 0.75rem;
-      padding: 0.9rem 1.05rem; border-radius: 12px; cursor: pointer;
-      border: 1px dashed rgba(108, 19, 38, 0.35);
-      background: rgba(200, 155, 77, 0.08);
+      display: flex; align-items: flex-start; gap: 0.85rem; padding: 1rem 1.1rem;
+      border-radius: 10px; border: 1px solid rgba(108, 20, 40, 0.35); background: rgba(108, 20, 40, 0.04); cursor: pointer;
     }
-    .order-bump[hidden] { display: none; }
-    .order-bump:has(input:checked) { border-style: solid; border-color: var(--ruby-800); background: rgba(108, 19, 38, 0.08); }
-    .order-bump input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ruby-800); flex-shrink: 0; }
-    .ob-text strong { display: block; font-size: 0.87rem; color: var(--ruby-900); font-weight: 600; }
-    .ob-text span { display: block; font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; line-height: 1.4; }
+    .order-bump input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+    .ob-text strong { display: block; font-size: 0.9rem; color: var(--ruby-800); }
+    .ob-text span { display: block; margin-top: 0.2rem; font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; }
 
-    .pay-trust { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; margin-top: -0.35rem; text-align: center; }
-    .pay-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
-    .pay-badge {
-      padding: 0.22rem 0.65rem; border-radius: 6px;
-      border: 1px solid var(--line); background: var(--champagne);
-      font-size: 0.72rem; font-weight: 600; color: var(--ruby-900); letter-spacing: 0.03em;
+    /* Section 4: Packaging, Reviews & FAQ */
+    .tf-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(1.75rem, 4vw, 3.75rem);
+      align-items: start;
     }
-    .pay-note { font-size: 0.76rem; color: var(--ink-muted); }
+    .tf-photo { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); }
 
-    /* Act 4: Presentation, FAQ & Reviews */
-    .trust-faq-section {
-      padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
-      background: #FFFDF9; border-top: 1px solid var(--line);
-    }
-    .tf-split { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-    .tf-photo { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 28px 60px -24px rgba(76, 11, 25, 0.24); }
-    .tf-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .faq-list { margin-top: 1.75rem; border-top: 1px solid var(--line); }
-    .faq-list details { border-bottom: 1px solid var(--line); }
-    .faq-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; font-weight: 600; color: var(--ruby-900); cursor: pointer; }
-    .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list p { margin: 0 0 1rem; font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; }
-
-    .maison-trust-strip { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
     .mt-metrics {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.9rem 1.8rem;
-      padding: 0.95rem 1.35rem; border-radius: 16px;
-      background: var(--champagne); border: 1px solid var(--line);
-      font-size: 0.88rem; color: var(--ink);
+      margin-top: 2.25rem;
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
     }
-    .mt-metrics strong { color: var(--ruby-800); font-weight: 600; }
-    .mt-reviews { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .mt-rev {
-      padding: 1.25rem 1.35rem; border-radius: 16px;
-      background: var(--champagne); border: 1px solid var(--line);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
-    }
-    .mt-rev p { margin: 0; font-size: 0.9rem; color: var(--ink); line-height: 1.55; }
-    .mt-rev-meta { font-size: 0.77rem; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 0.5rem; }
+    .mt-metrics strong { color: var(--ink); }
 
-    /* Native Modal Checkout Dialog */
+    .mt-revs {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .mt-rev {
+      padding: 0 1.5rem 0 0;
+      border-right: 1px solid var(--line-strong);
+    }
+    .mt-rev:not(:first-child) { padding-left: 1.5rem; }
+    .mt-rev:last-child { border-right: 0; padding-right: 0; }
+    .mt-rev p { margin: 0; font-size: 0.91rem; line-height: 1.55; color: var(--ink); }
+    .mt-rev-meta { margin-top: 0.8rem; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-muted); }
+
+    .faq-list { margin-top: 1.35rem; border-top: 1px solid var(--line-strong); }
+    .faq-item { border-bottom: 1px solid var(--line-strong); }
+    .faq-item summary {
+      list-style: none; padding: 1.05rem 0; font-size: 0.97rem; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; gap: 1rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 0 0 1.05rem; font-size: 0.9rem; line-height: 1.58; color: var(--ink-muted); }
+
+    /* Footer */
+    .maison-footer {
+      background: var(--ruby-950);
+      color: var(--ink-light-muted);
+      padding-block: 1.85rem;
+      font-size: 0.85rem;
+    }
+    .mf-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem 1.5rem; }
+
+    /* Dialog */
     dialog.pay-dialog {
-      padding: 0; border: 1px solid var(--line);
-      border-radius: 22px; max-width: 520px; width: calc(100% - 2rem);
-      background: #FFFDF9; color: var(--ink);
-      box-shadow: 0 40px 90px rgba(48, 6, 16, 0.35);
+      width: min(520px, calc(100% - 1.5rem));
+      padding: 0; border: 1px solid var(--line-strong); border-radius: 14px;
+      background: var(--surface); color: var(--ink); box-shadow: 0 32px 72px rgba(41, 9, 18, 0.35);
     }
-    dialog.pay-dialog:modal { overscroll-behavior: contain; }
-    dialog.pay-dialog::backdrop { background: rgba(48, 6, 16, 0.62); backdrop-filter: blur(6px); overflow: hidden; overscroll-behavior: contain; }
-    .dlg-inner { padding: 1.6rem 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 1.1rem; }
-    .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-    .dlg-title { margin: 0; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; color: var(--ruby-900); line-height: 1.15; }
+    dialog.pay-dialog::backdrop { background: rgba(31, 18, 22, 0.65); backdrop-filter: blur(6px); }
+    .dlg-inner { padding: 1.5rem; }
+    .dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
+    .dlg-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; color: var(--ink); }
     .dlg-close {
-      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-      border: 1px solid var(--line); background: var(--champagne);
-      color: var(--ruby-900); font-size: 1.25rem; cursor: pointer; display: grid; place-items: center;
+      appearance: none; width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font-size: 1.35rem; cursor: pointer;
     }
-    .dlg-close:hover { background: var(--ruby-800); color: var(--champagne); }
     .dlg-summary {
-      padding: 0.95rem 1.1rem; border-radius: 14px;
-      background: var(--champagne); border: 1px solid var(--line);
-      display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem;
+      padding: 0.9rem 1rem; border-radius: 10px; background: var(--silk-bg); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;
     }
-    .dlg-sum-row { display: flex; justify-content: space-between; gap: 0.75rem; color: var(--ink-muted); }
-    .dlg-sum-row strong { color: var(--ruby-900); font-weight: 600; }
-    .dlg-sum-total { padding-top: 0.55rem; margin-top: 0.25rem; border-top: 1px solid var(--line); font-size: 1rem; color: var(--ruby-800); }
+    .dlg-sum-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-muted); }
+    .dlg-sum-row strong { color: var(--ink); }
+    .dlg-sum-total { padding-top: 0.55rem; border-top: 1px solid var(--line); font-size: 1rem; }
+    .dlg-sum-total strong { color: var(--ruby-800); }
     .dlg-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
     .dlg-mbtn {
-      min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--champagne);
-      color: var(--ruby-900); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      appearance: none; padding: 0.65rem 0.75rem; border-radius: 8px; border: 1px solid var(--line-strong);
+      background: var(--silk-bg); color: var(--ink-muted); font-family: var(--font-body); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
-    .dlg-mbtn[aria-pressed="true"] { border-color: var(--ruby-800); background: var(--ruby-800); color: var(--champagne); }
+    .dlg-mbtn[aria-pressed="true"] { border-color: var(--ruby-800); background: var(--ruby-800); color: #FFFFFF; }
     .dlg-qr-panel {
-      display: flex; align-items: center; gap: 1rem; padding: 0.95rem; border-radius: 14px;
-      background: var(--champagne); border: 1px solid var(--line);
+      display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1rem;
+      border-radius: 10px; background: var(--silk-bg); border: 1px solid var(--line);
     }
-    .dlg-qr-box { width: 90px; height: 90px; padding: 7px; border-radius: 10px; background: #FFF; color: #2A0B13; border: 1px solid var(--line); flex-shrink: 0; }
-    .dlg-qr-text { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.45; }
-    .dlg-qr-text strong { display: block; color: var(--ruby-900); margin-bottom: 0.2rem; }
-    .dlg-preview-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
-    .dlg-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .dlg-qr-box { width: 68px; height: 68px; padding: 5px; border-radius: 8px; background: #FFFFFF; border: 1px solid var(--line); color: var(--ink); flex-shrink: 0; }
+    .dlg-qr-text { font-size: 0.82rem; line-height: 1.45; color: var(--ink-muted); }
+    .dlg-qr-text strong { display: block; color: var(--ink); margin-bottom: 0.2rem; }
+    .dlg-preview-img { width: 100%; border-radius: 10px; border: 1px solid var(--line-strong); }
+    .dlg-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 
-    /* Mobile Sticky CTA */
+    /* Mobile Sticky & Pitch Bar */
     .mobile-sticky {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
-      background: rgba(251, 245, 236, 0.96); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      display: none; align-items: center; justify-content: space-between; gap: 0.75rem;
-      transform: translateY(110%); transition: transform 240ms ease;
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      padding: 0.75rem 1rem; background: rgba(250, 248, 245, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-strong); align-items: center; justify-content: space-between; gap: 0.85rem;
+      transform: translateY(110%); transition: transform 240ms var(--ease-out);
     }
     .mobile-sticky.is-visible { transform: translateY(0); }
-    .ms-info strong { display: block; font-size: 0.84rem; color: var(--ruby-900); line-height: 1.2; }
-    .ms-info span { display: block; font-size: 0.76rem; color: var(--ink-muted); }
+    .ms-info strong { display: block; font-size: 0.86rem; color: var(--ink); }
+    .ms-info span { display: block; font-size: 0.76rem; color: var(--ruby-800); }
+
+    .gs-pitch-bar {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 80; display: inline-flex; align-items: center; gap: 0.65rem;
+      padding: 0.5rem 0.65rem 0.5rem 0.95rem; border-radius: 999px; background: rgba(41, 9, 18, 0.95);
+      border: 1px solid rgba(244, 224, 181, 0.4); color: #FAF5EE; font-size: 0.8rem;
+      box-shadow: 0 16px 36px -12px rgba(41, 9, 18, 0.55);
+    }
+    .gs-pitch-bar a {
+      padding: 0.36rem 0.82rem; border-radius: 999px; background: var(--gold-200); color: var(--ruby-950);
+      font-weight: 700; text-decoration: none; white-space: nowrap;
+    }
 
     .print-sheet { display: none; }
     @media print {
+      @page { size: A5 landscape; margin: 10mm; }
       body > *:not(.print-sheet) { display: none !important; }
-      .print-sheet { display: flex !important; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 12mm; background: #FFF; color: #111; }
-      .print-sheet img { width: 100%; max-width: 190mm; border-radius: 8mm; }
-      .print-sheet p { margin-top: 8mm; font-size: 11pt; color: #333; text-align: center; }
+      .print-sheet { display: flex !important; flex-direction: column; align-items: center; gap: 6mm; background: #FFFFFF; color: #1F1216; }
+      .print-sheet img { width: 100%; border-radius: 4mm; }
+      .print-sheet p { margin: 0; font-size: 9pt; text-align: center; }
     }
 
-    @media (max-width: 960px) {
-      .hero-lower, .envelope-grid, .ruby-cards-grid, .tf-split, .mt-reviews { grid-template-columns: minmax(0, 1fr); }
-      .envelope-column { position: static; }
+    @media (max-width: 1024px) {
+      .hero-grid, .atelier-grid, .tf-split { grid-template-columns: minmax(0, 1fr); }
+      .envelope-panel { position: static; }
+      .mt-metrics, .mt-revs { grid-template-columns: minmax(0, 1fr); }
+      .mt-rev { border-right: 0; border-bottom: 1px solid var(--line-strong); padding: 1rem 0; }
+      .mt-rev:not(:first-child) { padding-left: 0; }
+      .mt-rev:last-child { border-bottom: 0; }
     }
     @media (max-width: 768px) {
+      .header-nav, .header-tel { display: none; }
       .mobile-sticky { display: flex; }
-      body { padding-bottom: 72px; }
+      .budget-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lookbook-grid, .radio-grid, .fields-row, .dlg-actions { grid-template-columns: minmax(0, 1fr); }
+      .gs-pitch-bar { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; justify-content: space-between; }
+      body:has(.mobile-sticky.is-visible) .gs-pitch-bar { bottom: 4.85rem; }
     }
-    @media (max-width: 640px) {
-      .header-tel { display: none; }
-      .brand { font-size: 1.05rem; white-space: nowrap; }
-      .header-actions .btn-sm { white-space: nowrap; padding: 0.48rem 0.95rem; font-size: 0.8rem; }
-      .f-2, .budget-pills, .pkg-radio-grid, .del-grid, .dlg-actions { grid-template-columns: minmax(0, 1fr); }
-      .hero-cert-stage { padding: 0.85rem; border-radius: 20px; }
-      .maison-card {
-        aspect-ratio: auto;
-        min-height: 228px;
-        gap: 0.65rem;
-        padding: 1.35rem 1.45rem 1.4rem;
-      }
-      .mc-ornament { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
-      .mcard-offer, .mcard-meta { max-width: 100%; }
-      .mcard-personal { max-width: 78%; margin-top: 0.35rem; padding-top: 0.35rem; }
-      .env-stage { padding: 8.5rem 0.85rem 1.25rem; min-height: 445px; }
-      .env-wrapper { height: 245px; }
-      .env-card-slot { left: 10px; right: 10px; bottom: 16px; }
-      .env-wrapper.is-open .env-card-slot { transform: translateY(-165px); }
-      #env-maison-card {
-        min-height: 196px;
-        gap: 0.45rem;
-        padding: 1.05rem 1.1rem 1.1rem;
-      }
-      #env-maison-card .mcard-personal { max-width: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .maison-card, .env-card-slot, .rpc-media img { transition: none; }
     }
-    .nf-webgl-host { z-index: 1; }
-    .editorial-hero { background: radial-gradient(ellipse 65% 55% at 85% 15%, rgba(229, 195, 128, 0.22) 0%, transparent 65%), rgba(251, 245, 236, 0.78) !important; }
-    .ruby-showcase { background: radial-gradient(ellipse 60% 55% at 85% 18%, rgba(200, 155, 77, 0.24) 0%, transparent 62%), linear-gradient(155deg, rgba(110, 19, 38, 0.86) 0%, rgba(68, 8, 21, 0.9) 100%) !important; }
-    .envelope-section { background: radial-gradient(ellipse 55% 45% at 18% 32%, rgba(200, 155, 77, 0.16) 0%, transparent 65%), rgba(251, 245, 236, 0.82) !important; }
   </style>
 </head>
 <body>
-  <div class="nf-scroll-progress" aria-hidden="true"><div class="nf-scroll-progress-bar"></div></div>
-  <div class="nf-webgl-host" aria-hidden="true"><div class="nf-webgl-fallback"></div></div>
-  <div class="holiday-ribbon">Новогодняя коллекция 2026 · <strong>Электронный сертификат приходит на почту за 2 минуты, включая вечер 31 декабря</strong></div>
-
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">MAISON ÉCLAT</a>
-      <div class="header-actions">
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#collection">Боксы и уход</a>
+        <a href="#envelope-studio">Ателье конверта</a>
+        <a href="#faq">Отзывы и условия</a>
+      </nav>
+
+      <div class="header-right">
         <a href="tel:+74957184420" class="header-tel tabular">+7 (495) 718-44-20</a>
         <a href="#envelope-studio" class="btn btn-ruby btn-sm">Собрать открытку</a>
       </div>
@@ -703,147 +794,150 @@
   </header>
 
   <main id="top">
+    <!-- SECTION 1: HERO (BRIGHT IVORY SILK) -->
     <section class="editorial-hero">
-      <div class="container">
-        <div class="nf-telemetry-bar nf-mono" style="color:var(--ruby-800);">
-          <span><i class="nf-status-dot" style="background:var(--ruby-800);box-shadow:0 0 8px rgba(108,19,38,0.5);"></i>ПАТРИАРШИЕ · МАЛАЯ БРОННАЯ, 16</span>
-          <span>PDF A5 + БАРХАТНЫЙ КОНВЕРТ · 24/7</span>
-        </div>
-        <h1 class="cover-headline">Подарите сияние и время для себя — даже вечером 31 декабря</h1>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Подарок, который угадает её желание</h1>
+          <p class="hero-lead">Именной сертификат и подарочные боксы бьюти-бутика MAISON ÉCLAT. Оплата по СБП и готовый PDF A5 на почте через 2 минуты без цены на открытке.</p>
 
-        <div class="nf-signals-row" style="margin-top:0.85rem;margin-bottom:1.1rem;" aria-hidden="true">
-          <span class="nf-signal-chip"><span>+15 000 ₽ · Рубиновый бокс оформлен</span><span class="nf-signal-line"></span></span>
-          <span class="nf-signal-chip"><span>Открытка в конверте отправлена за 44 сек</span><span class="nf-signal-line"></span></span>
-        </div>
-
-        <div class="hero-lower">
-          <div class="hero-cert-stage">
-            <article class="maison-card" id="hero-maison-card" data-edition="gold" aria-label="Брендированный люксовый сертификат MAISON ÉCLAT">
-              <div class="mc-sheen" aria-hidden="true"></div>
-              <svg class="mc-ornament" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
-                <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
-                <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.45" stroke-opacity="0.26"/>
-                <path d="M11 22V11h11M378 11h11v11M11 228v11h11M378 239h11v-11" stroke-width="1.3" stroke-opacity="0.65"/>
-              </svg>
-              <div class="mc-crest" aria-hidden="true">MÉ</div>
-              <div class="mcard-top">
-                <span class="mcard-logo">MAISON ÉCLAT</span>
-                <span class="mcard-badge tabular" id="hc-badge">CHAMPAGNE GOLD · 2026</span>
-              </div>
-              <div class="mcard-mid">
-                <p class="mcard-offer" id="hc-offer">Зимнее преображение + уход</p>
-                <p class="mcard-meta" id="hc-meta">Массаж лица, сияющая маска, укладка и бокал игристого</p>
-                <div class="mcard-personal">
-                  <p class="mcard-script" id="hc-rec">Дорогая Мария</p>
-                  <p class="mcard-wish" id="hc-wish">Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.</p>
-                </div>
-              </div>
-              <div class="mcard-bot">
-                <span id="hc-from">С любовью, Артём</span>
-                <span class="tabular" id="hc-code">№ ME-26-5104</span>
-              </div>
-            </article>
+          <div class="budget-tabs" role="group" aria-label="Выбор бюджета">
+            <button type="button" class="budget-pill" data-bidx="0" aria-pressed="false">
+              <span class="bp-lbl"><strong class="tabular">5 000 ₽</strong><small>Жемчуг</small></span>
+            </button>
+            <button type="button" class="budget-pill" data-bidx="1" aria-pressed="true">
+              <span class="bp-lbl"><strong class="tabular">9 500 ₽</strong><small>Шампань</small></span>
+            </button>
+            <button type="button" class="budget-pill" data-bidx="2" aria-pressed="false">
+              <span class="bp-lbl"><strong class="tabular">15 000 ₽</strong><small>Рубин</small></span>
+            </button>
+            <button type="button" class="budget-pill" data-bidx="3" aria-pressed="false">
+              <span class="bp-lbl"><strong class="tabular">22 000 ₽</strong><small>VIP-день</small></span>
+            </button>
           </div>
 
-          <aside class="budget-guide" aria-label="Быстрый подбор подарка по бюджету">
-            <h2 class="guide-title">Выберите новогоднее издание</h2>
-            <p class="guide-sub">Каждый бюджет меняет дизайн сертификата — кликните, чтобы сравнить коллекции.</p>
-            <div class="budget-pills" role="group" aria-label="Бюджет подарка">
-              <button type="button" class="budget-pill" data-bidx="0" aria-pressed="false">
-                <span class="bp-dot" style="background:linear-gradient(135deg,#FFFDF9,#E9DAC4);"></span>
-                <span class="bp-lbl"><strong class="tabular">5 000 ₽</strong><span>Жемчужный шёлк</span></span>
-              </button>
-              <button type="button" class="budget-pill" data-bidx="1" aria-pressed="true">
-                <span class="bp-dot" style="background:linear-gradient(135deg,#F6E4BC,#C49449);"></span>
-                <span class="bp-lbl"><strong class="tabular">9 500 ₽</strong><span>Шампанское золото</span></span>
-              </button>
-              <button type="button" class="budget-pill" data-bidx="2" aria-pressed="false">
-                <span class="bp-dot" style="background:linear-gradient(135deg,#871B32,#3E0714);"></span>
-                <span class="bp-lbl"><strong class="tabular">15 000 ₽</strong><span>Королевский рубин</span></span>
-              </button>
-              <button type="button" class="budget-pill" data-bidx="3" aria-pressed="false">
-                <span class="bp-dot" style="background:linear-gradient(135deg,#2A151D,#0E070A);"></span>
-                <span class="bp-lbl"><strong class="tabular">22 000 ₽</strong><span>Императорский VIP</span></span>
-              </button>
+          <div class="budget-detail" aria-live="polite">
+            <strong id="bg-title">Зимнее преображение + уход</strong>
+            <p id="bg-desc">Скульптурирующий массаж лица, сияющая маска, укладка и бокал игристого. Именной PDF без цены на открытке.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#envelope-studio" class="btn btn-ruby">Перейти в ателье упаковки</a>
+            <span class="hero-meta">Действует 6 месяцев · Свободный выбор процедур</span>
+          </div>
+        </div>
+
+        <div class="maison-stage">
+          <img class="maison-stage-bg" src="../assets/beauty_marble.jpg" width="1248" height="832" alt="">
+          <div class="maison-stage-scrim" aria-hidden="true"></div>
+
+          <div class="card-persp">
+            <div class="maison-card" id="hero-maison-card" data-edition="gold">
+              <div class="mc-top">
+                <span class="mcard-logo">MAISON ÉCLAT</span>
+                <span class="mc-badge" id="hc-badge">CHAMPAGNE GOLD · 2026</span>
+              </div>
+              <div class="mc-mid">
+                <div class="mc-offer" id="hc-offer">Зимнее преображение + уход</div>
+                <div class="mc-meta" id="hc-meta">Массаж лица, сияющая маска, укладка и игристое</div>
+                <div class="mc-rec" id="hc-rec">Дорогая Мария</div>
+                <div class="mc-wish" id="hc-wish">Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.</div>
+              </div>
+              <div class="mc-bot">
+                <span id="hc-from">С любовью, Артём</span>
+                <span class="tabular" id="hc-code">№ ME-26-4190</span>
+              </div>
+              <div class="mc-crest" aria-hidden="true">MÉ</div>
             </div>
-            <div class="budget-preview">
-              <h3 id="bg-title">Зимнее преображение + уход</h3>
-              <p id="bg-desc">Скульптурирующий массаж лица, сияющая маска, укладка и бокал игристого. Именной PDF без цены на открытке.</p>
-            </div>
-            <a href="#envelope-studio" class="btn btn-ruby" style="width:100%;margin-top:1.25rem;">Упаковать в именной конверт</a>
-          </aside>
+          </div>
+
+          <div class="ed-bar" role="group" aria-label="Издание открытки">
+            <button type="button" class="ed-chip" data-ed="pearl" aria-pressed="false">Жемчуг</button>
+            <button type="button" class="ed-chip" data-ed="gold" aria-pressed="true">Шампань</button>
+            <button type="button" class="ed-chip" data-ed="ruby" aria-pressed="false">Рубин</button>
+            <button type="button" class="ed-chip" data-ed="imperial" aria-pressed="false">Империал</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="ruby-showcase" aria-labelledby="ruby-h">
+    <!-- SECTION 2: BORDEAUX LOOKBOOK -->
+    <section id="collection" class="section section-ruby">
       <div class="container">
-        <h2 id="ruby-h" class="sec-h2">Новогодние программы и подарочные боксы</h2>
-        <div class="ruby-cards-grid">
+        <div class="sec-head">
+          <h2 class="sec-title">Коллекция подарков и боксов</h2>
+          <p class="sec-sub">Четыре готовых сценария для неё — от экспресс-ухода и укладки до подарочного бархатного бокса и портретной съёмки.</p>
+        </div>
+
+        <div class="lookbook-grid">
           <article class="ruby-photo-card">
             <div class="rpc-media">
-              <span class="rpc-edition-chip">Издание · Жемчужный шёлк</span>
-              <img src="../assets/beauty_serum.jpg" alt="Люксовая сыворотка с золотой пипеткой и шёлковой лентой на мраморе" width="1280" height="720">
+              <img src="../assets/beauty_serum.jpg" width="1344" height="756" alt="Флакон уходовой сыворотки на светлом камне" loading="lazy">
             </div>
             <div class="rpc-content">
               <div>
-                <h3>Экспресс-сияние и уход</h3>
-                <p>Деликатный уход для кожи лица на премиальной косметике, лёгкий вечерний образ и ароматный кофе в лаунже.</p>
+                <div class="rpc-head">
+                  <h3>Экспресс-сияние и уход</h3>
+                  <span class="ruby-price tabular">5 000 ₽</span>
+                </div>
+                <p>Деликатный уход для кожи лица, лёгкий вечерний образ и ароматный кофе в лаунже.</p>
               </div>
-              <div class="rpc-foot">
-                <span class="ruby-price tabular">5 000 ₽</span>
-                <button type="button" class="btn btn-gold btn-sm" data-pick-pkg="0">Выбрать в подарок</button>
+              <div>
+                <button type="button" class="btn btn-champagne btn-sm" data-pick-pkg="0">Выбрать этот подарок</button>
               </div>
             </div>
           </article>
 
           <article class="ruby-photo-card">
             <div class="rpc-media">
-              <span class="rpc-edition-chip">Хит декабря · Шампанское золото</span>
-              <img src="../assets/beauty_marble.jpg" alt="Фирменный конверт MAISON ÉCLAT и парфюм на белом мраморе" width="1280" height="720">
+              <img src="../assets/beauty_marble.jpg" width="1248" height="832" alt="Подарочный сертификат и уход на мраморной поверхности" loading="lazy">
             </div>
             <div class="rpc-content">
               <div>
-                <h3>Зимнее преображение + уход</h3>
-                <p>Скульптурирующий массаж лица, сияющая альгинатная маска, укладка и бокал охлаждённого шампанского.</p>
+                <div class="rpc-head">
+                  <h3>Зимнее преображение + уход</h3>
+                  <span class="ruby-price tabular">9 500 ₽</span>
+                </div>
+                <p>Скульптурирующий массаж лица, сияющая маска, укладка и бокал игристого. Именной PDF без цены на открытке.</p>
               </div>
-              <div class="rpc-foot">
-                <span class="ruby-price tabular">9 500 ₽</span>
-                <button type="button" class="btn btn-gold btn-sm" data-pick-pkg="1">Выбрать в подарок</button>
+              <div>
+                <button type="button" class="btn btn-champagne btn-sm" data-pick-pkg="1">Выбрать этот подарок</button>
               </div>
             </div>
           </article>
 
           <article class="ruby-photo-card">
             <div class="rpc-media">
-              <span class="rpc-edition-chip">Подарочный сет · Королевский рубин</span>
-              <img src="../assets/beauty_box.jpg" alt="Рубиновый бархатный подарочный бокс с золотой лентой, свечой и диффузором" width="1280" height="720">
+              <img src="../assets/beauty_box.jpg" width="1344" height="756" alt="Бордовая бархатная шкатулка, ароматическая свеча и диффузор" loading="lazy">
             </div>
             <div class="rpc-content">
               <div>
-                <h3>Подарочный бокс + сертификат</h3>
-                <p>Бархатный бокс с парфюмерным диффузором, соевой свечой мандарин-кедр и сертификат на визит в студию.</p>
+                <div class="rpc-head">
+                  <h3>Подарочный бокс + сертификат</h3>
+                  <span class="ruby-price tabular">15 000 ₽</span>
+                </div>
+                <p>Фирменный парфюмерный диффузор, соевая свеча с нотами мандарина и кедра плюс визит на уход в студию.</p>
               </div>
-              <div class="rpc-foot">
-                <span class="ruby-price tabular">15 000 ₽</span>
-                <button type="button" class="btn btn-gold btn-sm" data-pick-pkg="2">Выбрать в подарок</button>
+              <div>
+                <button type="button" class="btn btn-champagne btn-sm" data-pick-pkg="2">Выбрать этот подарок</button>
               </div>
             </div>
           </article>
 
           <article class="ruby-photo-card">
             <div class="rpc-media">
-              <span class="rpc-edition-chip">Privé · Императорский оникс</span>
-              <img src="../assets/beauty_vip.jpg" alt="Два хрустальных бокала шампанского, белые розы и золотое зеркало в парижской студии" width="1280" height="720">
+              <img src="../assets/beauty_vip.jpg" width="1344" height="756" alt="VIP-день красоты, уход и съёмка в бутике" loading="lazy">
             </div>
             <div class="rpc-content">
               <div>
-                <h3>VIP-день красоты и фотосессия</h3>
+                <div class="rpc-head">
+                  <h3>VIP-день красоты и фотосессия</h3>
+                  <span class="ruby-price tabular">22 000 ₽</span>
+                </div>
                 <p>Полный образ от топ-стилистов, SPA-уход для лица и рук, шампанское и 45-минутная портретная съёмка.</p>
               </div>
-              <div class="rpc-foot">
-                <span class="ruby-price tabular">22 000 ₽</span>
-                <button type="button" class="btn btn-gold btn-sm" data-pick-pkg="3">Выбрать в подарок</button>
+              <div>
+                <button type="button" class="btn btn-champagne btn-sm" data-pick-pkg="3">Выбрать этот подарок</button>
               </div>
             </div>
           </article>
@@ -851,252 +945,208 @@
       </div>
     </section>
 
-    <section id="envelope-studio" class="envelope-section" aria-labelledby="env-h">
+    <!-- SECTION 3: INTERACTIVE ENVELOPE ATELIER -->
+    <section id="envelope-studio" class="section">
       <div class="container">
-        <h2 id="env-h" class="sec-h2" style="color:var(--ruby-900);">Ателье подарочной упаковки</h2>
-        <p style="margin:0.75rem 0 0;color:var(--ink-muted);max-width:58ch;">Настройте дизайн самого сертификата и цвет бархатного конверта с золотой лентой — нажмите «Сложить / Открыть», чтобы увидеть подарок глазами получателя.</p>
+        <div class="sec-head">
+          <h2 class="sec-title">Ателье открытки и конверта</h2>
+          <p class="sec-sub">Подберите сочетание карты и бархатного конверта с сургучной печатью — итоговый PNG и PDF A5 скачиваются сразу после оплаты.</p>
+        </div>
 
-        <div class="envelope-grid">
-          <div class="envelope-column">
+        <div class="atelier-grid">
+          <div class="envelope-panel">
             <div class="env-stage">
               <div class="env-wrapper is-open" id="env-wrapper" data-ribbon="ruby">
-                <div class="env-back"></div>
                 <div class="env-card-slot">
-                  <article class="maison-card" id="env-maison-card" data-edition="gold" aria-label="Именной сертификат внутри конверта">
-                    <div class="mc-sheen" aria-hidden="true"></div>
-                    <svg class="mc-ornament" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
-                      <rect x="2" y="2" width="396" height="246" rx="10" stroke-width="0.9" stroke-opacity="0.45"/>
-                      <rect x="8" y="8" width="384" height="234" rx="7" stroke-width="0.45" stroke-opacity="0.25"/>
-                    </svg>
-                    <div class="mc-crest" aria-hidden="true">MÉ</div>
-                    <div class="mcard-top">
+                  <div class="maison-card" id="env-maison-card" data-edition="gold">
+                    <div class="mc-top">
                       <span class="mcard-logo">MAISON ÉCLAT</span>
-                      <span class="mcard-badge tabular" id="ec-code">№ ME-26-5104</span>
+                      <span class="mc-badge tabular" id="ec-code">№ ME-26-4190</span>
                     </div>
-                    <div class="mcard-mid">
-                      <p class="mcard-offer" id="ec-offer">Зимнее преображение + уход</p>
-                      <div class="mcard-personal">
-                        <p class="mcard-script" id="ec-rec">Дорогая Мария</p>
-                        <p class="mcard-wish" id="ec-wish">Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.</p>
-                      </div>
+                    <div class="mc-mid">
+                      <div class="mc-offer" id="ec-offer">Зимнее преображение + уход</div>
+                      <div class="mc-rec" id="ec-rec">Дорогая Мария</div>
+                      <div class="mc-wish" id="ec-wish">Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.</div>
                     </div>
-                    <div class="mcard-bot">
+                    <div class="mc-bot">
                       <span id="ec-from">С любовью, Артём</span>
-                      <span>Действует 6 мес.</span>
+                      <span>Действует 6 мес</span>
                     </div>
-                  </article>
+                  </div>
                 </div>
-                <div class="env-front"></div>
-                <div class="wax-seal" aria-hidden="true">MÉ</div>
+                <div class="env-pocket">
+                  <div class="wax-seal" aria-hidden="true">MÉ</div>
+                </div>
               </div>
             </div>
 
-            <div class="studio-panel-controls">
-              <div class="spc-row">
-                <span class="spc-label">Издание карты</span>
-                <div class="swatch-row" role="group" aria-label="Дизайн самого сертификата">
-                  <button type="button" class="rib-btn" data-ed="gold" aria-pressed="true"><span class="rib-dot" style="background:linear-gradient(135deg,#F6E4BC,#C49449);"></span>Золото</button>
-                  <button type="button" class="rib-btn" data-ed="pearl" aria-pressed="false"><span class="rib-dot" style="background:#FAF3E8;"></span>Жемчуг</button>
-                  <button type="button" class="rib-btn" data-ed="ruby" aria-pressed="false"><span class="rib-dot" style="background:#74162A;"></span>Рубин</button>
-                  <button type="button" class="rib-btn" data-ed="imperial" aria-pressed="false"><span class="rib-dot" style="background:#1A0D13;"></span>VIP Оникс</button>
+            <div class="env-controls">
+              <div class="ctrl-row">
+                <span class="ctrl-label">Открытка</span>
+                <div class="ctrl-pills" role="group" aria-label="Стиль карты">
+                  <button type="button" class="ed-chip" data-ed="pearl" aria-pressed="false">Жемчуг</button>
+                  <button type="button" class="ed-chip" data-ed="gold" aria-pressed="true">Шампань</button>
+                  <button type="button" class="ed-chip" data-ed="ruby" aria-pressed="false">Рубин</button>
+                  <button type="button" class="ed-chip" data-ed="imperial" aria-pressed="false">Империал</button>
                 </div>
               </div>
-
-              <div class="spc-row">
-                <span class="spc-label">Цвет конверта</span>
-                <div class="swatch-row" role="group" aria-label="Цвет конверта">
-                  <button type="button" class="rib-btn" data-rib="ruby" aria-pressed="true"><span class="rib-dot" style="background:#6C1326;"></span>Рубин</button>
-                  <button type="button" class="rib-btn" data-rib="champagne" aria-pressed="false"><span class="rib-dot" style="background:#C29855;"></span>Шампань</button>
-                  <button type="button" class="rib-btn" data-rib="pine" aria-pressed="false"><span class="rib-dot" style="background:#133B2D;"></span>Хвоя</button>
-                  <button type="button" class="rib-btn" data-rib="obsidian" aria-pressed="false"><span class="rib-dot" style="background:#1B181E;"></span>Ночь</button>
+              <div class="ctrl-row">
+                <span class="ctrl-label">Конверт</span>
+                <div class="ctrl-pills" role="group" aria-label="Цвет конверта">
+                  <button type="button" class="ed-chip" data-rib="ruby" aria-pressed="true">Рубин</button>
+                  <button type="button" class="ed-chip" data-rib="pine" aria-pressed="false">Хвоя</button>
+                  <button type="button" class="ed-chip" data-rib="champagne" aria-pressed="false">Шампань</button>
+                  <button type="button" class="ed-chip" data-rib="obsidian" aria-pressed="false">Графит</button>
                 </div>
               </div>
-
-              <div class="spc-row" style="padding-top:0.4rem;border-top:1px solid var(--line);">
+              <div class="ctrl-row" style="margin-top:0.25rem;">
                 <button type="button" id="toggle-env-btn" class="btn btn-outline-ruby btn-sm">Сложить в конверт</button>
-                <button type="button" id="maison-png-btn" class="btn btn-gold btn-sm">Скачать открытку (PNG)</button>
+                <button type="button" id="maison-png-btn" class="btn btn-outline-ruby btn-sm">Скачать образец PNG</button>
               </div>
             </div>
           </div>
 
-          <form id="maison-form" class="boutique-form" method="post" action="#envelope-studio" novalidate aria-labelledby="env-h">
-            <fieldset class="bf-set">
-              <legend>Выбор подарка</legend>
-              <div class="pkg-radio-grid">
-                <div class="pr-item">
-                  <input class="visually-hidden" type="radio" name="m_pkg" id="mp-0" value="0">
-                  <label class="pr-lbl" for="mp-0"><strong>Экспресс-сияние и уход</strong><span class="tabular">5 000 ₽</span></label>
-                </div>
-                <div class="pr-item">
-                  <input class="visually-hidden" type="radio" name="m_pkg" id="mp-1" value="1" checked>
-                  <label class="pr-lbl" for="mp-1"><strong>Зимнее преображение</strong><span class="tabular">9 500 ₽</span></label>
-                </div>
-                <div class="pr-item">
-                  <input class="visually-hidden" type="radio" name="m_pkg" id="mp-2" value="2">
-                  <label class="pr-lbl" for="mp-2"><strong>Подарочный бокс + уход</strong><span class="tabular">15 000 ₽</span></label>
-                </div>
-                <div class="pr-item">
-                  <input class="visually-hidden" type="radio" name="m_pkg" id="mp-3" value="3">
-                  <label class="pr-lbl" for="mp-3"><strong>VIP-день + фотосессия</strong><span class="tabular">22 000 ₽</span></label>
-                </div>
-                <div class="pr-item pr-item-wide">
-                  <input class="visually-hidden" type="radio" name="m_pkg" id="mp-4" value="4">
-                  <label class="pr-lbl" for="mp-4"><strong>Свободный номинал (на любые процедуры и косметику)</strong><span>Указать свою сумму от 3 000 до 100 000 ₽</span></label>
-                </div>
+          <form class="atelier-form" id="maison-form" novalidate>
+            <div>
+              <h3 class="form-h">1. Подарок или сумма</h3>
+              <div class="radio-grid">
+                <div class="radio-card"><input type="radio" name="m_pkg" id="mp-0" value="0"><label for="mp-0"><strong>Экспресс-сияние и уход</strong><span class="tabular">5 000 ₽</span></label></div>
+                <div class="radio-card"><input type="radio" name="m_pkg" id="mp-1" value="1" checked><label for="mp-1"><strong>Зимнее преображение + уход</strong><span class="tabular">9 500 ₽</span></label></div>
+                <div class="radio-card"><input type="radio" name="m_pkg" id="mp-2" value="2"><label for="mp-2"><strong>Подарочный бокс + сертификат</strong><span class="tabular">15 000 ₽</span></label></div>
+                <div class="radio-card"><input type="radio" name="m_pkg" id="mp-3" value="3"><label for="mp-3"><strong>VIP-день красоты и фотосессия</strong><span class="tabular">22 000 ₽</span></label></div>
+                <div class="radio-card" style="grid-column:1/-1;"><input type="radio" name="m_pkg" id="mp-4" value="4"><label for="mp-4"><strong>Свободный номинал</strong><span>Любая сумма от 3 000 до 100 000 ₽</span></label></div>
               </div>
+
               <div class="field" id="m-custom-wrap" style="margin-top:0.85rem;" hidden>
                 <label for="m-custom-sum">Сумма сертификата (₽)</label>
-                <input type="text" id="m-custom-sum" name="custom_sum" inputmode="numeric" value="12000" pattern="[0-9\s]{4,7}">
-                <div class="error-msg">Укажите сумму цифрами от 3 000 до 100 000 ₽.</div>
+                <input type="number" id="m-custom-sum" min="3000" max="100000" step="500" value="12000">
               </div>
-            </fieldset>
+            </div>
 
-            <fieldset class="bf-set">
-              <legend>Подпись пером на открытке</legend>
-              <div class="f-col">
-                <div class="f-2">
-                  <div class="field">
-                    <label for="m-rec">Кому адресовано</label>
-                    <input type="text" id="m-rec" name="rec" placeholder="Дорогая Мария" maxlength="38" required enterkeyhint="next">
-                    <div class="error-msg">Укажите имя получателя для открытки.</div>
-                  </div>
-                  <div class="field">
-                    <label for="m-snd">Подпись от кого</label>
-                    <input type="text" id="m-snd" name="snd" placeholder="С любовью, Артём" maxlength="38" enterkeyhint="next">
-                  </div>
+            <div>
+              <h3 class="form-h">2. Персональная подпись</h3>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="m-rec">Обращение к получательнице</label>
+                  <input type="text" id="m-rec" placeholder="Дорогая Мария" maxlength="40">
                 </div>
                 <div class="field">
-                  <label for="m-wish">Текст поздравления</label>
-                  <textarea id="m-wish" name="wish" maxlength="130" placeholder="Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов."></textarea>
-                  <div class="wish-chips">
-                    <button type="button" class="wish-chip" data-mw="С Новым годом! Пусть каждый день сияет красотой и теплом.">С Новым годом</button>
-                    <button type="button" class="wish-chip" data-mw="День абсолютной нежности и заботы — только для тебя.">Нежность и забота</button>
-                    <button type="button" class="wish-chip" data-mw="Пусть новый год начнётся красиво и без спешки.">Красивое начало</button>
-                  </div>
+                  <label for="m-snd">Подпись от кого</label>
+                  <input type="text" id="m-snd" placeholder="С любовью, Артём" maxlength="40">
                 </div>
               </div>
-            </fieldset>
-
-            <fieldset class="bf-set">
-              <legend>Доставка PDF за 2 минуты</legend>
-              <div class="f-col">
-                <div class="del-grid">
-                  <div class="del-opt">
-                    <input class="visually-hidden" type="radio" name="m_del" id="md-me" value="me" checked>
-                    <label class="del-lbl" for="md-me">Прислать мне сразу</label>
-                  </div>
-                  <div class="del-opt">
-                    <input class="visually-hidden" type="radio" name="m_del" id="md-her" value="her">
-                    <label class="del-lbl" for="md-her">Сюрприз к 31.12 23:55</label>
-                  </div>
-                </div>
-
-                <div id="m-sched-row" class="f-2" hidden>
-                  <div class="field">
-                    <label for="m-rec-email">Email получателя</label>
-                    <input type="email" id="m-rec-email" name="rec_email" autocorrect="off" autocapitalize="none" spellcheck="false">
-                    <div class="error-msg">Укажите email получателя.</div>
-                  </div>
-                  <div class="field">
-                    <label for="m-send-at">Дата и время (МСК)</label>
-                    <input type="datetime-local" id="m-send-at" name="send_at" value="2026-12-31T23:55">
-                  </div>
-                </div>
-
-                <div class="f-2">
-                  <div class="field">
-                    <label for="m-email">Ваш Email для PDF и чека</label>
-                    <input type="email" id="m-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next">
-                    <div class="error-msg">Введите корректный email.</div>
-                  </div>
-                  <div class="field">
-                    <label for="m-phone">Телефон / WhatsApp</label>
-                    <input type="tel" id="m-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+7 999 000-00-00" pattern="[\+\d\s\-\(\)]{10,20}" enterkeyhint="done">
-                    <div class="error-msg">Введите номер телефона.</div>
-                  </div>
+              <div class="field" style="margin-top:0.75rem;">
+                <label for="m-wish">Текст поздравления</label>
+                <textarea id="m-wish" maxlength="160" placeholder="Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов."></textarea>
+                <div class="wish-chips">
+                  <button type="button" class="wish-chip" data-mw="Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.">Лёгкость и красота</button>
+                  <button type="button" class="wish-chip" data-mw="Небольшой повод отложить все дела и провести время только для себя.">Время для себя</button>
+                  <button type="button" class="wish-chip" data-mw="Спасибо за твоё тепло. Пусть этот вечер станет твоим маленьким праздником.">С благодарностью</button>
                 </div>
               </div>
-            </fieldset>
-
-            <label class="order-bump" for="m-bump">
-              <input type="checkbox" id="m-bump" name="bump">
-              <span class="ob-text">
-                <strong>+ Свеча «Мандарин и кедр» в бархатном пакете с курьером (+1 900 ₽)</strong>
-                <span>Доставим напечатанную открытку в конверте с сургучной печатью и аромасвечу по Москве за 3 часа.</span>
-              </span>
-            </label>
-
-            <button type="submit" id="m-submit" class="btn btn-ruby tabular" style="width:100%;min-height:56px;font-size:1.02rem;">Оформить и оплатить · 9 500 ₽</button>
-            <div class="pay-trust">
-              <div class="pay-badges">
-                <span class="pay-badge">СБП · QR</span>
-                <span class="pay-badge">Мир / Visa / MC</span>
-                <span class="pay-badge">Т-Pay · SberPay</span>
-              </div>
-              <span class="pay-note">Фискальный чек 54-ФЗ и именной PDF приходят автоматически через 1–2 минуты</span>
             </div>
-            <div id="m-ok" class="ok-box" role="status" aria-live="polite" hidden></div>
+
+            <div>
+              <h3 class="form-h">3. Вручение и оплата</h3>
+              <div class="seg-toggle">
+                <div><input type="radio" name="m_del" id="md-me" value="me" checked><label for="md-me">Прислать мне сразу</label></div>
+                <div><input type="radio" name="m_del" id="md-her" value="her"><label for="md-her">Отправить ей к точному часу</label></div>
+              </div>
+
+              <div class="fields-row" id="m-sched-row" style="margin-top:0.75rem;" hidden>
+                <div class="field">
+                  <label for="m-rec-email">Email получательницы</label>
+                  <input type="email" id="m-rec-email" placeholder="maria@example.com">
+                </div>
+                <div class="field">
+                  <label for="m-send-at">Дата и время</label>
+                  <input type="datetime-local" id="m-send-at" value="2026-12-31T23:55">
+                </div>
+              </div>
+
+              <div class="fields-row" style="margin-top:0.75rem;">
+                <div class="field">
+                  <label for="m-email">Ваш email для PDF и чека</label>
+                  <input type="email" id="m-email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="m-phone">Телефон или WhatsApp</label>
+                  <input type="tel" id="m-phone" required placeholder="+7 (999) 000-00-00" autocomplete="tel" minlength="10">
+                </div>
+              </div>
+
+              <label class="order-bump" style="margin-top:0.85rem;">
+                <input type="checkbox" id="m-bump">
+                <span class="ob-text">
+                  <strong class="tabular">+ Аромасвеча + доставка в бархатном конверте (+1 900 ₽)</strong>
+                  <span>Доставим напечатанную открытку в конверте с сургучной печатью и аромасвечу по Москве за 3 часа.</span>
+                </span>
+              </label>
+
+              <button type="submit" id="m-submit" class="btn btn-ruby tabular" style="width:100%;min-height:52px;margin-top:1rem;">Оформить и оплатить · 9 500 ₽</button>
+            </div>
           </form>
         </div>
       </div>
     </section>
 
-    <section class="trust-faq-section" aria-labelledby="tf-h">
+    <!-- SECTION 4: PACKAGING, REVIEWS & FAQ -->
+    <section id="faq" class="section section-travertine">
       <div class="container">
         <div class="tf-split">
           <div class="tf-photo">
-            <img src="../assets/beauty_box.jpg" alt="Бархатный подарочный бокс MAISON ÉCLAT со свечой и золотой лентой" width="1200" height="900">
+            <img src="../assets/beauty_box.jpg" width="1344" height="756" alt="Бархатная коробка с атласной лентой, свечой и диффузором" loading="lazy">
           </div>
           <div>
-            <h2 id="tf-h" class="sec-h2" style="color:var(--ruby-900);">Красиво и в мессенджере, и под ёлкой</h2>
-            <p style="margin:0.85rem 0 0;color:var(--ink-muted);line-height:1.6;">Электронная открытка приходит на почту за 2 минуты, а на Малой Бронной мы бесплатно упакуем печатную версию в бархатный конверт с атласной лентой и сургучной печатью.</p>
+            <h2 class="sec-title">Безупречно и онлайн, и в бархатном конверте</h2>
+            <p class="sec-sub" style="margin-top:0.8rem;">Электронная открытка приходит на почту за 2 минуты, а по адресу Малая Бронная, 16 мы бесплатно упакуем печатную версию в бархатный конверт с атласной лентой и сургучной печатью.</p>
+
             <div class="faq-list">
-              <details open>
-                <summary>Если куплю 31 декабря вечером, сертификат точно придёт? <span>+</span></summary>
-                <p>Да, оплата и генерация именной открытки полностью автоматизированы. Через 1–2 минуты PDF придёт на вашу почту или прямо получателю к выбранному часу.</p>
+              <details class="faq-item" name="maison-faq" open>
+                <summary><span>Видна ли цена подарка на открытке?</span><span>+</span></summary>
+                <p>Нет. На сертификате печатается только название ритуала, имя получательницы и ваше поздравление.</p>
               </details>
-              <details>
-                <summary>Можно ли поменять программу или взять косметику вместо ухода? <span>+</span></summary>
-                <p>Конечно — получатель сможет обменять выбранный ритуал на любые процедуры бутика, укладку или уходовую косметику в пределах номинала.</p>
+              <details class="faq-item" name="maison-faq">
+                <summary><span>Можно ли заменить процедуру на другую?</span><span>+</span></summary>
+                <p>Да, номинал можно направить на любые услуги студии или косметику бутика в течение 6 месяцев.</p>
               </details>
-              <details>
-                <summary>Какой срок действия у новогодней коллекции? <span>+</span></summary>
-                <p>6 месяцев с 1 января — удобно записаться и на новогодних каникулах, и весной к праздникам.</p>
+              <details class="faq-item" name="maison-faq">
+                <summary><span>Успею ли оформить подарок 31 декабря вечером?</span><span>+</span></summary>
+                <p>Да, оплата по СБП и автоматическая генерация PDF A5 работают круглосуточно без ожидания администратора.</p>
               </details>
             </div>
           </div>
         </div>
 
-        <div class="maison-trust-strip">
-          <div class="mt-metrics">
-            <span><strong>5.0 на Яндекс Картах</strong> · 524 отзыва</span>
-            <span>Малая Бронная, 16 · Патриаршие пруды</span>
-            <span>Мгновенный PDF 24/7 + чек по 54-ФЗ</span>
+        <div class="mt-metrics">
+          <span><strong>5.0 на Яндекс Картах</strong> · 524 отзыва</span>
+          <span>Москва, Малая Бронная, 16</span>
+          <span>Именной PDF A5 · 24/7 · чек 54-ФЗ</span>
+        </div>
+
+        <div class="mt-revs">
+          <div class="mt-rev">
+            <p>«Заказывал сертификат с аромасвечой и конвертом — курьер приехал через два часа, лента и сургуч выглядели как из парижского бутика».</p>
+            <div class="mt-rev-meta"><span>Артём К. · Подарочный бокс</span><span>Яндекс Карты</span></div>
           </div>
-          <div class="mt-reviews">
-            <article class="mt-rev">
-              <p>«Заказывал сюрпризом на 31.12 23:55 — ровно за пять минут до курантов девушке пришла золотая открытка с моей подписью. Эмоции были до слёз».</p>
-              <div class="mt-rev-meta"><span>Артём Г. · Зимнее преображение</span><span>Яндекс Карты</span></div>
-            </article>
-            <article class="mt-rev">
-              <p>«Подруга подарила бокс со свечой и сертификатом. Сама свеча пахнет потрясающе, а на уходе угостили игристым и сделали идеальную укладку».</p>
-              <div class="mt-rev-meta"><span>Анна Д. · Подарочный бокс</span><span>2ГИС</span></div>
-            </article>
-            <article class="mt-rev">
-              <p>«Брали VIP-день красоты для мамы — администратор мягко помогла выбрать дату, а фотосессия стала главным семейным альбомом года».</p>
-              <div class="mt-rev-meta"><span>София Н. · VIP-день красоты</span><span>Яндекс Карты</span></div>
-            </article>
+          <div class="mt-rev">
+            <p>«Подруга прислала именной сертификат в мессенджер — открытка невероятно красивая, а в студии предложили игристое и идеальный уход».</p>
+            <div class="mt-rev-meta"><span>Анна Д. · Зимнее преображение</span><span>Яндекс Карты</span></div>
+          </div>
+          <div class="mt-rev">
+            <p>«Удобно, что на карте нет цены и можно выбрать дизайн конверта прямо на сайте. Сэкономило кучу времени перед праздниками».</p>
+            <div class="mt-rev-meta"><span>Илья С. · VIP-день красоты</span><span>2ГИС</span></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <dialog id="pay-dialog" class="pay-dialog" closedby="any" aria-labelledby="pay-dlg-title">
+  <dialog class="pay-dialog" id="pay-dialog" closedby="any" aria-labelledby="pay-dlg-title">
     <div class="dlg-inner">
       <div class="dlg-head">
-        <h1 id="pay-dlg-title" class="dlg-title">Оплата подарочной открытки</h1>
-        <button type="button" class="dlg-close" id="dlg-close-btn" aria-label="Закрыть окно">&times;</button>
+        <h2 id="pay-dlg-title" class="dlg-title">Оплата подарочной открытки</h2>
+        <button type="button" class="dlg-close" id="dlg-close-btn" aria-label="Закрыть">&times;</button>
       </div>
       <div id="dlg-step-pay" style="display:flex;flex-direction:column;gap:0.95rem;">
         <div class="dlg-summary" id="dlg-summary"></div>
@@ -1110,17 +1160,17 @@
           </div>
           <div class="dlg-qr-text">
             <strong>Отсканируйте камерой банка (СБП)</strong>
-            Демо-режим оплаты: нажмите кнопку ниже, чтобы увидеть мгновенную выдачу открытки.
+            Демо-режим оплаты: подтвердите ниже, чтобы скачать готовую открытку PNG и PDF A5.
           </div>
         </div>
-        <button type="button" id="dlg-confirm-pay" class="btn btn-ruby tabular" style="width:100%;min-height:52px;" autofocus>Подтвердить оплату</button>
+        <button type="button" id="dlg-confirm-pay" class="btn btn-ruby tabular" style="width:100%;min-height:50px;" autofocus>Подтвердить оплату</button>
       </div>
       <div id="dlg-step-done" style="display:flex;flex-direction:column;gap:0.9rem;" hidden>
         <p id="dlg-done-text" style="margin:0;font-size:0.88rem;color:var(--ink-muted);line-height:1.5;"></p>
-        <img id="dlg-cert-img" class="dlg-preview-img" alt="Готовая открытка MAISON ÉCLAT">
+        <img id="dlg-cert-img" class="dlg-preview-img" alt="Готовая открытка">
         <div class="dlg-actions">
-          <button type="button" id="dlg-dl-png" class="btn btn-ruby btn-sm">Скачать PNG (мессенджер)</button>
-          <button type="button" id="dlg-print-pdf" class="btn btn-outline-ruby btn-sm">Распечатать / PDF (A5)</button>
+          <button type="button" id="dlg-dl-png" class="btn btn-ruby btn-sm">Скачать PNG</button>
+          <button type="button" id="dlg-print-pdf" class="btn btn-outline-ruby btn-sm">Печать / PDF (A5)</button>
         </div>
       </div>
     </div>
@@ -1135,7 +1185,7 @@
   </div>
 
   <div class="print-sheet" aria-hidden="true">
-    <img id="print-cert-img" alt="Печатная версия открытки MAISON ÉCLAT">
+    <img id="print-cert-img" alt="Печатная версия открытки">
     <p>MAISON ÉCLAT · Москва, Малая Бронная, 16 · +7 (495) 718-44-20 · Действует 6 месяцев</p>
   </div>
 
@@ -1161,11 +1211,11 @@
       snd: 'С любовью, Артём',
       wish: 'Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.',
       services: [
-        { title: 'Экспресс-сияние и уход', meta: 'Уход лица на люксовой косметике и укладка', desc: 'Деликатный уход для кожи лица на премиальной косметике, лёгкий вечерний образ и ароматный кофе в лаунже.', price: 5000, ed: 'pearl', badge: 'EDITION PERLE · 2026', rib: 'champagne' },
+        { title: 'Экспресс-сияние и уход', meta: 'Уход лица и лёгкий вечерний образ', desc: 'Деликатный уход для кожи лица, лёгкий вечерний образ и ароматный кофе в лаунже.', price: 5000, ed: 'pearl', badge: 'EDITION PERLE · 2026', rib: 'champagne' },
         { title: 'Зимнее преображение + уход', meta: 'Массаж лица, сияющая маска, укладка и игристое', desc: 'Скульптурирующий массаж лица, сияющая маска, укладка и бокал игристого. Именной PDF без цены на открытке.', price: 9500, ed: 'gold', badge: 'CHAMPAGNE GOLD · 2026', rib: 'ruby' },
         { title: 'Подарочный бокс + сертификат', meta: 'Бархатный бокс, диффузор, свеча и визит на уход', desc: 'Фирменный парфюмерный диффузор, соевая свеча с нотами мандарина и кедра плюс визит на уход в студию.', price: 15000, ed: 'ruby', badge: 'ROYAL RUBY BOX', rib: 'pine' },
         { title: 'VIP-день красоты и фотосессия', meta: 'Полный образ, SPA-уход, шампанское и съёмка', desc: 'Полный образ от топ-стилистов, SPA-уход для лица и рук, шампанское и 45-минутная портретная съёмка.', price: 22000, ed: 'imperial', badge: 'PRIVÉ · VIP DAY', rib: 'obsidian' },
-        { title: 'Свободный номинал', meta: 'На любые процедуры, укладки и косметику бутика', desc: 'Выберите комфортную сумму от 3 000 до 100 000 ₽ — получатель сам подберёт уход или подарочный сет.', price: 12000, isNominal: true, ed: 'gold', badge: 'CUSTOM EDITION · 2026', rib: 'ruby' }
+        { title: 'Свободный номинал', meta: 'На любые процедуры, укладки и косметику бутика', desc: 'Выберите комфортную сумму от 3 000 до 100 000 ₽ — получательница сама подберёт уход или подарочный сет.', price: 12000, isNominal: true, ed: 'gold', badge: 'CUSTOM EDITION · 2026', rib: 'ruby' }
       ]
     };
 
@@ -1191,7 +1241,6 @@
       return { ...base, total: base.price + (s.bump ? BUMP_PRICE : 0) };
     }
 
-    // 3D Tilt on Hero Branded Certificate (disabled on touch and reduced motion)
     (function initTilt() {
       const card = document.getElementById('hero-maison-card');
       const isCoarse = window.matchMedia('(pointer: coarse)').matches;
@@ -1200,7 +1249,7 @@
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width;
         const py = (e.clientY - r.top) / r.height;
-        card.style.transform = `rotateX(${((0.5 - py) * 11).toFixed(1)}deg) rotateY(${((px - 0.5) * 14).toFixed(1)}deg)`;
+        card.style.transform = `rotateX(${((0.5 - py) * 10).toFixed(1)}deg) rotateY(${((px - 0.5) * 13).toFixed(1)}deg)`;
         card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
         card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
       });
@@ -1210,7 +1259,7 @@
     function pulseCard() {
       const hc = document.getElementById('hero-maison-card');
       hc.classList.add('switching');
-      setTimeout(() => hc.classList.remove('switching'), 170);
+      setTimeout(() => hc.classList.remove('switching'), 160);
     }
 
     function applyBrandConfig(cfg) {
@@ -1220,7 +1269,7 @@
       s.snd = cfg.snd || DEFAULT_CFG.snd;
       s.wish = cfg.wish || DEFAULT_CFG.wish;
 
-      document.title = `${cfg.brand} — Новогодние подарочные сертификаты и боксы`;
+      document.title = `${cfg.brand} — Подарочные сертификаты и боксы`;
       const brandEl = document.querySelector('.site-header .brand');
       if (brandEl) brandEl.textContent = cfg.brand;
       const telEl = document.querySelector('.header-tel');
@@ -1230,19 +1279,14 @@
         if (href) telEl.href = href;
       }
 
-      const telemetryLeft = document.querySelector('.nf-telemetry-bar > span:first-child');
-      if (telemetryLeft && cfg.isPersonalized) {
-        telemetryLeft.textContent = '';
-        const dot = document.createElement('i');
-        dot.className = 'nf-status-dot';
-        dot.style.cssText = 'background:var(--ruby-800);box-shadow:0 0 8px rgba(108,19,38,0.5);';
-        telemetryLeft.append(dot, `${cfg.city.toUpperCase()} · ${cfg.addr.toUpperCase()}`);
+      const heroLead = document.querySelector('.hero-lead');
+      if (heroLead && cfg.isPersonalized) {
+        heroLead.textContent = `Именной сертификат и подарочные наборы «${cfg.brand}». Оплата по СБП и готовый PDF A5 на почте через 2 минуты без цены на открытке.`;
       }
 
       document.querySelectorAll('.mcard-logo').forEach((el) => { el.textContent = cfg.brand; });
       document.querySelectorAll('.mc-crest, .wax-seal').forEach((el) => { el.textContent = cfg.mono; });
 
-      // Update Hero budget pills
       document.querySelectorAll('[data-bidx]').forEach((btn) => {
         const i = Number(btn.dataset.bidx);
         const p = PKGS[i];
@@ -1251,7 +1295,6 @@
         if (strong) strong.textContent = rub(p.price);
       });
 
-      // Update Ruby Showcase photo cards
       document.querySelectorAll('.ruby-photo-card').forEach((card, i) => {
         const p = PKGS[i];
         if (!p) return;
@@ -1263,7 +1306,6 @@
         if (pr) pr.textContent = rub(p.price);
       });
 
-      // Update Workshop radio buttons
       for (let i = 0; i < 4; i++) {
         const lbl = document.querySelector(`label[for="mp-${i}"]`);
         const p = PKGS[i];
@@ -1274,38 +1316,19 @@
         if (span) span.textContent = rub(p.price);
       }
 
-      // Update signal chip & live monitor header
-      const firstChip = document.querySelector('.nf-signal-chip span:first-child');
-      if (firstChip && PKGS[2]) {
-        firstChip.textContent = `+${rub(PKGS[2].price)} · Рубиновый бокс оформлен`;
-      }
-      const monBrand = document.querySelector('.nf-mon-head .nf-mono');
-      if (monBrand && cfg.isPersonalized) {
-        monBrand.textContent = `АТЕЛЬЕ ${cfg.brand.toUpperCase()} · LIVE`;
-      }
-
       const bumpLabel = document.querySelector('.order-bump');
       if (bumpLabel && cfg.hideBump) {
         bumpLabel.hidden = true;
         s.bump = false;
-        const telemRight = document.querySelector('.nf-telemetry-bar > span:last-child');
-        if (telemRight) telemRight.textContent = 'ИМЕННОЙ PDF A5 · 24/7';
-        const rev2 = document.querySelectorAll('.mt-rev')[1];
-        if (rev2) {
-          const rp = rev2.querySelector('p');
-          const rmeta = rev2.querySelector('.mt-rev-meta span:first-child');
-          if (rp) rp.textContent = '«Подруга прислала именной сертификат прямо в мессенджер — выглядит как настоящая дизайнерская открытка, а записаться получилось в два клика».';
-          if (rmeta && PKGS[1]) rmeta.textContent = `Анна Д. · ${PKGS[1].title}`;
-        }
       }
       const bumpSpan = document.querySelector('.order-bump .ob-text span');
       if (bumpSpan && cfg.city !== DEFAULT_CFG.city) {
         bumpSpan.textContent = `Доставим напечатанную открытку в конверте с сургучной печатью и аромасвечу (${cfg.city}) за 3 часа.`;
       }
-      const tfLead = document.querySelector('.tf-split p');
+      const tfLead = document.querySelector('.tf-split .sec-sub');
       if (tfLead && cfg.isPersonalized) {
         tfLead.textContent = cfg.hideBump
-          ? `Электронная открытка приходит за пару минут — её удобно переслать в мессенджере или распечатать к празднику. Принимаем по записи по адресу ${cfg.addr}.`
+          ? `Электронная открытка приходит за пару минут — её удобно переслать в мессенджере или распечатать. Принимаем по записи по адресу ${cfg.addr}.`
           : `Электронная открытка приходит на почту за 2 минуты, а по адресу ${cfg.addr} мы бесплатно упакуем печатную версию в бархатный конверт с атласной лентой и сургучной печатью.`;
       }
 
@@ -1316,9 +1339,7 @@
         stEl.textContent = `${cfg.rating} на Яндекс Картах`;
         metrics[0].append(stEl, ` · ${cfg.reviews} отзывов`);
       }
-      if (metrics[1] && cfg.isPersonalized) {
-        metrics[1].textContent = `${cfg.city}, ${cfg.addr}`;
-      }
+      if (metrics[1] && cfg.isPersonalized) metrics[1].textContent = `${cfg.city}, ${cfg.addr}`;
 
       const printP = document.querySelector('.print-sheet p');
       if (printP) printP.textContent = `${cfg.brand} · ${cfg.city}, ${cfg.addr} · ${cfg.phone} · Действует 6 месяцев`;
@@ -1386,11 +1407,7 @@
       s.isOpen = true;
       pulseCard();
       sync();
-      if (scrollToStudio) {
-        const target = document.getElementById('envelope-studio');
-        if (window.__nimbusScrollTo) window.__nimbusScrollTo(target);
-        else target.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (scrollToStudio) document.getElementById('envelope-studio').scrollIntoView({ behavior: 'smooth' });
     }
 
     document.querySelectorAll('[data-bidx]').forEach((b) => b.addEventListener('click', () => choosePkg(Number(b.dataset.bidx), false, true)));
@@ -1408,12 +1425,9 @@
     });
     document.getElementById('m-bump').addEventListener('change', (e) => { s.bump = e.target.checked; sync(); });
 
-    document.getElementById('m-rec').addEventListener('input', (e) => { s.rec = e.target.value.trim() || 'Дорогая Мария'; s.isOpen = true; sync(); });
+    document.getElementById('m-rec').addEventListener('input', (e) => { s.rec = e.target.value.trim() || BRAND_CFG.rec; s.isOpen = true; sync(); });
     document.getElementById('m-snd').addEventListener('input', (e) => { s.snd = e.target.value.trim(); sync(); });
-    document.getElementById('m-wish').addEventListener('input', (e) => {
-      s.wish = e.target.value.trim() || 'Пусть этот Новый год подарит тебе лёгкость, красоту и больше тёплых моментов.';
-      s.isOpen = true; sync();
-    });
+    document.getElementById('m-wish').addEventListener('input', (e) => { s.wish = e.target.value.trim() || BRAND_CFG.wish; s.isOpen = true; sync(); });
     document.querySelectorAll('[data-mw]').forEach((b) => b.addEventListener('click', () => {
       document.getElementById('m-wish').value = b.dataset.mw; s.wish = b.dataset.mw; s.isOpen = true; sync();
     }));
@@ -1443,31 +1457,27 @@
       const c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
       const ctx = c.getContext('2d'); const p = currentPkg();
       const pal = {
-        gold: { bg1: '#F6E4BC', bg2: '#C49449', fg: '#2A0B13', acc: '#5B0F20', sealBg: '#6C1326', sealFg: '#F4E0B5' },
-        pearl: { bg1: '#FFFDF9', bg2: '#F2E5D4', fg: '#360A15', acc: '#8B601E', sealBg: '#6C1326', sealFg: '#F4E0B5' },
-        ruby: { bg1: '#871B32', bg2: '#380612', fg: '#FBF4EA', acc: '#F4E0B5', sealBg: '#D4A552', sealFg: '#2A0B13' },
-        imperial: { bg1: '#211218', bg2: '#10080C', fg: '#FBF4EA', acc: '#E5C380', sealBg: '#D4A552', sealFg: '#2A0B13' }
+        gold: { bg1: '#F7E5BD', bg2: '#C49449', fg: '#290A13', acc: '#5B0F20', sealBg: '#6C1428', sealFg: '#F4E0B5' },
+        pearl: { bg1: '#FFFDF9', bg2: '#ECDEC9', fg: '#2C0B15', acc: '#8B601E', sealBg: '#6C1428', sealFg: '#F4E0B5' },
+        ruby: { bg1: '#871B32', bg2: '#360712', fg: '#FBF4EA', acc: '#F4E0B5', sealBg: '#C89B4D', sealFg: '#290A13' },
+        imperial: { bg1: '#25131A', bg2: '#0D0609', fg: '#FBF4EA', acc: '#E5C380', sealBg: '#C89B4D', sealFg: '#290A13' }
       }[s.ed];
       const g = ctx.createLinearGradient(0, 0, 1600, 1000); g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
       ctx.fillStyle = g; ctx.fillRect(0, 0, 1600, 1000);
       ctx.strokeStyle = pal.acc; ctx.globalAlpha = 0.5; ctx.lineWidth = 2.5; ctx.strokeRect(48, 48, 1504, 904);
       ctx.globalAlpha = 0.25; ctx.lineWidth = 1; ctx.strokeRect(64, 64, 1472, 872);
-      ctx.globalAlpha = 0.7; ctx.lineWidth = 3;
-      [[80,126,80,80,126,80],[1474,80,1520,80,1520,126],[80,874,80,920,126,920],[1474,920,1520,920,1520,874]].forEach(([x1,y1,x2,y2,x3,y3]) => {
-        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
-      });
       ctx.globalAlpha = 1; ctx.fillStyle = pal.fg; ctx.font = '400 48px "Prata", Georgia, serif';
       ctx.fillText(BRAND_CFG.brand, 118, 164, 1000);
-      ctx.textAlign = 'right'; ctx.font = '500 26px "Commissioner", sans-serif'; ctx.fillText(s.code, 1482, 160);
+      ctx.textAlign = 'right'; ctx.font = '500 26px "Golos Text", sans-serif'; ctx.fillText(s.code, 1482, 160);
       ctx.textAlign = 'left'; ctx.fillStyle = pal.fg; ctx.font = '400 74px "Prata", Georgia, serif';
       ctx.fillText(p.title, 118, 405, 1280);
       ctx.fillStyle = pal.acc; ctx.font = '400 84px "Marck Script", cursive';
       ctx.fillText(s.rec, 118, 580, 1120);
-      ctx.fillStyle = pal.fg; ctx.globalAlpha = 0.85; ctx.font = '400 30px "Commissioner", sans-serif';
+      ctx.fillStyle = pal.fg; ctx.globalAlpha = 0.85; ctx.font = '400 30px "Golos Text", sans-serif';
       ctx.fillText(s.wish.slice(0, 88), 118, 672, 1100);
       ctx.globalAlpha = 0.78; ctx.fillText(s.snd || BRAND_CFG.brand, 118, 875);
       ctx.textAlign = 'right'; ctx.fillText(`Действует 6 месяцев · ${BRAND_CFG.city}`, 1150, 875);
-      drawMiniQr(ctx, 1190, 748, 132, '#2A0B13', '#FFFDF9');
+      drawMiniQr(ctx, 1190, 748, 132, '#290A13', '#FFFDF9');
       ctx.globalAlpha = 1; ctx.fillStyle = pal.sealBg;
       ctx.beginPath(); ctx.arc(1418, 814, 64, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = pal.sealFg; ctx.lineWidth = 3; ctx.stroke();
@@ -1485,7 +1495,6 @@
     }
     document.getElementById('maison-png-btn').addEventListener('click', downloadPng);
 
-    // Native <dialog> Checkout + Safari closedby fallback
     const payDialog = document.getElementById('pay-dialog');
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
@@ -1494,7 +1503,6 @@
       payDialog.addEventListener('pointerup', (e) => { if (pressedOut && outside(e, payDialog)) payDialog.close(); });
     }
     document.getElementById('dlg-close-btn').addEventListener('click', () => payDialog.close());
-    payDialog.addEventListener('close', () => { payDialog.returnValue = ''; });
     document.querySelectorAll('[data-pm]').forEach((b) => {
       b.addEventListener('click', () => {
         document.querySelectorAll('[data-pm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -1512,10 +1520,10 @@
         document.getElementById('dlg-cert-img').src = url;
         document.getElementById('print-cert-img').src = url;
         document.getElementById('pay-dlg-title').textContent = `Оплачено · ${s.code}`;
-        document.getElementById('dlg-done-text').textContent = `Чек 54-ФЗ и именная открытка отправлены на ${document.getElementById('m-email').value.trim()}. Скачайте PNG для мессенджера или распечатайте A5.`;
+        document.getElementById('dlg-done-text').textContent = `Чек 54-ФЗ и именная открытка отправлены на ${document.getElementById('m-email').value.trim()}. Скачайте PNG или распечатайте A5.`;
         document.getElementById('dlg-step-pay').hidden = true;
         document.getElementById('dlg-step-done').hidden = false;
-      }, 650);
+      }, 550);
     });
     document.getElementById('dlg-dl-png').addEventListener('click', downloadPng);
     document.getElementById('dlg-print-pdf').addEventListener('click', () => {
@@ -1524,7 +1532,6 @@
       setTimeout(() => window.print(), 180);
     });
 
-    // Mobile sticky CTA
     const stickyBar = document.getElementById('mobile-sticky');
     let heroOut = false, studioIn = false;
     const updSticky = () => stickyBar.classList.toggle('is-visible', heroOut && !studioIn);
@@ -1537,9 +1544,7 @@
     const touched = new WeakSet();
     const syncF = (el, force = false) => {
       if (!el?.matches?.('input, textarea')) return;
-      const inv = force
-        ? !el.validity.valid
-        : (CSS.supports('selector(:user-invalid)') ? (el.matches(':user-invalid') || (touched.has(el) && !el.validity.valid)) : (touched.has(el) && !el.validity.valid));
+      const inv = force ? !el.validity.valid : (touched.has(el) && !el.validity.valid);
       el.classList.toggle('user-invalid-fallback', inv);
       el.setAttribute('aria-invalid', inv ? 'true' : 'false');
     };
@@ -1565,7 +1570,7 @@
         d.append(s1, s2); summary.append(d);
       };
       addRow('Подарочный сертификат', p.title);
-      addRow('Получатель', s.rec);
+      addRow('Получательница', s.rec);
       addRow('Номинал / программа', rub(p.price));
       if (s.bump) addRow('Аромасвеча + курьер в конверте', rub(BUMP_PRICE));
       addRow('Итого к оплате', rub(p.total), 'dlg-sum-total');
@@ -1600,30 +1605,6 @@
       sync();
       window.__giftReady = true;
     }
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script defer src="../shared/nimbus-engine.js"></script>
-  <script>
-    window.addEventListener('DOMContentLoaded', function () {
-      if (window.initNimbusEngine) {
-        window.initNimbusEngine({
-          seed: 202633,
-          lightMode: true,
-          palette: ['#C89B4D', '#B68335', '#7C182D', '#D9B166', '#9E4D5F'],
-          baseOpacity: 0.22,
-          offsetX: 1.45,
-          states: [
-            { x: 1.45, scale: 1.0, rot: 0.065, wave: 0.048, opacity: 0.2, rings: 0.0 },
-            { x: 1.85, scale: 0.95, rot: 0.095, wave: 0.07, opacity: 0.28, rings: 0.25 },
-            { x: 1.1, scale: 1.07, rot: 0.055, wave: 0.04, opacity: 0.24, rings: 0.6 },
-            { x: 0.0, scale: 1.1, rot: 0.035, wave: 0.025, opacity: 0.18, rings: 0.85 }
-          ]
-        });
-      }
-    });
   </script>
 </body>
 </html>
