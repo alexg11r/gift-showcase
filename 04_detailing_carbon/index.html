@@ -174,7 +174,7 @@
       background: var(--obs-950);
       overflow: hidden;
       min-height: min(650px, calc(100svh - 58px));
-      display: flex;
+      display: grid;
       align-items: stretch;
       border-bottom: 1px solid var(--obs-line);
     }
@@ -206,10 +206,9 @@
       padding-top: 34px;
       padding-bottom: 34px;
       display: grid;
-      grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
       gap: clamp(1.5rem, 3.5vw, 3rem);
       align-items: stretch;
-      width: 100%;
     }
 
     .hero-copy {
@@ -321,7 +320,7 @@
     .card-persp {
       position: relative;
       z-index: 2;
-      width: min(100%, 342px);
+      width: min(100%, 402px);
       perspective: 1100px;
     }
 
@@ -329,7 +328,7 @@
     .metal-card {
       position: relative;
       width: 100%;
-      aspect-ratio: 1.6 / 1;
+      aspect-ratio: 1.62 / 1;
       border-radius: 10px;
       padding: 1.2rem 1.35rem;
       display: flex;
@@ -395,27 +394,29 @@
     .mc-logo {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.13em;
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
     }
     .mc-ed {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       opacity: 0.78;
+      white-space: nowrap;
     }
 
-    .mc-mid { position: relative; z-index: 1; padding-block: 0.25rem; }
+    .mc-mid { position: relative; z-index: 1; padding-block: 0.2rem; padding-right: 2.75rem; }
     .mc-title {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(1.04rem, 1.45vw, 1.28rem);
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
       line-height: 1.15;
     }
-    .mc-sub { margin-top: 0.2rem; font-size: 0.74rem; opacity: 0.78; max-width: 34ch; }
-    .mc-owner { margin-top: 0.55rem; font-size: 0.8rem; font-weight: 600; }
+    .mc-sub { margin-top: 0.2rem; font-size: 0.73rem; opacity: 0.78; max-width: 34ch; }
+    .mc-owner { margin-top: 0.5rem; font-size: 0.78rem; font-weight: 600; }
 
-    .mc-bot { font-size: 0.68rem; opacity: 0.82; }
+    .mc-bot { font-size: 0.66rem; opacity: 0.84; white-space: nowrap; }
 
     .club-crest {
       position: absolute;
@@ -545,7 +546,7 @@
       background: #090A0D;
       overflow: hidden;
       min-height: clamp(360px, 42vw, 480px);
-      display: flex;
+      display: grid;
       align-items: center;
       border-top: 1px solid var(--obs-line);
       border-bottom: 1px solid var(--obs-line);
